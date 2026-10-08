@@ -4,15 +4,14 @@ const { auth } = require('../middlewares/auth');
 const { requireRole, require2FAIfSensitive } = require('../middlewares/rbac');
 const ctrl = require('../controllers/admin.controller');
 
-router.use(auth, requireRole('admin'), require2FAIfSensitive);
+router.use(auth, requireRole('admin'));
 
 router.get('/metrics', ctrl.metrics);
 
 router.get('/users', ctrl.listUsers);
+router.get('/lawyers', ctrl.listLawyers);
 router.post('/users', ctrl.createUserValidators, ctrl.createUser);
 router.patch('/users/:id/toggle', ctrl.toggleUserActive);
-
-router.post('/cases/assign', ctrl.assignCase);
 
 router.get('/settings', ctrl.listSettings);
 router.get('/settings/:key', ctrl.getSetting);
