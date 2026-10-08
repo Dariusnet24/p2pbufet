@@ -77,7 +77,6 @@
       transition: background 0.4s, color 0.4s;
     }
 
-    /* Líneas de escaneo (sutil en light, apenas visible) */
     body::before {
       content: '';
       position: fixed;
@@ -93,7 +92,6 @@
       z-index: 100;
     }
 
-    /* Glow neón (adaptado al tema) */
     .glow-neon {
       text-shadow: 0 0 10px color-mix(in srgb, var(--neon) 50%, transparent),
                    0 0 30px color-mix(in srgb, var(--neon) 30%, transparent);
@@ -136,10 +134,8 @@
 
     .orbit-item--ccw { animation-name: orbit-ccw; }
 
-    /* Pausar animación al hacer hover sobre el panel */
     .holo-card:hover .orbit-item { animation-play-state: paused; }
 
-    /* Partículas cayendo */
     @keyframes fall {
       0% { transform: translateY(-100vh); opacity: 0; }
       10% { opacity: 1; }
@@ -154,14 +150,12 @@
       animation: fall linear infinite;
     }
 
-    /* Marquee */
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
     .marquee { animation: marquee 30s linear infinite; }
 
-    /* Botón ciberpunk */
     .btn-cyber {
       position: relative;
       background: transparent;
@@ -178,7 +172,6 @@
       box-shadow: 0 0 30px color-mix(in srgb, var(--neon) 60%, transparent);
     }
 
-    /* Card holográfico */
     .holo-card {
       position: relative;
       background: var(--card-bg);
@@ -202,7 +195,6 @@
     }
     .holo-card:hover::before { opacity: 1; }
 
-    /* Esquinas decorativas */
     .corner {
       position: absolute;
       width: 12px;
@@ -217,44 +209,64 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
-      padding: 1rem 0.75rem;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.5rem 1rem;
+      min-height: 130px;
       border: 1px solid var(--border-color);
-      border-radius: 8px;
+      border-radius: 12px;
       background: var(--panel-bg);
       transition: all 0.3s;
-      filter: grayscale(100%) brightness(1.3);
-      opacity: 0.65;
     }
-    html[data-theme="light"] .institution-badge {
-      filter: grayscale(100%) brightness(0.9) contrast(1.2);
-      opacity: 0.7;
-    }
+
     .institution-badge:hover {
-      filter: grayscale(0%);
-      opacity: 1;
       border-color: var(--border-strong);
-      box-shadow: 0 0 20px color-mix(in srgb, var(--neon) 20%, transparent);
+      box-shadow: 0 0 25px color-mix(in srgb, var(--neon) 20%, transparent);
       transform: translateY(-4px);
     }
-    .institution-badge img,
-    .institution-badge svg {
-      height: 52px;
+
+    .institution-badge img {
+      height: 64px;
       width: auto;
+      max-width: 100%;
       object-fit: contain;
+      transition: filter 0.3s, transform 0.3s;
+    }
+
+    html[data-theme="dark"] .institution-badge img {
       filter: brightness(1.1);
     }
-    html[data-theme="light"] .institution-badge img,
-    html[data-theme="light"] .institution-badge svg {
-      filter: brightness(0.85);
+
+    html[data-theme="light"] .institution-badge img {
+      filter: brightness(0.95) contrast(1.05);
     }
+
+    .institution-badge:hover img {
+      filter: brightness(1.15) drop-shadow(0 0 8px color-mix(in srgb, var(--neon) 40%, transparent));
+      transform: scale(1.05);
+    }
+
     .institution-badge span {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
       color: var(--text-muted);
       text-transform: uppercase;
       font-weight: 600;
+      text-align: center;
+    }
+
+    .institution-badge--fallback {
+      position: relative;
+    }
+    .institution-badge--fallback::before {
+      content: '';
+      width: 64px;
+      height: 64px;
+      border: 2px solid var(--border-strong);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--neon) 5%, transparent);
+      display: block;
     }
 
     /* ============================================ */
@@ -315,14 +327,11 @@
         <a href="/login" class="btn-cyber px-5 py-2 text-xs" data-i18n="nav_login">▸ ACCEDER</a>
       </nav>
 
-      <!-- Controles de tema e idioma -->
       <div class="flex items-center gap-2">
-        <!-- Selector de idioma -->
         <div class="flex gap-1">
           <button class="control-btn is-active" data-lang-btn="es" title="Español">ES</button>
           <button class="control-btn" data-lang-btn="en" title="English">EN</button>
         </div>
-        <!-- Selector de tema -->
         <div class="flex gap-1">
           <button class="control-btn is-active" data-theme-btn="dark" title="Modo oscuro">🌙</button>
           <button class="control-btn" data-theme-btn="light" title="Modo claro">☀️</button>
@@ -332,7 +341,6 @@
       <button class="lg:hidden text-2xl" style="color: var(--neon);">≡</button>
     </div>
 
-    <!-- Marquee de alerta -->
     <div class="border-y py-1.5 overflow-hidden" style="background: color-mix(in srgb, var(--neon) 8%, transparent); border-color: var(--border-color);">
       <div class="marquee flex whitespace-nowrap font-mono text-xs uppercase tracking-widest" style="color: color-mix(in srgb, var(--neon) 70%, transparent);">
         <span class="px-8" data-i18n="alert_1">⚠ ALERTA · Citaciones CICPC activas en Venezuela</span>
@@ -352,7 +360,6 @@
   <!-- ============================================ -->
   <section class="relative min-h-screen flex items-center overflow-hidden pt-32">
 
-    <!-- Partículas cayendo -->
     <div class="absolute inset-0 pointer-events-none">
       <div class="falling" style="left:5%;animation-duration:4s"></div>
       <div class="falling" style="left:15%;animation-duration:6s;animation-delay:1s"></div>
@@ -363,13 +370,11 @@
       <div class="falling" style="left:92%;animation-duration:4.5s;animation-delay:3s"></div>
     </div>
 
-    <!-- Grid neón fondo -->
     <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);"></div>
 
     <div class="relative max-w-7xl mx-auto px-6 py-20 w-full">
       <div class="grid md:grid-cols-5 gap-12 items-center">
 
-        <!-- Contenido (60%) -->
         <div class="md:col-span-3 space-y-8">
 
           <div class="flex items-center gap-3 font-mono text-xs">
@@ -403,7 +408,6 @@
             </a>
           </div>
 
-          <!-- Stats -->
           <div class="grid grid-cols-3 gap-4 pt-8 border-t max-w-lg" style="border-color: var(--border-color);">
             <div>
               <p class="font-mono text-3xl font-bold glow-neon" style="color: var(--neon);">120+</p>
@@ -420,17 +424,14 @@
           </div>
         </div>
 
-        <!-- Panel Crypto Defense (40%) -->
         <div class="md:col-span-2 relative">
 
           <div class="holo-card p-6 relative">
-            <!-- Esquinas decorativas -->
             <div class="corner top-0 left-0 border-r-0 border-b-0"></div>
             <div class="corner top-0 right-0 border-l-0 border-b-0"></div>
             <div class="corner bottom-0 left-0 border-r-0 border-t-0"></div>
             <div class="corner bottom-0 right-0 border-l-0 border-t-0"></div>
 
-            <!-- Header del panel -->
             <div class="flex items-center justify-between mb-6 pb-4 border-b" style="border-color: var(--border-color);">
               <div class="flex items-center gap-2">
                 <div class="w-2 h-2 rounded-full animate-pulse" style="background: var(--neon);"></div>
@@ -439,17 +440,14 @@
               <span class="font-mono text-[10px]" style="color: var(--text-dim);">v2.0.25</span>
             </div>
 
-            <!-- Escudo central con logos orbitando -->
             <div class="relative flex items-center justify-center py-8 mb-6 min-h-[320px]">
 
-              <!-- Anillos orbitales decorativos -->
               <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div class="w-64 h-64 border rounded-full" style="border-color: color-mix(in srgb, var(--neon) 20%, transparent);"></div>
                 <div class="absolute w-48 h-48 border rounded-full" style="border-color: color-mix(in srgb, var(--plasma) 20%, transparent);"></div>
                 <div class="absolute w-80 h-80 border rounded-full" style="border-color: color-mix(in srgb, var(--neon) 10%, transparent);"></div>
               </div>
 
-              <!-- Escudo central -->
               <div class="relative z-10 w-32 h-32 flex items-center justify-center">
                 <svg viewBox="0 0 100 100" class="w-full h-full">
                   <defs>
@@ -476,10 +474,8 @@
                 <div class="absolute inset-0 rounded-full animate-ping" style="background: color-mix(in srgb, var(--neon) 10%, transparent);"></div>
               </div>
 
-              <!-- Contenedor de órbitas -->
               <div class="orbit-container">
 
-                <!-- Bitcoin — órbita exterior CW -->
                 <div class="orbit-item" style="--radius: 130px; animation-duration: 20s;">
                   <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg shadow-[#f7931a]/40 border border-white/20">
                     <svg viewBox="0 0 32 32" class="w-8 h-8">
@@ -489,7 +485,6 @@
                   </div>
                 </div>
 
-                <!-- Ethereum — órbita exterior CCW -->
                 <div class="orbit-item orbit-item--ccw" style="--radius: 130px; animation-duration: 25s; animation-delay: -6s;">
                   <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center shadow-lg" style="background: rgba(98,126,234,0.2); box-shadow: 0 4px 20px rgba(98,126,234,0.4); border: 1px solid rgba(98,126,234,0.4);">
                     <svg viewBox="0 0 32 32" class="w-8 h-8">
@@ -504,7 +499,6 @@
                   </div>
                 </div>
 
-                <!-- USDT — órbita exterior CW -->
                 <div class="orbit-item" style="--radius: 130px; animation-duration: 22s; animation-delay: -12s;">
                   <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(38,161,123,0.2); box-shadow: 0 4px 20px rgba(38,161,123,0.4); border: 1px solid rgba(38,161,123,0.4);">
                     <svg viewBox="0 0 32 32" class="w-8 h-8">
@@ -514,7 +508,6 @@
                   </div>
                 </div>
 
-                <!-- BNB — órbita exterior CCW -->
                 <div class="orbit-item orbit-item--ccw" style="--radius: 130px; animation-duration: 28s; animation-delay: -18s;">
                   <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(243,186,47,0.2); box-shadow: 0 4px 20px rgba(243,186,47,0.4); border: 1px solid rgba(243,186,47,0.4);">
                     <svg viewBox="0 0 32 32" class="w-8 h-8">
@@ -524,7 +517,6 @@
                   </div>
                 </div>
 
-                <!-- Solana — órbita interior CW -->
                 <div class="orbit-item" style="--radius: 90px; animation-duration: 14s; animation-delay: -3s;">
                   <div class="w-9 h-9 rounded-full flex items-center justify-center shadow-lg border border-white/20" style="background: linear-gradient(135deg, #9945ff, #14f195);">
                     <svg viewBox="0 0 32 32" class="w-5 h-5">
@@ -533,7 +525,6 @@
                   </div>
                 </div>
 
-                <!-- Polygon — órbita interior CCW -->
                 <div class="orbit-item orbit-item--ccw" style="--radius: 90px; animation-duration: 18s; animation-delay: -8s;">
                   <div class="w-9 h-9 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(130,71,229,0.2); box-shadow: 0 4px 20px rgba(130,71,229,0.4); border: 1px solid rgba(130,71,229,0.4);">
                     <svg viewBox="0 0 32 32" class="w-5 h-5">
@@ -546,7 +537,6 @@
 
             </div>
 
-            <!-- Exchanges protegidos -->
             <div class="mb-5">
               <p class="font-mono text-[10px] uppercase tracking-widest mb-3" style="color: var(--text-dim);" data-i18n="panel_exchanges">// EXCHANGES_PROTEGIDOS</p>
               <div class="grid grid-cols-4 gap-2">
@@ -592,7 +582,6 @@
               </div>
             </div>
 
-            <!-- Estado del caso -->
             <div class="grid grid-cols-3 gap-2 pt-4 border-t" style="border-color: var(--border-color);">
               <div class="text-center">
                 <p class="font-mono text-lg font-bold glow-neon" style="color: var(--neon);">47</p>
@@ -608,7 +597,6 @@
               </div>
             </div>
 
-            <!-- Barra de progreso -->
             <div class="mt-4 pt-3 border-t" style="border-color: var(--border-color);">
               <div class="flex justify-between font-mono text-[10px] mb-1" style="color: var(--text-dim);">
                 <span data-i18n="panel_legal_status">ESTADO_LEGAL</span>
@@ -621,7 +609,6 @@
 
           </div>
 
-          <!-- Badge flotante -->
           <div class="absolute -bottom-4 -right-4 border rounded-lg px-3 py-2 flex items-center gap-2 shadow-lg" style="background: var(--bg); border-color: var(--border-strong);">
             <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--neon);"></span>
             <span class="font-mono text-[10px]" style="color: var(--neon);" data-i18n="panel_active">SISTEMA_ACTIVO</span>
@@ -751,7 +738,7 @@
     </div>
   </section>
 
-    <!-- ============================================ -->
+  <!-- ============================================ -->
   <!-- FOOTER INSTITUCIONAL -->
   <!-- ============================================ -->
   <footer class="border-t py-16" style="background: var(--bg); border-color: var(--border-color);">
@@ -769,9 +756,9 @@
           <!-- CICPC -->
           <div class="institution-badge">
             <img
-              src="https://raw.githubusercontent.com/Dariusnet24/p2pbufet/main/frontend/img/CICPC%20LOGO.png"
+              src="/img/cicpc.png"
               alt="CICPC"
-              onerror="this.onerror=null; this.parentElement.classList.add('institution-badge--fallback'); this.replaceWith(Object.assign(document.createElement('span'), {className: 'institution-fallback-icon', textContent: 'CICPC'}));"
+              onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');"
             />
             <span>CICPC</span>
           </div>
@@ -779,9 +766,9 @@
           <!-- Fiscalía -->
           <div class="institution-badge">
             <img
-              src="https://raw.githubusercontent.com/Dariusnet24/p2pbufet/main/frontend/img/fiscalia-Venezuela.svg"
+              src="/img/fiscalia.svg"
               alt="Fiscalía"
-              onerror="this.onerror=null; this.parentElement.classList.add('institution-badge--fallback'); this.replaceWith(Object.assign(document.createElement('span'), {className: 'institution-fallback-icon', textContent: 'MP'}));"
+              onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');"
             />
             <span data-i18n="inst_fiscalia">Fiscalía</span>
           </div>
@@ -789,9 +776,9 @@
           <!-- SUDEBAN -->
           <div class="institution-badge">
             <img
-              src="https://raw.githubusercontent.com/Dariusnet24/p2pbufet/main/frontend/img/SUDEBAN.png"
+              src="/img/sudeban.png"
               alt="SUDEBAN"
-              onerror="this.onerror=null; this.parentElement.classList.add('institution-badge--fallback'); this.replaceWith(Object.assign(document.createElement('span'), {className: 'institution-fallback-icon', textContent: 'SB'}));"
+              onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');"
             />
             <span>SUDEBAN</span>
           </div>
@@ -821,9 +808,6 @@
   <!-- SISTEMA DE TEMAS E IDIOMAS                   -->
   <!-- ============================================ -->
   <script>
-    // ============================================
-    // TRADUCCIONES
-    // ============================================
     const translations = {
       es: {
         nav_services: '[ SERVICIOS ]',
@@ -887,7 +871,6 @@
         form_privacy: '🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente',
         footer_institutions: '// ORGANISMOS_ANTE_LOS_QUE_OPERAMOS',
         inst_fiscalia: 'Fiscalía',
-        inst_sepinami: 'SEPINAMI',
         footer_rights: 'Todos_los_derechos_reservados',
         footer_legal: '[ LEGAL ]',
         footer_privacy: '[ PRIVACIDAD ]',
@@ -955,7 +938,6 @@
         form_privacy: '🔒 END_TO_END_ENCRYPTION · Attorney-client privilege',
         footer_institutions: '// AGENCIES_WE_OPERATE_BEFORE',
         inst_fiscalia: 'Prosecutor',
-        inst_sepinami: 'SEPINAMI',
         footer_rights: 'All_rights_reserved',
         footer_legal: '[ LEGAL ]',
         footer_privacy: '[ PRIVACY ]',
@@ -963,31 +945,24 @@
       }
     };
 
-    // ============================================
-    // SISTEMA DE IDIOMA
-    // ============================================
     function setLanguage(lang) {
       document.documentElement.lang = lang;
       const dict = translations[lang] || translations.es;
 
-      // Traducir todos los elementos con data-i18n
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key] !== undefined) el.textContent = dict[key];
       });
 
-      // Traducir placeholders
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
         if (dict[key] !== undefined) el.placeholder = dict[key];
       });
 
-      // Actualizar título
       document.title = lang === 'en'
         ? 'CRYPTO_LAW · Blockchain Financial Criminal Defense'
         : 'BUFETE_CRIPTO · Defensa Penal Financiera Blockchain';
 
-      // Persistir
       try { localStorage.setItem('bufete_lang', lang); } catch(e) {}
       updateLangButtons(lang);
     }
@@ -998,9 +973,6 @@
       });
     }
 
-    // ============================================
-    // SISTEMA DE TEMA
-    // ============================================
     function setTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -1014,21 +986,15 @@
       });
     }
 
-    // ============================================
-    // EVENT LISTENERS
-    // ============================================
     document.addEventListener('DOMContentLoaded', () => {
-      // Botones de idioma
       document.querySelectorAll('[data-lang-btn]').forEach(btn => {
         btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-btn')));
       });
 
-      // Botones de tema
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
         btn.addEventListener('click', () => setTheme(btn.getAttribute('data-theme-btn')));
       });
 
-      // Aplicar preferencias guardadas
       let savedLang = 'es';
       let savedTheme = 'dark';
       try {
