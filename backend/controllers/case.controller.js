@@ -267,9 +267,9 @@ async function publicIntake(req, res, next) {
       logger.warn({ err: e.message }, 'No se pudo generar cobro apertura');
     }
 
-    const activationUrl = activationToken
-      ? `${process.env.FRONTEND_URL || 'https://frontend-production-c295.up.railway.app'}/activate.html?token=${activationToken}`
-      : null;
+ const activationUrl = activationToken
+  ? `${process.env.FRONTEND_URL || 'https://frontend-production-c295.up.railway.app'}/activate.html?token=${activationToken}`
+  : null;
 
     res.status(201).json({
       success: true,
