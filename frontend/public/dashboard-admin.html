@@ -16,12 +16,17 @@
       --danger: #dc2626; --radius: 12px;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
-      font-family: 'Space Grotesk', sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+    }
     .mono { font-family: 'IBM Plex Mono', monospace; }
-    .navbar { background: var(--surface); border-bottom: 1px solid var(--border);
+    .navbar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 1rem 2rem; display: flex; justify-content: space-between;
-      align-items: center; position: sticky; top: 0; z-index: 50; }
+      align-items: center; position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 2px 8px rgba(10,10,20,0.04);
+    }
     .navbar-logo { display: flex; align-items: center; gap: 0.75rem;
       font-weight: 800; font-size: 1.1rem; }
     .logo-mark { width: 32px; height: 32px; border: 2px solid var(--amber);
@@ -56,7 +61,8 @@
     .grid { display: grid; gap: 1.25rem;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
     .card { background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.25rem; transition: all 0.25s; }
+      border-radius: var(--radius); padding: 1.25rem; transition: all 0.25s;
+      box-shadow: 0 1px 3px rgba(10,10,20,0.04); }
     .card:hover { border-color: var(--amber);
       box-shadow: 0 8px 24px rgba(217,119,6,0.12); transform: translateY(-2px); }
     .card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
@@ -112,9 +118,113 @@
       width: 100%; padding: 0.7rem; background: var(--surface-2);
       border: 1px solid var(--border); border-radius: 8px;
       font-family: inherit; }
+
+    /* Modales mejorados */
+    .modal-checkbox-list {
+      display: flex; flex-direction: column; gap: 0.5rem;
+      max-height: 300px; overflow-y: auto;
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 1rem; background: var(--surface-2);
+    }
+    .modal-checkbox-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.6rem; background: white; border-radius: 6px;
+      cursor: pointer; transition: all 0.15s;
+      border: 1px solid transparent;
+    }
+    .modal-checkbox-item:hover { border-color: var(--neon); }
+    .modal-checkbox-item input[type="checkbox"] {
+      width: 18px; height: 18px; cursor: pointer;
+    }
+    .modal-checkbox-item .lawyer-info { flex: 1; }
+    .modal-checkbox-item .lawyer-name { font-weight: 600; font-size: 0.9rem; }
+    .modal-checkbox-item .lawyer-email {
+      font-size: 0.75rem; color: var(--text-muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .modal-radio-list {
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .modal-radio-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.75rem 1rem; background: white; border-radius: 8px;
+      cursor: pointer; border: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .modal-radio-item:hover { border-color: var(--amber); }
+    .modal-radio-item input[type="radio"] {
+      width: 18px; height: 18px; cursor: pointer;
+    }
+    .modal-radio-item.checked {
+      border-color: var(--amber);
+      background: color-mix(in srgb, var(--amber) 5%, white);
+    }
+    .modal-actions {
+      display: flex; gap: 0.5rem; justify-content: flex-end;
+      margin-top: 1.5rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .modal-loading { text-align: center; padding: 2rem; color: var(--text-muted);
+      font-family: 'IBM Plex Mono', monospace; }
+
+    /* Menú de usuario */
+    .user-menu-wrap { position: relative; display: flex; align-items: center; gap: 0.75rem; }
+    .user-trigger {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.75rem 0.4rem 0.4rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; cursor: pointer; transition: all 0.2s;
+    }
+    .user-trigger:hover { border-color: var(--amber); }
+    .user-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--amber); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .user-email {
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+      color: var(--text-muted); max-width: 180px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    @media (max-width: 768px) { .user-email { display: none; } }
+    .user-dropdown {
+      position: absolute; top: calc(100% + 0.5rem); right: 0;
+      background: white; border: 1px solid var(--border);
+      border-radius: 12px; min-width: 220px;
+      box-shadow: 0 12px 32px rgba(10,10,20,0.15);
+      opacity: 0; pointer-events: none; transform: translateY(-8px);
+      transition: all 0.2s; z-index: 100; overflow: hidden;
+    }
+    .user-dropdown.show {
+      opacity: 1; pointer-events: all; transform: translateY(0);
+    }
+    .user-dropdown__header {
+      padding: 1rem; border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .user-dropdown__header strong { display: block; font-size: 0.9rem; margin-bottom: 0.15rem; }
+    .user-dropdown__header span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem; color: var(--text-muted);
+    }
+    .user-dropdown__item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.75rem 1rem; text-decoration: none;
+      color: var(--text); font-size: 0.9rem;
+      border: none; background: transparent;
+      width: 100%; text-align: left; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .user-dropdown__item:hover { background: var(--surface-2); }
+    .user-dropdown__item.danger { color: var(--danger); }
+    .user-dropdown__divider { height: 1px; background: var(--border); margin: 0.25rem 0; }
   </style>
 </head>
 <body>
+
 <header class="navbar">
   <div class="navbar-logo">
     <div class="logo-mark"><span>B</span></div>
@@ -125,9 +235,23 @@
       </div>
     </div>
   </div>
-  <div style="display:flex;gap:1rem;align-items:center;">
-    <span class="user-badge" id="userBadge">Cargando...</span>
-    <button class="btn-logout" id="logoutBtn">▸ Salir</button>
+
+  <div class="user-menu-wrap">
+    <button class="user-trigger" id="userTrigger">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <span class="user-email" id="userEmail">Cargando...</span>
+      <span style="color:var(--text-muted);font-size:0.7rem;">▾</span>
+    </button>
+    <div class="user-dropdown" id="userDropdown">
+      <div class="user-dropdown__header">
+        <strong id="userDropdownName">—</strong>
+        <span id="userDropdownEmail">—</span>
+      </div>
+      <a href="/profile.html" class="user-dropdown__item">👤 Mi perfil</a>
+      <a href="/" class="user-dropdown__item">🏠 Ir al inicio</a>
+      <div class="user-dropdown__divider"></div>
+      <button class="user-dropdown__item danger" id="logoutBtn">🚪 Cerrar sesión</button>
+    </div>
   </div>
 </header>
 
@@ -152,6 +276,38 @@
   </section>
 </main>
 
+<!-- Modal Asignar Abogados -->
+<div class="modal-overlay" id="assignModal">
+  <div class="modal">
+    <h2>👨‍⚖️ Asignar abogados al caso <span id="assignCaseCode" class="mono" style="color:var(--amber);"></span></h2>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">
+      Marca los abogados que tendrán acceso a este expediente.
+    </p>
+    <div id="assignLawyersList">
+      <div class="modal-loading">Cargando abogados...</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeAssignModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveAssignments()">💾 Guardar asignaciones</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cambiar Estado -->
+<div class="modal-overlay" id="statusModal">
+  <div class="modal">
+    <h2>🔄 Cambiar estado <span id="statusCaseCode" class="mono" style="color:var(--amber);"></span></h2>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">
+      Selecciona el nuevo estado del expediente.
+    </p>
+    <div id="statusOptions" class="modal-radio-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeStatusModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveStatus()">💾 Cambiar estado</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const API_BASE = window.location.hostname === 'localhost'
   ? 'http://localhost:8080/api'
@@ -160,6 +316,15 @@ const API_BASE = window.location.hostname === 'localhost'
 const state = {
   user: null, metrics: null, cases: [], users: [], lawyers: [],
   orders: [], settings: null, activeTab: 'metrics'
+};
+
+const modalState = {
+  assignCaseId: null,
+  assignCaseCode: '',
+  selectedLawyerIds: new Set(),
+  statusCaseId: null,
+  statusCaseCode: '',
+  selectedStatus: null
 };
 
 function getToken() { try { return localStorage.getItem('token'); } catch(e) { return null; } }
@@ -195,6 +360,16 @@ const STATUS_MAP = {
   ESPERANDO_CLIENTE: ['Esperando cliente', 'badge-warn'],
   CONCLUIDO: ['Concluido', 'badge-ok'],
   ARCHIVADO: ['Archivado', 'badge-info']
+};
+
+const STATUS_LABELS = {
+  PENDIENTE_ASIGNACION: { label: '⏳ Pendiente de asignación', desc: 'Aún no se ha asignado abogado' },
+  EN_REVISION:          { label: '🔍 En revisión',              desc: 'El admin está revisando el caso' },
+  ASIGNADO:             { label: '👨‍⚖️ Asignado',                desc: 'Abogado(s) asignado(s) al caso' },
+  EN_PROGRESO:          { label: '⚙️ En progreso',              desc: 'El equipo está trabajando activamente' },
+  ESPERANDO_CLIENTE:    { label: '⏸️ Esperando cliente',        desc: 'Necesitamos respuesta o pago del cliente' },
+  CONCLUIDO:            { label: '✅ Concluido',                desc: 'El caso fue resuelto' },
+  ARCHIVADO:            { label: '📦 Archivado',                desc: 'Cerrado administrativamente' }
 };
 
 // ============ MÉTRICAS ============
@@ -261,7 +436,7 @@ function renderCases() {
           <li><span>👤</span><span>${cs.client_name} (${cs.client_email})</span></li>
           <li><span>📋</span><span>${cs.case_type}</span></li>
           <li><span>⚡</span><span>Prioridad: ${cs.priority}</span></li>
-          <li><span>👨‍⚖️</span><span>Abogados asignados: ${cs.lawyers_count || 0}</span></li>
+          <li><span>👨‍⚖️</span><span>Abogados: ${cs.lawyers_count || 0}</span></li>
         </ul>
         <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.25rem;">
           <button class="btn btn-primary" onclick="openCaseDetail(${cs.id})">Ver</button>
@@ -464,55 +639,153 @@ async function saveSettings() {
 }
 
 // ============ ACCIONES ============
-window.openCaseDetail = async (id) => {
-  try {
-    const d = await apiFetch(`/cases/${id}`);
-    const c = d.case;
-    alert(
-      `📁 ${c.case_code}\n` +
-      `Cliente: ${c.client_name}\n` +
-      `Email: ${c.client_email}\n` +
-      `Tel: ${c.client_phone || 'N/A'}\n` +
-      `Estado: ${c.status}\n` +
-      `Tipo: ${c.case_type}\n` +
-      `Abogados: ${d.lawyers.length}\n` +
-      `Documentos: ${d.documents.length}\n` +
-      `Citas: ${d.appointments.length}\n` +
-      `Pagos: ${d.payments.length}\n\n` +
-      `Descripción:\n${c.description}`
-    );
-  } catch (e) { alert('Error: ' + e.message); }
+window.openCaseDetail = (id) => {
+  window.location.href = `/case-detail.html?id=${id}`;
 };
 
 window.openAssignModal = async (caseId) => {
-  const lawyersList = state.lawyers.map(l =>
-    `${l.id} - ${l.full_name} (${l.email})`).join('\n');
-  const input = prompt(`Abogados disponibles:\n${lawyersList}\n\nIngresa el ID del abogado a asignar:`);
-  if (!input) return;
-  const lawyerId = Number(input);
   try {
-    await apiFetch(`/cases/${caseId}/assign`, {
-      method: 'POST',
-      body: JSON.stringify({ lawyer_id: lawyerId, is_lead: true })
-    });
-    alert('✅ Abogado asignado');
+    const caseData = await apiFetch(`/cases/${caseId}`);
+    const currentLawyerIds = new Set(
+      (caseData.lawyers || []).map(l => l.lawyer_id)
+    );
+
+    modalState.assignCaseId = caseId;
+    modalState.assignCaseCode = caseData.case.case_code;
+    modalState.selectedLawyerIds = new Set(currentLawyerIds);
+
+    document.getElementById('assignCaseCode').textContent = caseData.case.case_code;
+
+    const list = document.getElementById('assignLawyersList');
+    if (!state.lawyers.length) {
+      list.innerHTML = '<div class="modal-loading">No hay abogados registrados. Crea uno desde la pestaña Usuarios.</div>';
+    } else {
+      list.innerHTML = `
+        <div class="modal-checkbox-list">
+          ${state.lawyers.map(l => `
+            <label class="modal-checkbox-item">
+              <input type="checkbox" data-lawyer-id="${l.id}"
+                ${currentLawyerIds.has(l.id) ? 'checked' : ''}
+                onchange="toggleLawyerSelection(${l.id}, this.checked)" />
+              <div class="lawyer-info">
+                <div class="lawyer-name">${l.full_name}</div>
+                <div class="lawyer-email">${l.email}</div>
+              </div>
+            </label>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    document.getElementById('assignModal').classList.add('show');
+  } catch (e) {
+    alert('Error al cargar el caso: ' + e.message);
+  }
+};
+
+window.toggleLawyerSelection = (lawyerId, checked) => {
+  if (checked) modalState.selectedLawyerIds.add(lawyerId);
+  else modalState.selectedLawyerIds.delete(lawyerId);
+};
+
+window.closeAssignModal = () => {
+  document.getElementById('assignModal').classList.remove('show');
+  modalState.assignCaseId = null;
+  modalState.selectedLawyerIds.clear();
+};
+
+window.saveAssignments = async () => {
+  const caseId = modalState.assignCaseId;
+  if (!caseId) return;
+
+  try {
+    const caseData = await apiFetch(`/cases/${caseId}`);
+    const currentIds = new Set((caseData.lawyers || []).map(l => l.lawyer_id));
+    const newIds = modalState.selectedLawyerIds;
+
+    const toAssign = [...newIds].filter(id => !currentIds.has(id));
+    const toRevoke = [...currentIds].filter(id => !newIds.has(id));
+
+    for (const lawyerId of toAssign) {
+      await apiFetch(`/cases/${caseId}/assign`, {
+        method: 'POST',
+        body: JSON.stringify({ lawyer_id: lawyerId, is_lead: false })
+      });
+    }
+
+    for (const lawyerId of toRevoke) {
+      await apiFetch(`/cases/${caseId}/assign/${lawyerId}`, {
+        method: 'DELETE'
+      });
+    }
+
+    alert(`✅ Asignaciones actualizadas\n+ ${toAssign.length} asignados\n- ${toRevoke.length} revocados`);
+    closeAssignModal();
     loadAll();
-  } catch (e) { alert('Error: ' + e.message); }
+  } catch (e) {
+    alert('Error al guardar: ' + e.message);
+  }
 };
 
 window.openStatusModal = async (caseId) => {
-  const statuses = ['PENDIENTE_ASIGNACION','EN_REVISION','ASIGNADO',
-    'EN_PROGRESO','ESPERANDO_CLIENTE','CONCLUIDO','ARCHIVADO'];
-  const input = prompt(`Estados disponibles:\n${statuses.join('\n')}\n\nNuevo estado:`);
-  if (!input || !statuses.includes(input)) return;
+  try {
+    const caseData = await apiFetch(`/cases/${caseId}`);
+
+    modalState.statusCaseId = caseId;
+    modalState.statusCaseCode = caseData.case.case_code;
+    modalState.selectedStatus = caseData.case.status;
+
+    document.getElementById('statusCaseCode').textContent = caseData.case.case_code;
+
+    const options = document.getElementById('statusOptions');
+    options.innerHTML = Object.entries(STATUS_LABELS).map(([key, info]) => `
+      <label class="modal-radio-item ${key === caseData.case.status ? 'checked' : ''}"
+             data-status="${key}">
+        <input type="radio" name="caseStatus" value="${key}"
+          ${key === caseData.case.status ? 'checked' : ''}
+          onchange="selectStatus('${key}')" />
+        <div>
+          <div style="font-weight:600;">${info.label}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">${info.desc}</div>
+        </div>
+      </label>
+    `).join('');
+
+    document.getElementById('statusModal').classList.add('show');
+  } catch (e) {
+    alert('Error al cargar el caso: ' + e.message);
+  }
+};
+
+window.selectStatus = (status) => {
+  modalState.selectedStatus = status;
+  document.querySelectorAll('.modal-radio-item').forEach(el => {
+    el.classList.toggle('checked', el.dataset.status === status);
+  });
+};
+
+window.closeStatusModal = () => {
+  document.getElementById('statusModal').classList.remove('show');
+  modalState.statusCaseId = null;
+  modalState.selectedStatus = null;
+};
+
+window.saveStatus = async () => {
+  const caseId = modalState.statusCaseId;
+  const newStatus = modalState.selectedStatus;
+  if (!caseId || !newStatus) return;
+
   try {
     await apiFetch(`/cases/${caseId}/status`, {
       method: 'PATCH',
-      body: JSON.stringify({ status: input })
+      body: JSON.stringify({ status: newStatus })
     });
     alert('✅ Estado actualizado');
+    closeStatusModal();
     loadAll();
-  } catch (e) { alert('Error: ' + e.message); }
+  } catch (e) {
+    alert('Error al cambiar estado: ' + e.message);
+  }
 };
 
 window.toggleUser = async (id) => {
@@ -595,6 +868,15 @@ async function loadAll() {
 
 document.getElementById('logoutBtn').onclick = logout;
 
+document.getElementById('userTrigger').onclick = (e) => {
+  e.stopPropagation();
+  document.getElementById('userDropdown').classList.toggle('show');
+};
+
+document.addEventListener('click', () => {
+  document.getElementById('userDropdown').classList.remove('show');
+});
+
 (function init() {
   const token = getToken();
   const user = getUser();
@@ -604,9 +886,31 @@ document.getElementById('logoutBtn').onclick = logout;
     else window.location.href = '/dashboard-client.html';
     return;
   }
-  document.getElementById('userBadge').textContent = user.email + ' · Admin';
+
+  // User menu
+  document.getElementById('userEmail').textContent = user.email;
+  document.getElementById('userDropdownName').textContent = user.full_name || user.email;
+  document.getElementById('userDropdownEmail').textContent = user.email;
+
+  const avatarEl = document.getElementById('userAvatar');
+  if (user.avatar_url) {
+    avatarEl.innerHTML = `<img src="${user.avatar_url}" alt="avatar" />`;
+  } else {
+    avatarEl.textContent = (user.full_name || user.email).charAt(0).toUpperCase();
+  }
+
+  // Refresh avatar from backend
+  apiFetch('/users/me').then(d => {
+    const u = d.user;
+    if (u.avatar_url) {
+      document.getElementById('userAvatar').innerHTML =
+        `<img src="${u.avatar_url}" alt="avatar" />`;
+    }
+  }).catch(() => {});
+
   loadAll();
 })();
 </script>
+
 </body>
 </html>
