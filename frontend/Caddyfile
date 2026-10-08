@@ -1,4 +1,6 @@
 :{$PORT:8080} {
-    root * .
+    root * /app
     file_server
+    try_files {path} {path}/ /index.html
+    encode gzip
 }
