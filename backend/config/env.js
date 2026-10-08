@@ -12,13 +12,11 @@ const envSchema = z.object({
   DB_NAME: z.string().min(1),
   DB_SSL: z.string().optional(),
 
-  JWT_SECRET: z.string().min(32, 'JWT_SECRET debe tener al menos 32 chars'),
+  JWT_SECRET: z.string().min(32),
   JWT_EXPIRES_IN: z.string().default('8h'),
 
   IMGBB_API_KEY: z.string().min(10),
-
-  APP_ENCRYPTION_KEY: z.string().length(64,
-    'APP_ENCRYPTION_KEY debe ser 64 hex chars (32 bytes)'),
+  APP_ENCRYPTION_KEY: z.string().length(64),
 
   FRONTEND_URL: z.string().url().optional(),
   ALLOWED_ORIGINS: z.string().optional()
