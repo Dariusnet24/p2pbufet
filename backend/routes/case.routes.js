@@ -6,66 +6,31 @@ const { scopeFilter, assertCaseAccess } = require('../middlewares/caseAccess');
 const { loginLimiter } = require('../middlewares/rateLimiter');
 const ctrl = require('../controllers/case.controller');
 
-// ============================================================
-// 🌐 RUTA PÚBLICA — INTAKE DE EMERGENCIA (SOS)
-// No requiere autenticación. Rate limited por IP.
-// ============================================================
-router.post(
-  '/public-intake',
-  loginLimiter,           // 10 solicitudes / 15 min por IP
-  ctrl.publicIntake
-);
+// Ruta pública SOS
+router.post('/public-intake', loginLimiter, ctrl.publicIntake);
 
-// ============================================================
-// RUTAS AUTENTICADAS
-// ============================================================
+// Listar casos (scope por rol)
+router.get('/', auth, scopeFilter('cases'), ctrl.listMine);
 
-// Listar casos del usuario (scope: client ve los suyos, lawyer los suyos, admin todos)
-router.get(
-  '/',
-  auth,
-  scopeFilter('cases'),
-  ctrl.listMine
-);
+// Crear caso (solo cliente)
+router.post('/', auth, requireRole('client'), ctrl.createValidators, ctrl.create);
 
-// Crear caso (cualquier usuario autenticado; cliente solo para sí mismo)
-router.post(
-  '/',
-  auth,
-  ctrl.createValidators,
-  ctrl.create
-);
+// Detalle de un caso
+router.get('/:id', auth, assertCaseAccess, ctrl.detail);
 
-// Detalle de un caso específico (con validación de acceso)
-router.get(
-  '/:id',
-  auth,
-  assertCaseAccess,
-  ctrl.detail
-);
+// Agregar update al caso
+router.post('/:id/updates', auth, assertCaseAccess, ctrl.addUpdate);
 
-// Agregar actuación / update al caso
-router.post(
-  '/:id/updates',
-  auth,
-  assertCaseAccess,
-  ctrl.addUpdate
-);
+// Solo admin: asignar abogado
+router.post('/:id/assign',
+  auth, requireRole('admin'), assertCaseAccess, ctrl.assignLawyer);
 
-// ============================================================
-// RUTAS SOLO ADMIN
-// ============================================================
+// Solo admin: revocar abogado
+router.delete('/:id/assign/:lawyerId',
+  auth, requireRole('admin'), assertCaseAccess, ctrl.revokeLawyer);
 
-// Asignar abogado a un caso
-router.post(
-  '/admin/assign',
-  auth,
-  requireRole('admin'),
-  (req, res, next) => {
-    // Manejado por admin.controller en /admin/cases/assign
-    // Este endpoint queda como placeholder por si se necesita
-    next();
-  }
-);
+// Solo admin: cambiar estado
+router.patch('/:id/status',
+  auth, requireRole('admin'), assertCaseAccess, ctrl.updateStatus);
 
 module.exports = router;
