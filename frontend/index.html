@@ -4,24 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Bufete Legal Cripto-P2P · Blindaje Jurídico Blockchain</title>
+  <title>BUFETE_CRIPTO · Defensa Penal Financiera Blockchain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace']
           },
           colors: {
-            ink: '#0a0a0a',
-            paper: '#fafafa',
-            cyan: { DEFAULT: '#00e5ff', dark: '#00b8cc' },
-            violet: { DEFAULT: '#7c3aed', dark: '#5b21b6' }
+            void: '#050507',
+            panel: '#0d0d12',
+            neon: '#00ff9d',
+            plasma: '#b537f2',
+            amber: '#ffb800'
           }
         }
       }
@@ -29,242 +30,349 @@
   </script>
   <style>
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; }
-    
-    /* Grid de fondo sutil */
-    .grid-bg {
-      background-image:
-        linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #050507;
+      color: #e0e0e0;
+      overflow-x: hidden;
     }
 
-    /* Subrayado animado */
-    .nav-link { position: relative; }
-    .nav-link::after {
+    /* Líneas de escaneo */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0,
+        transparent 2px,
+        rgba(0,255,157,0.02) 2px,
+        rgba(0,255,157,0.02) 4px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Glow neón */
+    .glow-neon { text-shadow: 0 0 10px rgba(0,255,157,0.5), 0 0 30px rgba(0,255,157,0.3); }
+    .glow-plasma { text-shadow: 0 0 10px rgba(181,55,242,0.5), 0 0 30px rgba(181,55,242,0.3); }
+    
+    /* Border neón */
+    .neon-border {
+      border: 1px solid rgba(0,255,157,0.3);
+      box-shadow: 0 0 20px rgba(0,255,157,0.1), inset 0 0 20px rgba(0,255,157,0.05);
+    }
+
+    /* Efecto glitch */
+    @keyframes glitch {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+    }
+    .glitch:hover { animation: glitch 0.3s infinite; }
+
+    /* Partículas tipo pixels cayendo */
+    @keyframes fall {
+      0% { transform: translateY(-100vh); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+    .falling {
+      position: absolute;
+      width: 2px;
+      height: 20px;
+      background: linear-gradient(to bottom, transparent, #00ff9d);
+      animation: fall linear infinite;
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee { animation: marquee 30s linear infinite; }
+
+    /* Botón ciberpunk */
+    .btn-cyber {
+      position: relative;
+      background: transparent;
+      border: 1px solid #00ff9d;
+      color: #00ff9d;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: all 0.3s;
+    }
+    .btn-cyber:hover {
+      background: #00ff9d;
+      color: #050507;
+      box-shadow: 0 0 30px rgba(0,255,157,0.6);
+    }
+
+    /* Card holográfico */
+    .holo-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(13,13,18,0.9) 0%, rgba(5,5,7,0.9) 100%);
+      border: 1px solid rgba(0,255,157,0.15);
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+    .holo-card::before {
       content: '';
       position: absolute;
-      bottom: -4px; left: 0;
-      width: 0%; height: 2px;
-      background: linear-gradient(90deg, #00e5ff, #7c3aed);
-      transition: width 0.3s ease;
+      inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(0,255,157,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
     }
-    .nav-link:hover::after { width: 100%; }
+    .holo-card:hover {
+      border-color: rgba(0,255,157,0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,255,157,0.15);
+    }
+    .holo-card:hover::before { opacity: 1; }
 
-    /* Partículas flotantes */
-    .particle {
+    /* Esquinas decorativas */
+    .corner {
       position: absolute;
-      width: 4px; height: 4px;
-      background: #00e5ff;
-      border-radius: 50%;
-      opacity: 0.4;
-      box-shadow: 0 0 10px #00e5ff;
-      animation: float 8s infinite ease-in-out;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #00ff9d;
     }
-    @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
-      50% { transform: translateY(-40px) scale(1.4); opacity: 0.8; }
-    }
-
-    /* Texto gradiente */
-    .gradient-text {
-      background: linear-gradient(135deg, #0a0a0a 0%, #00b8cc 50%, #7c3aed 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Glow cian */
-    .glow-cyan { box-shadow: 0 0 30px rgba(0,229,255,0.3); }
-    .glow-violet { box-shadow: 0 0 30px rgba(124,58,237,0.3); }
   </style>
 </head>
-<body class="bg-paper text-ink antialiased">
+<body class="font-display">
 
   <!-- ============================================ -->
-  <!-- NAVBAR STICKY -->
+  <!-- NAVBAR -->
   <!-- ============================================ -->
-  <header class="fixed top-0 left-0 w-full bg-paper/85 backdrop-blur-md border-b border-ink/10 z-50">
+  <header class="fixed top-0 left-0 w-full bg-void/80 backdrop-blur-lg border-b border-neon/20 z-50">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
       
       <div class="flex items-center gap-3">
-        <!-- Hexágono con "B" -->
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-          <path d="M20 2L36 11v18L20 38 4 29V11z" fill="#0a0a0a"/>
-          <path d="M20 2L36 11v18L20 38 4 29V11z" stroke="#00e5ff" stroke-width="1.5" fill="none" opacity="0.6"/>
-          <text x="20" y="26" text-anchor="middle" fill="#00e5ff" font-family="Inter" font-weight="900" font-size="16">B</text>
-        </svg>
-        <span class="text-xl font-black tracking-tight">
-          Bufete<span class="text-cyan">Cripto</span>
-        </span>
+        <div class="relative w-10 h-10 flex items-center justify-center">
+          <div class="absolute inset-0 border-2 border-neon rotate-45 animate-pulse"></div>
+          <span class="relative font-mono font-bold text-neon">B</span>
+        </div>
+        <div class="font-mono text-sm">
+          <p class="text-neon font-bold glow-neon">BUFETE_CRIPTO</p>
+          <p class="text-xs text-white/40">// v2.0</p>
+        </div>
       </div>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm uppercase tracking-wider">
-        <a href="#servicios" class="nav-link">Servicios</a>
-        <a href="#blindaje" class="nav-link">Blindaje P2P</a>
-        <a href="#emergencia" class="nav-link">Caso Urgente</a>
-        <a href="/login" class="ml-4 px-6 py-2 border-2 border-ink text-ink font-semibold hover:bg-ink hover:text-cyan transition-all duration-300 font-mono text-xs">
-          → AREA_CLIENTES
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-mono">
+        <a href="#servicios" class="hover:text-neon transition">[ SERVICIOS ]</a>
+        <a href="#blindaje" class="hover:text-neon transition">[ BLINDAJE ]</a>
+        <a href="#emergencia" class="hover:text-neon transition">[ SOS ]</a>
+        <a href="/login" class="btn-cyber px-5 py-2 text-xs">
+          ▸ ACCEDER
         </a>
       </nav>
 
-      <button class="md:hidden text-2xl">☰</button>
+      <button class="md:hidden text-2xl text-neon">≡</button>
+    </div>
+
+    <!-- Marquee de alerta -->
+    <div class="bg-neon/10 border-y border-neon/20 py-1.5 overflow-hidden">
+      <div class="marquee flex whitespace-nowrap font-mono text-xs text-neon/70 uppercase tracking-widest">
+        <span class="px-8">⚠ ALERTA · Citaciones CICPC activas en Venezuela</span>
+        <span class="px-8">● Defensa penal financiera 24/7</span>
+        <span class="px-8">⚠ Bloqueos bancarios SUDEBAN en aumento</span>
+        <span class="px-8">● Confidencialidad absoluta cliente-abogado</span>
+        <span class="px-8">⚠ ALERTA · Citaciones CICPC activas en Venezuela</span>
+        <span class="px-8">● Defensa penal financiera 24/7</span>
+        <span class="px-8">⚠ Bloqueos bancarios SUDEBAN en aumento</span>
+        <span class="px-8">● Confidencialidad absoluta cliente-abogado</span>
+      </div>
     </div>
   </header>
 
   <!-- ============================================ -->
-  <!-- HERO -->
+  <!-- HERO MATRIX -->
   <!-- ============================================ -->
-  <section class="relative min-h-screen flex items-center overflow-hidden pt-24 grid-bg">
+  <section class="relative min-h-screen flex items-center overflow-hidden pt-32">
     
-    <!-- Partículas -->
+    <!-- Partículas cayendo -->
     <div class="absolute inset-0 pointer-events-none">
-      <div class="particle" style="top:15%;left:10%"></div>
-      <div class="particle" style="top:70%;left:85%;animation-delay:2s"></div>
-      <div class="particle" style="top:40%;left:75%;animation-delay:4s"></div>
-      <div class="particle" style="top:80%;left:20%;animation-delay:1s"></div>
-      <div class="particle" style="top:25%;left:90%;animation-delay:3s"></div>
+      <div class="falling" style="left:5%;animation-duration:4s"></div>
+      <div class="falling" style="left:15%;animation-duration:6s;animation-delay:1s"></div>
+      <div class="falling" style="left:25%;animation-duration:5s;animation-delay:2s"></div>
+      <div class="falling" style="left:45%;animation-duration:7s;animation-delay:0.5s"></div>
+      <div class="falling" style="left:65%;animation-duration:5.5s;animation-delay:1.5s"></div>
+      <div class="falling" style="left:80%;animation-duration:6.5s;animation-delay:2.5s"></div>
+      <div class="falling" style="left:92%;animation-duration:4.5s;animation-delay:3s"></div>
     </div>
 
-    <div class="relative max-w-7xl mx-auto px-6 py-20 md:py-32 w-full">
-      <div class="grid md:grid-cols-2 gap-16 items-center">
-        
-        <!-- Texto -->
-        <div class="space-y-8">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 border border-ink/20 text-ink/70 text-xs uppercase tracking-[0.2em] font-mono">
-            <span class="w-2 h-2 bg-cyan rounded-full animate-pulse"></span>
-            DEFENSA_LEGAL_BLOCKCHAIN
-          </span>
+    <!-- Grid neón fondo -->
+    <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(rgba(0,255,157,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,157,0.15) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);"></div>
 
-          <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.02] tracking-tight">
-            Blindaje<br />
-            <span class="gradient-text">jurídico</span><br />
-            en la era cripto.
+    <div class="relative max-w-7xl mx-auto px-6 py-20 w-full">
+      <div class="grid md:grid-cols-5 gap-12 items-center">
+        
+        <!-- Contenido (60%) -->
+        <div class="md:col-span-3 space-y-8">
+          
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span class="px-3 py-1 border border-neon/40 text-neon">● ONLINE</span>
+            <span class="text-white/40">// PROTOCOLO_LEGAL_ACTIVO</span>
+          </div>
+
+          <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tight">
+            <span class="text-white/40 font-mono text-2xl block mb-4">// DEFENSA_CRIPTO:</span>
+            <span class="text-white block">Cuando el sistema</span>
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-neon via-neon to-plasma glow-neon">
+              te señala,
+            </span>
+            <span class="text-white block">nosotros</span>
+            <span class="text-white block">
+              respondemos<span class="text-neon">_</span>
+            </span>
           </h1>
 
-          <p class="text-lg md:text-xl text-ink/60 max-w-lg leading-relaxed font-light">
-            Defensa operativa ante <strong class="text-ink font-semibold">citaciones CICPC/Fiscalía</strong>, 
-            bloqueos bancarios y disputas P2P/OTC. Contratos, NDAs y protocolos KYC/AML a la medida.
+          <p class="text-lg text-white/60 max-w-xl leading-relaxed font-mono">
+            <span class="text-neon">$</span> Defensa especializada en <span class="text-neon">citaciones CICPC/Fiscalía</span>, 
+            bloqueos bancarios y disputas P2P/OTC. Blindaje legal operativo para traders, exchanges y holders.
           </p>
 
           <div class="flex flex-wrap gap-4 pt-4">
-            <a href="#emergencia" class="px-8 py-4 bg-ink text-cyan font-semibold hover:bg-cyan hover:text-ink border-2 border-ink transition-all duration-300 shadow-xl shadow-ink/20 flex items-center gap-2">
-              <span class="font-mono text-xs">⚡</span> Reportar Caso Urgente
+            <a href="#emergencia" class="btn-cyber px-8 py-4 font-mono font-bold text-sm">
+              ⚡ REPORTAR_CASO_URGENTE
             </a>
-            <a href="#servicios" class="px-8 py-4 border-2 border-ink/30 text-ink font-medium hover:border-ink hover:bg-ink hover:text-cyan transition-all duration-300">
-              Ver Servicios →
+            <a href="#servicios" class="px-8 py-4 font-mono text-sm border border-plasma/40 text-plasma hover:bg-plasma hover:text-void transition-all duration-300">
+              ► VER_SERVICIOS
             </a>
           </div>
 
-          <!-- Trust badges -->
-          <div class="flex flex-wrap items-center gap-6 pt-6 text-xs uppercase tracking-wider text-ink/40 font-mono">
-            <span class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 bg-cyan rounded-full"></span>
-              +120 CASOS RESUELTOS
-            </span>
-            <span class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 bg-violet rounded-full"></span>
-              CICPC · FISCALÍA · SUDEBAN
-            </span>
-            <span class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 bg-ink rounded-full"></span>
-              CONFIDENCIALIDAD ABSOLUTA
-            </span>
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 max-w-lg">
+            <div>
+              <p class="font-mono text-3xl font-bold text-neon glow-neon">120+</p>
+              <p class="text-xs text-white/40 font-mono mt-1">CASOS_RESUELTOS</p>
+            </div>
+            <div>
+              <p class="font-mono text-3xl font-bold text-plasma glow-plasma">98%</p>
+              <p class="text-xs text-white/40 font-mono mt-1">EFECTIVIDAD</p>
+            </div>
+            <div>
+              <p class="font-mono text-3xl font-bold text-amber">2H</p>
+              <p class="text-xs text-white/40 font-mono mt-1">RESPUESTA_SOS</p>
+            </div>
           </div>
         </div>
 
-        <!-- Terminal mockup -->
-        <div class="relative flex justify-center md:justify-end">
-          <div class="w-full max-w-md bg-ink rounded-2xl shadow-2xl shadow-cyan/20 border border-ink overflow-hidden">
-            <!-- Barra de terminal -->
-            <div class="flex items-center gap-2 px-4 py-3 bg-black/60 border-b border-white/10">
-              <span class="w-3 h-3 rounded-full bg-red-500"></span>
-              <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-              <span class="w-3 h-3 rounded-full bg-green-500"></span>
-              <span class="ml-3 text-xs text-white/40 font-mono">bufete@cripto: ~/casos</span>
+        <!-- Terminal hack (40%) -->
+        <div class="md:col-span-2 relative">
+          <div class="holo-card p-6 font-mono text-xs">
+            <!-- Esquinas decorativas -->
+            <div class="corner top-0 left-0 border-r-0 border-b-0"></div>
+            <div class="corner top-0 right-0 border-l-0 border-b-0"></div>
+            <div class="corner bottom-0 left-0 border-r-0 border-t-0"></div>
+            <div class="corner bottom-0 right-0 border-l-0 border-t-0"></div>
+
+            <div class="flex items-center gap-2 mb-4 pb-3 border-b border-white/10">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <span class="w-2 h-2 rounded-full bg-amber"></span>
+              <span class="w-2 h-2 rounded-full bg-neon"></span>
+              <span class="ml-2 text-white/40">node@bufete: ~/defensa</span>
             </div>
-            <!-- Contenido -->
-            <div class="p-6 font-mono text-sm space-y-2 text-white/80">
-              <p><span class="text-cyan">$</span> case --init "CRIP-2025-0142"</p>
-              <p class="text-white/50">→ Verificando identidad cliente...</p>
-              <p class="text-green-400">✓ Cliente autenticado</p>
-              <p><span class="text-cyan">$</span> blindaje --protocolo P2P</p>
-              <p class="text-white/50">→ Generando NDA + Contrato...</p>
-              <p class="text-green-400">✓ Documentos listos</p>
-              <p><span class="text-cyan">$</span> defensa --citar CICPC</p>
-              <p class="text-white/50">→ Preparando escrito...</p>
-              <p class="text-yellow-400">⚡ Asignando abogado...</p>
-              <p class="text-cyan">▊</p>
+
+            <div class="space-y-2 text-white/70 leading-relaxed">
+              <p><span class="text-neon">$</span> auth --token BTC_P2P_TRADER</p>
+              <p class="text-neon">→ identidad verificada ✓</p>
+              <p class="mt-3"><span class="text-neon">$</span> scan --address 0x4f...</p>
+              <p class="text-white/50">→ analizando operaciones...</p>
+              <p class="text-amber">⚠ 47 transacciones P2P detectadas</p>
+              <p class="text-neon">→ blindaje configurado</p>
+              <p class="mt-3"><span class="text-neon">$</span> defense --prepare escrito.txt</p>
+              <p class="text-white/50">→ redactando recurso legal...</p>
+              <p class="text-plasma">► listo para presentar</p>
+              <p class="text-neon">▊</p>
+            </div>
+
+            <!-- Barra de progreso -->
+            <div class="mt-4 pt-3 border-t border-white/10">
+              <div class="flex justify-between text-white/40 mb-1">
+                <span>PROCESO</span><span class="text-neon">100%</span>
+              </div>
+              <div class="h-1 bg-white/10 overflow-hidden">
+                <div class="h-full w-full bg-gradient-to-r from-neon to-plasma"></div>
+              </div>
             </div>
           </div>
         </div>
 
       </div>
-    </div>
-
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-ink/30 animate-bounce">
-      <span class="text-[10px] uppercase tracking-[0.2em] font-mono">scroll</span>
-      <span>↓</span>
     </div>
   </section>
 
   <!-- ============================================ -->
   <!-- SERVICIOS -->
   <!-- ============================================ -->
-  <section id="servicios" class="relative py-24 bg-white">
+  <section id="servicios" class="relative py-24">
     <div class="max-w-7xl mx-auto px-6">
       
       <div class="mb-16 max-w-2xl">
-        <span class="text-xs uppercase tracking-[0.3em] text-cyan font-mono">// SERVICIOS</span>
-        <h2 class="text-4xl md:text-6xl font-black mt-4 leading-tight">
-          Defensa <span class="gradient-text">integral</span> blockchain.
+        <span class="font-mono text-xs text-neon tracking-widest">// 01_MODULES</span>
+        <h2 class="text-4xl md:text-6xl font-bold mt-4 leading-tight text-white">
+          Servicios <span class="text-plasma glow-plasma">ciber-legales</span>
         </h2>
-        <p class="text-ink/60 mt-6 text-lg">Cada servicio diseñado para blindar tus operaciones P2P/OTC ante el sistema financiero tradicional.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
         
-        <!-- Card 1 -->
-        <div class="group relative p-8 bg-paper border border-ink/10 hover:border-cyan transition-all duration-300 hover:shadow-2xl hover:shadow-cyan/10 hover:-translate-y-1">
-          <div class="text-4xl mb-4 font-mono text-cyan">01</div>
-          <h3 class="text-xl font-bold mb-3">Asistencia CICPC / Fiscalía</h3>
-          <p class="text-ink/60 text-sm leading-relaxed">Acompañamiento presencial y representación legal ante citaciones por operaciones con criptoactivos.</p>
+        <div class="holo-card p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="font-mono text-xs text-neon">[ 01 ]</span>
+            <span class="w-2 h-2 bg-neon rounded-full animate-pulse"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">Asistencia CICPC / Fiscalía</h3>
+          <p class="text-white/50 text-sm leading-relaxed font-mono">Acompañamiento presencial en citaciones por criptoactivos.</p>
         </div>
 
-        <!-- Card 2 -->
-        <div class="group relative p-8 bg-paper border border-ink/10 hover:border-violet transition-all duration-300 hover:shadow-2xl hover:shadow-violet/10 hover:-translate-y-1">
-          <div class="text-4xl mb-4 font-mono text-violet">02</div>
-          <h3 class="text-xl font-bold mb-3">Blindaje P2P / OTC</h3>
-          <p class="text-ink/60 text-sm leading-relaxed">Contratos personalizados, NDAs y protocolos KYC/AML para comerciantes cripto.</p>
+        <div class="holo-card p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="font-mono text-xs text-plasma">[ 02 ]</span>
+            <span class="w-2 h-2 bg-plasma rounded-full animate-pulse"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">Blindaje P2P / OTC</h3>
+          <p class="text-white/50 text-sm leading-relaxed font-mono">Contratos, NDAs y protocolos KYC/AML personalizados.</p>
         </div>
 
-        <!-- Card 3 -->
-        <div class="group relative p-8 bg-paper border border-ink/10 hover:border-cyan transition-all duration-300 hover:shadow-2xl hover:shadow-cyan/10 hover:-translate-y-1">
-          <div class="text-4xl mb-4 font-mono text-cyan">03</div>
-          <h3 class="text-xl font-bold mb-3">Asesoría Express 1:1</h3>
-          <p class="text-ink/60 text-sm leading-relaxed">Sesión por Zoom con un abogado especialista en tu caso concreto.</p>
+        <div class="holo-card p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="font-mono text-xs text-amber">[ 03 ]</span>
+            <span class="w-2 h-2 bg-amber rounded-full animate-pulse"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">Asesoría Express 1:1</h3>
+          <p class="text-white/50 text-sm leading-relaxed font-mono">Sesión por Zoom con abogado especialista.</p>
         </div>
 
-        <!-- Card 4 -->
-        <div class="group relative p-8 bg-paper border border-ink/10 hover:border-violet transition-all duration-300 hover:shadow-2xl hover:shadow-violet/10 hover:-translate-y-1">
-          <div class="text-4xl mb-4 font-mono text-violet">04</div>
-          <h3 class="text-xl font-bold mb-3">Desbloqueo Bancario</h3>
-          <p class="text-ink/60 text-sm leading-relaxed">Defensa ante bloqueos de cuentas por SUDEBAN, bancos nacionales y banca corresponsal.</p>
+        <div class="holo-card p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="font-mono text-xs text-neon">[ 04 ]</span>
+            <span class="w-2 h-2 bg-neon rounded-full animate-pulse"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">Desbloqueo Bancario</h3>
+          <p class="text-white/50 text-sm leading-relaxed font-mono">Defensa ante SUDEBAN y bloqueos bancarios.</p>
         </div>
 
-        <!-- Card 5 -->
-        <div class="group relative p-8 bg-paper border border-ink/10 hover:border-cyan transition-all duration-300 hover:shadow-2xl hover:shadow-cyan/10 hover:-translate-y-1">
-          <div class="text-4xl mb-4 font-mono text-cyan">05</div>
-          <h3 class="text-xl font-bold mb-3">Alianzas con Academias</h3>
-          <p class="text-ink/60 text-sm leading-relaxed">Formación y certificación en compliance cripto para operadores y exchanges.</p>
+        <div class="holo-card p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="font-mono text-xs text-plasma">[ 05 ]</span>
+            <span class="w-2 h-2 bg-plasma rounded-full animate-pulse"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">Alianzas Academias</h3>
+          <p class="text-white/50 text-sm leading-relaxed font-mono">Formación en compliance cripto para operadores.</p>
         </div>
 
-        <!-- Card 6 -->
-        <div class="group relative p-8 bg-paper border border-ink/10 hover:border-violet transition-all duration-300 hover:shadow-2xl hover:shadow-violet/10 hover:-translate-y-1">
-          <div class="text-4xl mb-4 font-mono text-violet">06</div>
-          <h3 class="text-xl font-bold mb-3">Escritos Judiciales</h3>
-          <p class="text-ink/60 text-sm leading-relaxed">Redacción de escritos, recursos y alegatos específicos para el sistema penal financiero venezolano.</p>
+        <div class="holo-card p-6">
+          <div class="flex items-start justify-between mb-4">
+            <span class="font-mono text-xs text-amber">[ 06 ]</span>
+            <span class="w-2 h-2 bg-amber rounded-full animate-pulse"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">Escritos Judiciales</h3>
+          <p class="text-white/50 text-sm leading-relaxed font-mono">Recursos y alegatos penales financieros.</p>
         </div>
 
       </div>
@@ -272,49 +380,45 @@
   </section>
 
   <!-- ============================================ -->
-  <!-- FORMULARIO URGENTE -->
+  <!-- EMERGENCIA -->
   <!-- ============================================ -->
-  <section id="emergencia" class="relative py-24 bg-ink text-white overflow-hidden">
-    
-    <!-- Grid decorativo -->
-    <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(0,229,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
-    
-    <div class="relative max-w-4xl mx-auto px-6">
+  <section id="emergencia" class="relative py-24 bg-gradient-to-b from-void via-plasma/5 to-void">
+    <div class="max-w-4xl mx-auto px-6">
       
       <div class="text-center mb-12">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 border border-cyan/40 text-cyan text-xs uppercase tracking-[0.3em] font-mono">
-          <span class="w-2 h-2 bg-cyan rounded-full animate-pulse"></span>
-          PROTOCOLO_DE_EMERGENCIA
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 border border-red-500/40 text-red-400 text-xs font-mono tracking-widest">
+          <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+          PROTOCOLO_SOS_ACTIVADO
         </span>
-        <h2 class="text-4xl md:text-6xl font-black mt-6 leading-tight">
-          ¿Recibiste una <span class="text-cyan">citación</span><br />o bloqueo bancario?
+        <h2 class="text-4xl md:text-6xl font-bold mt-6 leading-tight text-white">
+          ¿<span class="text-neon glow-neon">Citación</span> o <span class="text-red-400">bloqueo</span>?
         </h2>
-        <p class="text-white/60 mt-6 text-lg max-w-2xl mx-auto">
-          Reporta tu caso ahora. Un abogado especialista lo revisa en menos de <strong class="text-cyan">2 horas</strong>.
+        <p class="text-white/50 mt-6 font-mono text-sm">
+          &gt; Reporta tu caso. Respuesta en &lt;2h.
         </p>
       </div>
 
-      <form class="bg-black/40 backdrop-blur border border-white/10 rounded-2xl p-8 space-y-5">
+      <form class="holo-card p-8 space-y-5">
         <div class="grid md:grid-cols-2 gap-5">
-          <input type="text" placeholder="Nombre completo" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:border-cyan focus:outline-none transition" />
-          <input type="email" placeholder="Email" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:border-cyan focus:outline-none transition" />
-          <input type="tel" placeholder="Teléfono" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:border-cyan focus:outline-none transition" />
-          <select class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:border-cyan focus:outline-none transition">
-            <option>Citación CICPC</option>
-            <option>Citación Fiscalía</option>
-            <option>Bloqueo bancario</option>
-            <option>Disputa P2P/OTC</option>
-            <option>Otro</option>
+          <input type="text" placeholder="NOMBRE_COMPLETO" class="w-full px-4 py-3 bg-black/40 border border-neon/20 text-white font-mono text-sm rounded focus:border-neon focus:outline-none transition placeholder:text-white/30" />
+          <input type="email" placeholder="EMAIL@DOMINIO.COM" class="w-full px-4 py-3 bg-black/40 border border-neon/20 text-white font-mono text-sm rounded focus:border-neon focus:outline-none transition placeholder:text-white/30" />
+          <input type="tel" placeholder="+58_XXX_XXX_XXXX" class="w-full px-4 py-3 bg-black/40 border border-neon/20 text-white font-mono text-sm rounded focus:border-neon focus:outline-none transition placeholder:text-white/30" />
+          <select class="w-full px-4 py-3 bg-black/40 border border-neon/20 text-white font-mono text-sm rounded focus:border-neon focus:outline-none transition">
+            <option>CITACION_CICPC</option>
+            <option>CITACION_FISCALIA</option>
+            <option>BLOQUEO_BANCARIO</option>
+            <option>DISPUTA_P2P_OTC</option>
+            <option>OTRO</option>
           </select>
         </div>
-        <textarea rows="4" placeholder="Describe brevemente tu situación..." class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:border-cyan focus:outline-none transition"></textarea>
+        <textarea rows="4" placeholder="> Describe tu situación..." class="w-full px-4 py-3 bg-black/40 border border-neon/20 text-white font-mono text-sm rounded focus:border-neon focus:outline-none transition placeholder:text-white/30"></textarea>
         
-        <button type="submit" class="w-full py-4 bg-cyan text-ink font-bold tracking-wide hover:bg-white transition-all duration-300 flex items-center justify-center gap-2">
-          ENVIAR REPORTE URGENTE →
+        <button type="submit" class="btn-cyber w-full py-4 font-mono font-bold tracking-widest text-sm">
+          ⚡ ENVIAR_PROTOCOLO_SOS
         </button>
         
-        <p class="text-xs text-white/40 text-center font-mono">
-          🔒 Toda la información es tratada bajo estricta confidencialidad abogado-cliente.
+        <p class="text-xs text-white/30 text-center font-mono">
+          🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente
         </p>
       </form>
     </div>
@@ -323,16 +427,16 @@
   <!-- ============================================ -->
   <!-- FOOTER -->
   <!-- ============================================ -->
-  <footer class="bg-ink text-white/60 py-12 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-6 text-sm">
-      <div class="font-mono">
-        <p class="text-cyan font-bold mb-1">BUFETE_CRIPTO</p>
-        <p>© 2025 · Todos los derechos reservados</p>
+  <footer class="border-t border-neon/20 py-12 bg-void">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-6 text-xs font-mono">
+      <div>
+        <p class="text-neon glow-neon font-bold mb-1">BUFETE_CRIPTO</p>
+        <p class="text-white/40">© 2025 // Todos_los_derechos_reservados</p>
       </div>
-      <div class="flex gap-6 font-mono text-xs uppercase tracking-wider">
-        <a href="#" class="hover:text-cyan transition">Legal</a>
-        <a href="#" class="hover:text-cyan transition">Privacidad</a>
-        <a href="#" class="hover:text-cyan transition">Contacto</a>
+      <div class="flex gap-6 text-white/40 uppercase tracking-wider">
+        <a href="#" class="hover:text-neon transition">[ LEGAL ]</a>
+        <a href="#" class="hover:text-neon transition">[ PRIVACIDAD ]</a>
+        <a href="#" class="hover:text-neon transition">[ CONTACTO ]</a>
       </div>
     </div>
   </footer>
