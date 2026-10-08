@@ -751,7 +751,7 @@
     </div>
   </section>
 
-  <!-- ============================================ -->
+    <!-- ============================================ -->
   <!-- FOOTER INSTITUCIONAL -->
   <!-- ============================================ -->
   <footer class="border-t py-16" style="background: var(--bg); border-color: var(--border-color);">
@@ -762,54 +762,38 @@
         <p class="text-center font-mono text-xs uppercase tracking-widest mb-8" style="color: var(--text-dim);" data-i18n="footer_institutions">
           // ORGANISMOS_ANTE_LOS_QUE_OPERAMOS
         </p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+
+        <!-- 3 logos centrados -->
+        <div class="grid grid-cols-3 gap-4 max-w-3xl mx-auto">
 
           <!-- CICPC -->
           <div class="institution-badge">
-            <img src="https://github.com/Dariusnet24/p2pbufet/raw/main/frontend/img/CICPC%20LOGO.png"
-                 alt="CICPC"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <svg viewBox="0 0 64 64" style="display:none;height:52px;width:auto;">
-              <circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-width="2"/>
-              <text x="32" y="38" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="bold">CICPC</text>
-            </svg>
+            <img
+              src="https://raw.githubusercontent.com/Dariusnet24/p2pbufet/main/frontend/img/CICPC%20LOGO.png"
+              alt="CICPC"
+              onerror="this.onerror=null; this.parentElement.classList.add('institution-badge--fallback'); this.replaceWith(Object.assign(document.createElement('span'), {className: 'institution-fallback-icon', textContent: 'CICPC'}));"
+            />
             <span>CICPC</span>
           </div>
 
           <!-- Fiscalía -->
           <div class="institution-badge">
-            <img src="https://raw.githubusercontent.com/Dariusnet24/p2pbufet/main/frontend/img/fiscalia-Venezuela.svg"
-                 alt="Fiscalía"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <svg viewBox="0 0 64 64" style="display:none;height:52px;width:auto;">
-              <circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-width="2"/>
-              <path d="M32 8 v48 M12 32 h40" stroke="#fff" stroke-width="2"/>
-              <circle cx="32" cy="32" r="12" fill="none" stroke="#fff" stroke-width="1.5"/>
-            </svg>
+            <img
+              src="https://raw.githubusercontent.com/Dariusnet24/p2pbufet/main/frontend/img/fiscalia-Venezuela.svg"
+              alt="Fiscalía"
+              onerror="this.onerror=null; this.parentElement.classList.add('institution-badge--fallback'); this.replaceWith(Object.assign(document.createElement('span'), {className: 'institution-fallback-icon', textContent: 'MP'}));"
+            />
             <span data-i18n="inst_fiscalia">Fiscalía</span>
           </div>
 
           <!-- SUDEBAN -->
           <div class="institution-badge">
-            <img src="https://github.com/Dariusnet24/p2pbufet/raw/main/frontend/img/SUDEBAN.png"
-                 alt="SUDEBAN"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <svg viewBox="0 0 64 64" style="display:none;height:52px;width:auto;">
-              <rect x="12" y="16" width="40" height="6" fill="#fff" opacity="0.9"/>
-              <rect x="12" y="28" width="40" height="6" fill="#fff" opacity="0.7"/>
-              <rect x="12" y="40" width="40" height="6" fill="#fff" opacity="0.5"/>
-            </svg>
+            <img
+              src="https://raw.githubusercontent.com/Dariusnet24/p2pbufet/main/frontend/img/SUDEBAN.png"
+              alt="SUDEBAN"
+              onerror="this.onerror=null; this.parentElement.classList.add('institution-badge--fallback'); this.replaceWith(Object.assign(document.createElement('span'), {className: 'institution-fallback-icon', textContent: 'SB'}));"
+            />
             <span>SUDEBAN</span>
-          </div>
-
-          <!-- SEPINAMI -->
-          <div class="institution-badge">
-            <svg viewBox="0 0 64 64" style="height:52px;width:auto;">
-              <path d="M32 6 L54 20 L54 44 L32 58 L10 44 L10 20 Z" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-primary);"/>
-              <path d="M32 18 L44 26 L44 42 L32 50 L20 42 L20 26 Z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6" style="color: var(--text-primary);"/>
-              <text x="32" y="38" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="9" font-weight="bold" style="color: var(--text-primary);">SPN</text>
-            </svg>
-            <span data-i18n="inst_sepinami">SEPINAMI</span>
           </div>
 
         </div>
