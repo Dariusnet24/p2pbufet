@@ -1,17 +1,30 @@
 // backend/utils/crypto.js
 const crypto = require('crypto');
+const logger = require('./logger');
 
 const KEY_HEX = process.env.APP_ENCRYPTION_KEY;
-if (!KEY_HEX || KEY_HEX.length !== 64) {
-  throw new Error('APP_ENCRYPTION_KEY debe ser 64 hex chars (AES-256)');
-}
-const KEY = Buffer.from(KEY_HEX, 'hex');
+let KEY = null;
 
-/**
- * Cifra un objeto JSON con AES-256-GCM.
- * Formato de salida: base64(iv | tag | ciphertext)
- */
+if (!KEY_HEX || KEY_HEX.length !== 64) {
+  logger.warn(
+    '⚠️  APP_ENCRYPTION_KEY no definida o mal formada. ' +
+    'Los settings cifrados no funcionarán hasta que se configure.'
+  );
+} else {
+  KEY = Buffer.from(KEY_HEX, 'hex');
+}
+
+function ensureKey() {
+  if (!KEY) {
+    throw Object.assign(
+      new Error('Servicio de cifrado no configurado'),
+      { status: 503 }
+    );
+  }
+}
+
 function encryptJSON(obj) {
+  ensureKey();
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv('aes-256-gcm', KEY, iv);
   const plaintext = Buffer.from(JSON.stringify(obj), 'utf8');
@@ -21,6 +34,7 @@ function encryptJSON(obj) {
 }
 
 function decryptJSON(b64) {
+  ensureKey();
   const buf = Buffer.from(b64, 'base64');
   const iv = buf.subarray(0, 12);
   const tag = buf.subarray(12, 28);
