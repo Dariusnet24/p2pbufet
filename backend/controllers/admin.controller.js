@@ -5,7 +5,6 @@ const { hashPassword } = require('../services/auth.service');
 const { body, validationResult } = require('express-validator');
 const logger = require('../utils/logger');
 
-// === MÉTRICAS ===
 async function metrics(req, res, next) {
   try {
     const [rows] = await pool.execute(`
@@ -13,7 +12,9 @@ async function metrics(req, res, next) {
         (SELECT COUNT(*) FROM users WHERE role='client') AS clients,
         (SELECT COUNT(*) FROM users WHERE role='lawyer') AS lawyers,
         (SELECT COUNT(*) FROM cases) AS total_cases,
-        (SELECT COUNT(*) FROM cases WHERE status='EN_REVISION') AS cases_review,
+        (SELECT COUNT(*) FROM cases WHERE status='PENDIENTE_ASIGNACION') AS cases_pending,
+        (SELECT COUNT(*) FROM cases WHERE status='EN_PROGRESO') AS cases_progress,
+        (SELECT COUNT(*) FROM cases WHERE status='CONCLUIDO') AS cases_done,
         (SELECT COUNT(*) FROM appointments WHERE status='PROGRAMADA') AS appt_pending,
         (SELECT COUNT(*) FROM payment_orders WHERE status='REPORTADO') AS payments_pending,
         (SELECT COUNT(*) FROM documents) AS docs_total
@@ -22,7 +23,6 @@ async function metrics(req, res, next) {
   } catch (err) { next(err); }
 }
 
-// === USUARIOS ===
 async function listUsers(req, res, next) {
   try {
     const [rows] = await pool.execute(
@@ -31,6 +31,17 @@ async function listUsers(req, res, next) {
          FROM users ORDER BY created_at DESC LIMIT 500`
     );
     res.json({ success: true, users: rows });
+  } catch (err) { next(err); }
+}
+
+async function listLawyers(req, res, next) {
+  try {
+    const [rows] = await pool.execute(
+      `SELECT id, email, full_name, is_active
+         FROM users WHERE role = 'lawyer' AND is_active = 1
+         ORDER BY full_name ASC`
+    );
+    res.json({ success: true, lawyers: rows });
   } catch (err) { next(err); }
 }
 
@@ -80,18 +91,6 @@ async function toggleUserActive(req, res, next) {
   } catch (err) { next(err); }
 }
 
-async function assignCase(req, res, next) {
-  try {
-    const { case_id, lawyer_id } = req.body;
-    await pool.execute(
-      `UPDATE cases SET lawyer_id = ? WHERE id = ?`,
-      [lawyer_id || null, case_id]
-    );
-    res.json({ success: true });
-  } catch (err) { next(err); }
-}
-
-// === SETTINGS ===
 async function listSettings(_req, res, next) {
   try {
     const data = await settings.listSettings();
@@ -119,7 +118,6 @@ async function upsertSetting(req, res, next) {
   } catch (err) { next(err); }
 }
 
-// === AUDIT LOG ===
 async function listAuditLog(req, res, next) {
   try {
     const limit = Math.min(Number(req.query.limit) || 200, 500);
@@ -134,12 +132,9 @@ async function listAuditLog(req, res, next) {
   } catch (err) { next(err); }
 }
 
-// === BACKUP (dump lógico vía mysqldump-like manual) ===
 async function triggerBackup(req, res, next) {
   try {
-    // Nota: Railway recomienda usar su panel de backups nativo.
-    // Aquí devolvemos un snapshot lógico mínimo por si se desea exportar.
-    const tables = ['users', 'cases', 'case_updates',
+    const tables = ['users', 'cases', 'case_updates', 'case_lawyer_access',
       'appointments', 'documents', 'payment_orders', 'app_settings'];
     const dump = {};
     for (const t of tables) {
@@ -157,7 +152,7 @@ async function triggerBackup(req, res, next) {
 }
 
 module.exports = {
-  metrics, listUsers, createUser, toggleUserActive, assignCase,
+  metrics, listUsers, listLawyers, createUser, toggleUserActive,
   listSettings, getSetting, upsertSetting,
   listAuditLog, triggerBackup,
   createUserValidators
