@@ -22,11 +22,12 @@ async function login(req, res, next) {
       return res.status(401).json({ error: 'Credenciales inválidas' });
     }
 
-    // Si el usuario tiene TOTP habilitado, validar segundo factor
     if (user.totp_enabled) {
       if (!totp) {
-        return res.status(401).json({ error: 'Código 2FA requerido',
-          code: 'TOTP_REQUIRED' });
+        return res.status(401).json({
+          error: 'Código 2FA requerido',
+          code: 'TOTP_REQUIRED'
+        });
       }
       const [rows] = await pool.execute(
         `SELECT totp_secret FROM users WHERE id = ?`, [user.id]
@@ -40,7 +41,6 @@ async function login(req, res, next) {
     const accessToken = auth.signAccessToken(user);
     const refreshToken = auth.signRefreshToken(user);
 
-    // Refresh token en cookie httpOnly
     res.cookie('refresh_token', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -53,7 +53,12 @@ async function login(req, res, next) {
     res.json({
       success: true,
       access_token: accessToken,
-      user: { id: user.id, email: user.email, role: user.role }
+      user: {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+        full_name: user.full_name || null
+      }
     });
   } catch (err) { next(err); }
 }
