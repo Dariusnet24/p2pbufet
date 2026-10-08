@@ -1,18 +1,20 @@
 -- ================================================================
--- PLATAFORMA LEGAL CRIPTO-P2P · Schema v2.0
--- MySQL 8.x / MariaDB 10.5+ · utf8mb4
+-- PLATAFORMA LEGAL CRIPTO-P2P · Schema v3.0
+-- Roles estrictos + asignación explícita + cobros + estados
 -- ================================================================
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 SET time_zone = '+00:00';
 
-CREATE DATABASE IF NOT EXISTS `railway_legal_db`
+CREATE DATABASE IF NOT EXISTS `p2pburot`
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `railway_legal_db`;
+USE `p2pburot`;
 
+-- ----------------------------------------------------------------
 -- 1. USERS
-CREATE TABLE `users` (
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `users` (
   `id`              BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `email`           VARCHAR(180) NOT NULL,
   `password_hash`   VARCHAR(255) NOT NULL,
@@ -33,21 +35,37 @@ CREATE TABLE `users` (
   KEY `idx_users_active` (`is_active`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 2. CASES
-CREATE TABLE `cases` (
+-- ----------------------------------------------------------------
+-- 2. CASES (con estados del pipeline)
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `cases` (
   `id`             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `case_code`      VARCHAR(30) NOT NULL,
   `client_id`      BIGINT UNSIGNED NOT NULL,
-  `lawyer_id`      BIGINT UNSIGNED DEFAULT NULL,
   `title`          VARCHAR(200) NOT NULL,
   `description`    TEXT,
-  `case_type`      ENUM('CITACION_CICPC','CITACION_FISCALIA','BLOQUEO_BANCARIO',
-                        'P2P_OTC_DISPUTA','BLINDAJE_CONTRACTUAL','ASESORIA_EXPRESS','OTRO')
-                    NOT NULL DEFAULT 'OTRO',
+  `case_type`      ENUM(
+                     'CITACION_CICPC',
+                     'CITACION_FISCALIA',
+                     'BLOQUEO_BANCARIO',
+                     'P2P_OTC_DISPUTA',
+                     'BLINDAJE_CONTRACTUAL',
+                     'ASESORIA_EXPRESS',
+                     'DESBLOQUEO_BANCARIO',
+                     'ACADEMIA',
+                     'ESCRITO_JUDICIAL',
+                     'OTRO'
+                   ) NOT NULL DEFAULT 'OTRO',
   `priority`       ENUM('low','medium','high','critical') NOT NULL DEFAULT 'medium',
-  `status`         ENUM('EN_REVISION','ESCRITO_REDACTADO','ASISTENCIA_PROGRAMADA',
-                        'EN_ESPERA_RESPUESTA','CONCLUIDO','ARCHIVADO')
-                    NOT NULL DEFAULT 'EN_REVISION',
+  `status`         ENUM(
+                     'PENDIENTE_ASIGNACION',
+                     'EN_REVISION',
+                     'ASIGNADO',
+                     'EN_PROGRESO',
+                     'ESPERANDO_CLIENTE',
+                     'CONCLUIDO',
+                     'ARCHIVADO'
+                   ) NOT NULL DEFAULT 'PENDIENTE_ASIGNACION',
   `is_classified`  TINYINT(1) NOT NULL DEFAULT 1,
   `opened_at`      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `closed_at`      DATETIME DEFAULT NULL,
@@ -57,30 +75,54 @@ CREATE TABLE `cases` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_cases_code` (`case_code`),
   KEY `idx_cases_client` (`client_id`),
-  KEY `idx_cases_lawyer` (`lawyer_id`),
   KEY `idx_cases_status` (`status`),
   KEY `idx_cases_priority` (`priority`),
   CONSTRAINT `fk_cases_client`
     FOREIGN KEY (`client_id`) REFERENCES `users`(`id`)
-    ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `fk_cases_lawyer`
-    FOREIGN KEY (`lawyer_id`) REFERENCES `users`(`id`)
-    ON DELETE SET NULL ON UPDATE CASCADE
+    ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 3. CASE_UPDATES
-CREATE TABLE `case_updates` (
+-- ----------------------------------------------------------------
+-- 3. CASE_LAWYER_ACCESS (asignaciones explícitas admin → abogado)
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `case_lawyer_access` (
+  `id`          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `case_id`     BIGINT UNSIGNED NOT NULL,
+  `lawyer_id`   BIGINT UNSIGNED NOT NULL,
+  `granted_by`  BIGINT UNSIGNED NOT NULL COMMENT 'admin que otorgó acceso',
+  `is_lead`     TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = abogado principal',
+  `granted_at`  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `revoked_at`  DATETIME DEFAULT NULL,
+  `is_active`   TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_case_lawyer` (`case_id`, `lawyer_id`),
+  KEY `idx_cla_lawyer` (`lawyer_id`),
+  KEY `idx_cla_active` (`is_active`),
+  CONSTRAINT `fk_cla_case`
+    FOREIGN KEY (`case_id`) REFERENCES `cases`(`id`)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_cla_lawyer`
+    FOREIGN KEY (`lawyer_id`) REFERENCES `users`(`id`)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_cla_granted_by`
+    FOREIGN KEY (`granted_by`) REFERENCES `users`(`id`)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------
+-- 4. CASE_UPDATES (bitácora)
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `case_updates` (
   `id`         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `case_id`    BIGINT UNSIGNED NOT NULL,
   `author_id`  BIGINT UNSIGNED NOT NULL,
-  `update_type` ENUM('NOTA','CAMBIO_ESTATUS','ESCRITO','LLAMADA','REUNION','DOCUMENTO')
+  `update_type` ENUM('NOTA','CAMBIO_ESTATUS','ESCRITO','LLAMADA','REUNION','DOCUMENTO','ASIGNACION')
                  NOT NULL DEFAULT 'NOTA',
   `content`    TEXT NOT NULL,
   `is_internal` TINYINT(1) NOT NULL DEFAULT 0,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_updates_case` (`case_id`),
-  KEY `idx_updates_author` (`author_id`),
   CONSTRAINT `fk_updates_case`
     FOREIGN KEY (`case_id`) REFERENCES `cases`(`id`)
     ON DELETE CASCADE ON UPDATE CASCADE,
@@ -89,8 +131,10 @@ CREATE TABLE `case_updates` (
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4. APPOINTMENTS
-CREATE TABLE `appointments` (
+-- ----------------------------------------------------------------
+-- 5. APPOINTMENTS
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `appointments` (
   `id`              BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `case_id`         BIGINT UNSIGNED DEFAULT NULL,
   `client_id`       BIGINT UNSIGNED NOT NULL,
@@ -119,8 +163,6 @@ CREATE TABLE `appointments` (
   KEY `idx_appt_lawyer`  (`lawyer_id`),
   KEY `idx_appt_case`    (`case_id`),
   KEY `idx_appt_date`    (`scheduled_at`),
-  KEY `idx_appt_type`    (`appointment_type`),
-  KEY `idx_appt_status`  (`status`),
   CONSTRAINT `fk_appt_case`
     FOREIGN KEY (`case_id`) REFERENCES `cases`(`id`)
     ON DELETE SET NULL ON UPDATE CASCADE,
@@ -132,14 +174,17 @@ CREATE TABLE `appointments` (
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 5. DOCUMENTS
-CREATE TABLE `documents` (
+-- ----------------------------------------------------------------
+-- 6. DOCUMENTS (siempre vinculados a un caso)
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `documents` (
   `id`             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `case_id`        BIGINT UNSIGNED DEFAULT NULL,
   `appointment_id` BIGINT UNSIGNED DEFAULT NULL,
   `uploaded_by`    BIGINT UNSIGNED NOT NULL,
   `doc_type`       ENUM('CITACION_CICPC','CITACION_FISCALIA','COMPROBANTE_BANCARIO',
-                        'CONTRATO','NDA','ESCRITO','EVIDENCIA_P2P','OTRO')
+                        'CONTRATO','NDA','ESCRITO','EVIDENCIA_P2P',
+                        'PRUEBA_CLIENTE','DOCUMENTO_ABOGADO','OTRO')
                     NOT NULL DEFAULT 'OTRO',
   `original_name`  VARCHAR(255) NOT NULL,
   `mime_type`      VARCHAR(100) NOT NULL,
@@ -153,9 +198,7 @@ CREATE TABLE `documents` (
   `created_at`     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_docs_case`        (`case_id`),
-  KEY `idx_docs_appt`        (`appointment_id`),
   KEY `idx_docs_uploader`    (`uploaded_by`),
-  KEY `idx_docs_type`        (`doc_type`),
   CONSTRAINT `fk_docs_case`
     FOREIGN KEY (`case_id`) REFERENCES `cases`(`id`)
     ON DELETE CASCADE ON UPDATE CASCADE,
@@ -167,8 +210,10 @@ CREATE TABLE `documents` (
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 6. PAYMENT_ORDERS
-CREATE TABLE `payment_orders` (
+-- ----------------------------------------------------------------
+-- 7. PAYMENT_ORDERS
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `payment_orders` (
   `id`                BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id`           BIGINT UNSIGNED NOT NULL,
   `case_id`           BIGINT UNSIGNED DEFAULT NULL,
@@ -177,6 +222,7 @@ CREATE TABLE `payment_orders` (
   `amount_usd`        DECIMAL(12,2) NOT NULL,
   `amount_bs`         DECIMAL(14,2) DEFAULT NULL,
   `rate_used`         DECIMAL(12,4) DEFAULT NULL,
+  `is_opening_fee`    TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = cobro de apertura',
   `status`            ENUM('PENDIENTE','REPORTADO','APROBADO','RECHAZADO','EXPIRADO')
                       NOT NULL DEFAULT 'PENDIENTE',
   `payment_instructions` JSON NULL,
@@ -196,23 +242,21 @@ CREATE TABLE `payment_orders` (
   KEY `idx_po_user`   (`user_id`),
   KEY `idx_po_case`   (`case_id`),
   KEY `idx_po_status` (`status`),
-  KEY `idx_po_method` (`method`),
   CONSTRAINT `fk_po_user`
     FOREIGN KEY (`user_id`) REFERENCES `users`(`id`)
     ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_po_case`
     FOREIGN KEY (`case_id`) REFERENCES `cases`(`id`)
     ON DELETE SET NULL ON UPDATE CASCADE,
-  CONSTRAINT `fk_po_proof`
-    FOREIGN KEY (`proof_document_id`) REFERENCES `documents`(`id`)
-    ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `fk_po_reviewer`
     FOREIGN KEY (`reviewed_by`) REFERENCES `users`(`id`)
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 7. APP_SETTINGS
-CREATE TABLE `app_settings` (
+-- ----------------------------------------------------------------
+-- 8. APP_SETTINGS
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `app_settings` (
   `id`            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `setting_key`   VARCHAR(80) NOT NULL,
   `value_json`    MEDIUMTEXT NOT NULL,
@@ -228,8 +272,10 @@ CREATE TABLE `app_settings` (
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 8. AUDIT_LOG
-CREATE TABLE `audit_log` (
+-- ----------------------------------------------------------------
+-- 9. AUDIT_LOG
+-- ----------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `audit_log` (
   `id`         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id`    BIGINT UNSIGNED DEFAULT NULL,
   `action`     VARCHAR(80) NOT NULL,
@@ -240,11 +286,7 @@ CREATE TABLE `audit_log` (
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_audit_user`   (`user_id`),
-  KEY `idx_audit_action` (`action`),
-  KEY `idx_audit_date`   (`created_at`),
-  CONSTRAINT `fk_audit_user`
-    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`)
-    ON DELETE SET NULL ON UPDATE CASCADE
+  KEY `idx_audit_date`   (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;
