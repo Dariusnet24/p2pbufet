@@ -24,9 +24,6 @@ async function createCase({
   return { id: r.insertId, case_code: caseCode };
 }
 
-/**
- * Listado con scope. El scope viene del middleware caseAccess.
- */
 async function listCases(scope) {
   const sql = `
     SELECT c.id, c.case_code, c.title, c.case_type, c.priority, c.status,
@@ -70,11 +67,7 @@ async function addCaseUpdate({ caseId, authorId, updateType, content, isInternal
   return { id: r.insertId };
 }
 
-/**
- * Asigna un abogado a un caso (solo admin).
- */
 async function assignLawyer({ caseId, lawyerId, grantedBy, isLead = false }) {
-  // Validar que el usuario sea abogado
   const [lawyer] = await pool.execute(
     `SELECT id, role FROM users WHERE id = ? AND role = 'lawyer' AND is_active = 1`,
     [lawyerId]
@@ -84,7 +77,6 @@ async function assignLawyer({ caseId, lawyerId, grantedBy, isLead = false }) {
       { status: 400 });
   }
 
-  // Insertar o reactivar asignación
   await pool.execute(
     `INSERT INTO case_lawyer_access
       (case_id, lawyer_id, granted_by, is_lead, is_active)
@@ -97,14 +89,12 @@ async function assignLawyer({ caseId, lawyerId, grantedBy, isLead = false }) {
     [caseId, lawyerId, grantedBy, isLead ? 1 : 0]
   );
 
-  // Actualizar estado del caso si estaba PENDIENTE_ASIGNACION o EN_REVISION
   await pool.execute(
     `UPDATE cases SET status = 'ASIGNADO' 
       WHERE id = ? AND status IN ('PENDIENTE_ASIGNACION','EN_REVISION')`,
     [caseId]
   );
 
-  // Registrar en bitácora
   await addCaseUpdate({
     caseId,
     authorId: grantedBy,
@@ -116,9 +106,6 @@ async function assignLawyer({ caseId, lawyerId, grantedBy, isLead = false }) {
   return { assigned: true };
 }
 
-/**
- * Revoca acceso de un abogado a un caso.
- */
 async function revokeLawyer({ caseId, lawyerId, revokedBy }) {
   await pool.execute(
     `UPDATE case_lawyer_access
@@ -138,13 +125,10 @@ async function revokeLawyer({ caseId, lawyerId, revokedBy }) {
   return { revoked: true };
 }
 
-/**
- * Lista los abogados asignados a un caso.
- */
 async function listAssignedLawyers(caseId) {
   const [rows] = await pool.execute(
     `SELECT cla.id, cla.lawyer_id, cla.is_lead, cla.granted_at,
-            u.full_name, u.email
+            u.full_name, u.email, u.avatar_url, u.phone
        FROM case_lawyer_access cla
        JOIN users u ON u.id = cla.lawyer_id
       WHERE cla.case_id = ? AND cla.is_active = 1
@@ -183,9 +167,98 @@ async function updateCaseStatus({ caseId, newStatus, adminId }) {
   return { updated: true, status: newStatus };
 }
 
+/**
+ * Detalle COMPLETO de un caso (para la vista de expediente).
+ * Devuelve toda la información relacionada con el caso.
+ */
+async function getCaseFullDetail(caseId, requester) {
+  // 1. Datos del caso + cliente
+  const [caseRows] = await pool.execute(
+    `SELECT c.*, 
+            cl.full_name AS client_name, cl.email AS client_email,
+            cl.phone AS client_phone, cl.document_id AS client_document_id,
+            cl.avatar_url AS client_avatar_url, cl.birth_date AS client_birth_date
+       FROM cases c
+       JOIN users cl ON cl.id = c.client_id
+      WHERE c.id = ? LIMIT 1`,
+    [caseId]
+  );
+  if (!caseRows.length) {
+    throw Object.assign(new Error('Caso no encontrado'), { status: 404 });
+  }
+  const caseRow = caseRows[0];
+
+  // 2. Abogados asignados
+  const [lawyers] = await pool.execute(
+    `SELECT cla.id AS access_id, cla.lawyer_id, cla.is_lead, cla.granted_at,
+            u.full_name, u.email, u.avatar_url, u.phone
+       FROM case_lawyer_access cla
+       JOIN users u ON u.id = cla.lawyer_id
+      WHERE cla.case_id = ? AND cla.is_active = 1
+      ORDER BY cla.is_lead DESC, cla.granted_at ASC`,
+    [caseId]
+  );
+
+  // 3. Timeline de actuaciones
+  const showInternal = ['lawyer', 'admin'].includes(requester.role);
+  const [updates] = await pool.execute(
+    `SELECT cu.*, 
+            u.full_name AS author_name, u.role AS author_role,
+            u.avatar_url AS author_avatar
+       FROM case_updates cu
+       JOIN users u ON u.id = cu.author_id
+      WHERE cu.case_id = ?
+        ${showInternal ? '' : 'AND cu.is_internal = 0'}
+      ORDER BY cu.created_at DESC`,
+    [caseId]
+  );
+
+  // 4. Documentos
+  const [documents] = await pool.execute(
+    `SELECT d.*, u.full_name AS uploaded_by_name
+       FROM documents d
+       JOIN users u ON u.id = d.uploaded_by
+      WHERE d.case_id = ?
+        ${showInternal ? '' : 'AND d.is_visible_to_client = 1'}
+      ORDER BY d.created_at DESC`,
+    [caseId]
+  );
+
+  // 5. Citas
+  const [appointments] = await pool.execute(
+    `SELECT a.*, lw.full_name AS lawyer_name
+       FROM appointments a
+       LEFT JOIN users lw ON lw.id = a.lawyer_id
+      WHERE a.case_id = ?
+      ORDER BY a.scheduled_at ASC`,
+    [caseId]
+  );
+
+  // 6. Órdenes de pago
+  const [payments] = await pool.execute(
+    `SELECT po.id, po.concept, po.method, po.amount_usd, po.amount_bs,
+            po.status, po.is_opening_fee, po.created_at,
+            po.reference, po.reported_at, po.reviewed_at
+       FROM payment_orders po
+      WHERE po.case_id = ?
+      ORDER BY po.created_at DESC`,
+    [caseId]
+  );
+
+  return {
+    case: caseRow,
+    lawyers,
+    updates,
+    documents,
+    appointments,
+    payments
+  };
+}
+
 module.exports = {
   createCase, listCases, listAppointments,
   addCaseUpdate, generateCaseCode,
   assignLawyer, revokeLawyer, listAssignedLawyers,
-  updateCaseStatus
+  updateCaseStatus,
+  getCaseFullDetail
 };
