@@ -364,15 +364,15 @@
 
           // Redirigir según rol
           setTimeout(() => {
-            const role = data.user.role;
-            if (role === 'admin') {
-              window.location.href = '/dashboard.html?role=admin';
-            } else if (role === 'lawyer') {
-              window.location.href = '/dashboard.html?role=lawyer';
-            } else {
-              window.location.href = '/dashboard.html';
-            }
-          }, 600);
+  const role = data.user.role;
+  if (role === 'admin') {
+    window.location.href = '/dashboard-admin.html';
+  } else if (role === 'lawyer') {
+    window.location.href = '/dashboard-lawyer.html';
+  } else {
+    window.location.href = '/dashboard-client.html';
+  }
+}, 600);
         }
       } catch (err) {
         console.error('Login error:', err);
