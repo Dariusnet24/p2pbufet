@@ -82,11 +82,8 @@
       position: fixed;
       inset: 0;
       background: repeating-linear-gradient(
-        0deg,
-        transparent 0,
-        transparent 2px,
-        var(--scanline) 2px,
-        var(--scanline) 4px
+        0deg, transparent 0, transparent 2px,
+        var(--scanline) 2px, var(--scanline) 4px
       );
       pointer-events: none;
       z-index: 100;
@@ -148,6 +145,7 @@
       height: 20px;
       background: linear-gradient(to bottom, transparent, var(--neon));
       animation: fall linear infinite;
+      pointer-events: none;
     }
 
     @keyframes marquee {
@@ -165,6 +163,10 @@
       transition: all 0.3s;
       cursor: pointer;
       font-family: 'IBM Plex Mono', monospace;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .btn-cyber:hover {
       background: var(--neon);
@@ -218,13 +220,11 @@
       background: var(--panel-bg);
       transition: all 0.3s;
     }
-
     .institution-badge:hover {
       border-color: var(--border-strong);
       box-shadow: 0 0 25px color-mix(in srgb, var(--neon) 20%, transparent);
       transform: translateY(-4px);
     }
-
     .institution-badge img {
       height: 64px;
       width: auto;
@@ -232,20 +232,12 @@
       object-fit: contain;
       transition: filter 0.3s, transform 0.3s;
     }
-
-    html[data-theme="dark"] .institution-badge img {
-      filter: brightness(1.1);
-    }
-
-    html[data-theme="light"] .institution-badge img {
-      filter: brightness(0.95) contrast(1.05);
-    }
-
+    html[data-theme="dark"] .institution-badge img { filter: brightness(1.1); }
+    html[data-theme="light"] .institution-badge img { filter: brightness(0.95) contrast(1.05); }
     .institution-badge:hover img {
       filter: brightness(1.15) drop-shadow(0 0 8px color-mix(in srgb, var(--neon) 40%, transparent));
       transform: scale(1.05);
     }
-
     .institution-badge span {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.7rem;
@@ -255,7 +247,6 @@
       font-weight: 600;
       text-align: center;
     }
-
     .institution-badge--fallback {
       position: relative;
     }
@@ -299,6 +290,17 @@
       color: var(--neon);
       box-shadow: 0 0 10px color-mix(in srgb, var(--neon) 30%, transparent);
     }
+
+    /* Estado del formulario SOS */
+    #sosStatus.hidden { display: none; }
+    #sosStatus a {
+      color: var(--neon);
+      text-decoration: underline;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      display: block;
+      margin-top: 0.75rem;
+    }
   </style>
 </head>
 <body class="font-display">
@@ -324,7 +326,7 @@
         <a href="#servicios" class="hover:opacity-80 transition" style="color: var(--text-primary);" data-i18n="nav_services">[ SERVICIOS ]</a>
         <a href="#blindaje" class="hover:opacity-80 transition" style="color: var(--text-primary);" data-i18n="nav_shield">[ BLINDAJE ]</a>
         <a href="#emergencia" class="hover:opacity-80 transition" style="color: var(--text-primary);" data-i18n="nav_sos">[ SOS ]</a>
-        <a href="/login.html" class="btn-cyber px-5 py-2 text-xs" data-i18n="nav_login">▸ ACCEDER</a>
+        <a href="/login.html" id="loginBtn" class="btn-cyber px-5 py-2 text-xs" data-i18n="nav_login">▸ ACCEDER</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -477,7 +479,7 @@
               <div class="orbit-container">
 
                 <div class="orbit-item" style="--radius: 130px; animation-duration: 20s;">
-                  <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg shadow-[#f7931a]/40 border border-white/20">
+                  <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg border border-white/20">
                     <svg viewBox="0 0 32 32" class="w-8 h-8">
                       <circle cx="16" cy="16" r="16" fill="#f7931a"/>
                       <path fill="#fff" d="M22.5 14.3c.3-2-1.2-3-3.3-3.8l.7-2.7-1.7-.4-.7 2.6c-.4-.1-.9-.2-1.4-.3l.7-2.6-1.7-.4-.7 2.7c-.3-.1-.7-.2-1-.2v-.1l-2.3-.6-.5 1.8s1.3.3 1.2.3c.7.2.8.6.8 1l-.8 3.1c0 .1.1.2.1.2l-1.1 4.5c-.1.2-.3.5-.9.4 0 0-1.2-.3-1.2-.3l-.9 2 2.2.6c.4.1.8.2 1.2.3l-.7 2.8 1.7.4.7-2.7c.5.1.9.2 1.4.3l-.7 2.7 1.7.4.7-2.8c2.9.5 5.1.3 6-2.3.7-2.1 0-3.3-1.6-4.1 1.1-.3 2-1 2.2-2.6zm-4 5.7c-.5 2.1-4.1 1-5.3.7l.9-3.7c1.2.3 5 1 4.4 3zm.5-5.7c-.5 1.9-3.5.9-4.4.7l.8-3.3c.9.2 4 .7 3.6 2.6z"/>
@@ -486,7 +488,7 @@
                 </div>
 
                 <div class="orbit-item orbit-item--ccw" style="--radius: 130px; animation-duration: 25s; animation-delay: -6s;">
-                  <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center shadow-lg" style="background: rgba(98,126,234,0.2); box-shadow: 0 4px 20px rgba(98,126,234,0.4); border: 1px solid rgba(98,126,234,0.4);">
+                  <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center shadow-lg" style="background: rgba(98,126,234,0.2); border: 1px solid rgba(98,126,234,0.4);">
                     <svg viewBox="0 0 32 32" class="w-8 h-8">
                       <circle cx="16" cy="16" r="16" fill="#627eea"/>
                       <path fill="#fff" d="M16 4v9.3l7.5 3.4z" opacity=".6"/>
@@ -500,7 +502,7 @@
                 </div>
 
                 <div class="orbit-item" style="--radius: 130px; animation-duration: 22s; animation-delay: -12s;">
-                  <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(38,161,123,0.2); box-shadow: 0 4px 20px rgba(38,161,123,0.4); border: 1px solid rgba(38,161,123,0.4);">
+                  <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(38,161,123,0.2); border: 1px solid rgba(38,161,123,0.4);">
                     <svg viewBox="0 0 32 32" class="w-8 h-8">
                       <circle cx="16" cy="16" r="16" fill="#26a17b"/>
                       <path fill="#fff" d="M17.9 17.6v-2.3h4.7v-3.4H9.4v3.4h4.7v2.3c-3.8.2-6.7 1-6.7 1.8s2.9 1.6 6.7 1.8v5.9h3.8v-5.9c3.8-.2 6.7-1 6.7-1.8s-2.9-1.6-6.7-1.8zm0 3.3v-2.2h2.3c.6.1 1.2.2 1.8.4-.6.2-1.2.3-1.8.4v1.4h-2.3zm-3.8 0v-1.4c-.6-.1-1.2-.2-1.8-.4.6-.2 1.2-.3 1.8-.4h2.3v2.2h-2.3z"/>
@@ -509,7 +511,7 @@
                 </div>
 
                 <div class="orbit-item orbit-item--ccw" style="--radius: 130px; animation-duration: 28s; animation-delay: -18s;">
-                  <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(243,186,47,0.2); box-shadow: 0 4px 20px rgba(243,186,47,0.4); border: 1px solid rgba(243,186,47,0.4);">
+                  <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(243,186,47,0.2); border: 1px solid rgba(243,186,47,0.4);">
                     <svg viewBox="0 0 32 32" class="w-8 h-8">
                       <circle cx="16" cy="16" r="16" fill="#f3ba2f"/>
                       <path fill="#fff" d="M12.1 16l-2.9 2.9L6.3 16l2.9-2.9zm3.9-3.9L20.9 16l-4.9 4.9-2.9-2.9 2-2-2-2zm8.8 3.9L21.9 13l-2.9 2.9 2.9 2.9zM16 12.1l2-2-2-2-2 2zm0 7.8l2-2-2-2-2 2z"/>
@@ -526,7 +528,7 @@
                 </div>
 
                 <div class="orbit-item orbit-item--ccw" style="--radius: 90px; animation-duration: 18s; animation-delay: -8s;">
-                  <div class="w-9 h-9 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(130,71,229,0.2); box-shadow: 0 4px 20px rgba(130,71,229,0.4); border: 1px solid rgba(130,71,229,0.4);">
+                  <div class="w-9 h-9 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(130,71,229,0.2); border: 1px solid rgba(130,71,229,0.4);">
                     <svg viewBox="0 0 32 32" class="w-5 h-5">
                       <path fill="#8247e5" d="M23 12.5c-.5-.3-1.1-.3-1.6 0l-3.9 2.3-2.6 1.5-3.8 2.3c-.5.3-1.1.3-1.6 0l-3-1.8c-.5-.3-.8-.9-.8-1.5v-3.5c0-.6.3-1.2.8-1.5l3-1.7c.5-.3 1.1-.3 1.6 0l3 1.8c.5.3.8.9.8 1.5v2.3l2.6-1.5v-2.4c0-.6-.3-1.2-.8-1.5l-5.5-3.2c-.5-.3-1.1-.3-1.6 0l-5.6 3.2c-.5.4-.8 1-.8 1.6v6.4c0 .6.3 1.2.8 1.5l5.6 3.2c.5.3 1.1.3 1.6 0l3.8-2.2 2.6-1.5 3.8-2.2c.5-.3 1.1-.3 1.6 0l3 1.8c.5.3.8.9.8 1.5v3.5c0 .6-.3 1.2-.8 1.5l-3 1.7c-.5.3-1.1.3-1.6 0l-3-1.8c-.5-.3-.8-.9-.8-1.5v-2.3l-2.6 1.5v2.4c0 .6.3 1.2.8 1.5l5.5 3.2c.5.3 1.1.3 1.6 0l5.6-3.2c.5-.3.8-.9.8-1.5v-6.4c0-.6-.3-1.2-.8-1.5l-5.6-3.2z" transform="scale(0.6) translate(10, 8)"/>
                     </svg>
@@ -712,31 +714,31 @@
         </p>
       </div>
 
-     <form id="sosForm" class="holo-card p-8 space-y-5">
-  <div class="grid md:grid-cols-2 gap-5">
-    <input type="text" id="sosName" data-i18n-placeholder="form_name" placeholder="NOMBRE_COMPLETO" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary);" />
-    <input type="email" id="sosEmail" data-i18n-placeholder="form_email" placeholder="EMAIL@DOMINIO.COM" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;" />
-    <input type="tel" id="sosPhone" data-i18n-placeholder="form_phone" placeholder="+58_XXX_XXX_XXXX" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;" />
-    <select id="sosType" class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;">
-      <option value="CITACION_CICPC" data-i18n="form_opt_1">CITACION_CICPC</option>
-      <option value="CITACION_FISCALIA" data-i18n="form_opt_2">CITACION_FISCALIA</option>
-      <option value="BLOQUEO_BANCARIO" data-i18n="form_opt_3">BLOQUEO_BANCARIO</option>
-      <option value="P2P_OTC_DISPUTA" data-i18n="form_opt_4">DISPUTA_P2P_OTC</option>
-      <option value="OTRO" data-i18n="form_opt_5">OTRO</option>
-    </select>
-  </div>
-  <textarea id="sosMessage" rows="4" data-i18n-placeholder="form_message" placeholder="> Describe tu situación..." required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;"></textarea>
+      <form id="sosForm" class="holo-card p-8 space-y-5">
+        <div class="grid md:grid-cols-2 gap-5">
+          <input type="text" id="sosName" data-i18n-placeholder="form_name" placeholder="NOMBRE_COMPLETO" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary);" />
+          <input type="email" id="sosEmail" data-i18n-placeholder="form_email" placeholder="EMAIL@DOMINIO.COM" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;" />
+          <input type="tel" id="sosPhone" data-i18n-placeholder="form_phone" placeholder="+58_XXX_XXX_XXXX" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;" />
+          <select id="sosType" class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;">
+            <option value="CITACION_CICPC" data-i18n="form_opt_1">CITACION_CICPC</option>
+            <option value="CITACION_FISCALIA" data-i18n="form_opt_2">CITACION_FISCALIA</option>
+            <option value="BLOQUEO_BANCARIO" data-i18n="form_opt_3">BLOQUEO_BANCARIO</option>
+            <option value="P2P_OTC_DISPUTA" data-i18n="form_opt_4">DISPUTA_P2P_OTC</option>
+            <option value="OTRO" data-i18n="form_opt_5">OTRO</option>
+          </select>
+        </div>
+        <textarea id="sosMessage" rows="4" data-i18n-placeholder="form_message" placeholder="> Describe tu situación..." required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;"></textarea>
 
-  <button type="submit" id="sosSubmit" class="btn-cyber w-full py-4 font-bold tracking-widest text-sm" data-i18n="form_submit">
-    ⚡ ENVIAR_PROTOCOLO_SOS
-  </button>
+        <button type="submit" id="sosSubmit" class="btn-cyber w-full py-4 font-bold tracking-widest text-sm" data-i18n="form_submit">
+          ⚡ ENVIAR_PROTOCOLO_SOS
+        </button>
 
-  <p id="sosStatus" class="text-xs text-center font-mono hidden" style="color: var(--text-dim);"></p>
+        <p id="sosStatus" class="text-xs text-center font-mono hidden" style="color: var(--text-dim);"></p>
 
-  <p class="text-xs text-center font-mono" style="color: var(--text-dim);" data-i18n="form_privacy">
-    🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente
-  </p>
-</form>
+        <p class="text-xs text-center font-mono" style="color: var(--text-dim);" data-i18n="form_privacy">
+          🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente
+        </p>
+      </form>
     </div>
   </section>
 
@@ -746,49 +748,33 @@
   <footer class="border-t py-16" style="background: var(--bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto px-6">
 
-      <!-- Logos institucionales -->
       <div class="mb-12">
         <p class="text-center font-mono text-xs uppercase tracking-widest mb-8" style="color: var(--text-dim);" data-i18n="footer_institutions">
           // ORGANISMOS_ANTE_LOS_QUE_OPERAMOS
         </p>
-
-        <!-- 3 logos centrados -->
         <div class="grid grid-cols-3 gap-4 max-w-3xl mx-auto">
 
-          <!-- CICPC -->
           <div class="institution-badge">
-            <img
-              src="/img/cicpc.png"
-              alt="CICPC"
-              onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');"
-            />
+            <img src="/img/cicpc.png" alt="CICPC"
+                 onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
             <span>CICPC</span>
           </div>
 
-          <!-- Fiscalía -->
           <div class="institution-badge">
-            <img
-              src="/img/fiscalia.svg"
-              alt="Fiscalía"
-              onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');"
-            />
+            <img src="/img/fiscalia.svg" alt="Fiscalía"
+                 onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
             <span data-i18n="inst_fiscalia">Fiscalía</span>
           </div>
 
-          <!-- SUDEBAN -->
           <div class="institution-badge">
-            <img
-              src="/img/sudeban.png"
-              alt="SUDEBAN"
-              onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');"
-            />
+            <img src="/img/sudeban.png" alt="SUDEBAN"
+                 onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
             <span>SUDEBAN</span>
           </div>
 
         </div>
       </div>
 
-      <!-- Separador -->
       <div class="border-t pt-8" style="border-color: var(--border-color);">
         <div class="flex flex-col md:flex-row justify-between gap-6 text-xs font-mono">
           <div>
@@ -1009,9 +995,9 @@
     });
   </script>
 
-<script>
+  <script>
   // ============================================
-  // SOS FORM → envía al backend como "guest case"
+  // SOS FORM → envía al backend con activación
   // ============================================
   (function() {
     const API_BASE = window.location.hostname === 'localhost'
@@ -1052,15 +1038,27 @@
           throw new Error(data.error || 'Error al enviar el reporte');
         }
 
-        status.textContent = '✅ Caso reportado. Recibirás contacto en menos de 2h. Ref: ' + (data.case_code || 'pendiente');
+        // Mensaje con código de caso
+        status.innerHTML = `✅ Caso <b>${data.case_code}</b> recibido.<br>
+          Revisa tu correo para activar tu cuenta y completar el pago.`;
         status.style.color = 'var(--neon)';
         status.style.fontWeight = '700';
+
+        // Si viene URL de activación, mostrarla como link
+        if (data.activation_url) {
+          const link = document.createElement('a');
+          link.href = data.activation_url;
+          link.textContent = '→ Activar mi cuenta ahora';
+          status.appendChild(link);
+        }
+
         btn.textContent = '✓ REPORTE ENVIADO';
         form.reset();
+
         setTimeout(() => {
           btn.disabled = false;
           btn.textContent = '⚡ ENVIAR_PROTOCOLO_SOS';
-        }, 4000);
+        }, 8000);
       } catch (err) {
         status.textContent = '⚠ ' + err.message;
         status.style.color = '#ef4444';
@@ -1069,8 +1067,20 @@
       }
     });
   })();
-</script>
+  </script>
 
-  
+  <!-- FIX: Botón ACCEDER siempre navega a /login.html -->
+  <script>
+  document.addEventListener('click', function(e) {
+    var loginBtn = e.target.closest('[data-i18n="nav_login"]');
+    if (loginBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = '/login.html';
+      return false;
+    }
+  }, true);
+  </script>
+
 </body>
 </html>
