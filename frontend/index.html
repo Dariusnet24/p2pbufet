@@ -56,7 +56,7 @@
     /* Glow neón */
     .glow-neon { text-shadow: 0 0 10px rgba(0,255,157,0.5), 0 0 30px rgba(0,255,157,0.3); }
     .glow-plasma { text-shadow: 0 0 10px rgba(181,55,242,0.5), 0 0 30px rgba(181,55,242,0.3); }
-    
+
     /* Border neón */
     .neon-border {
       border: 1px solid rgba(0,255,157,0.3);
@@ -149,7 +149,7 @@
   <!-- ============================================ -->
   <header class="fixed top-0 left-0 w-full bg-void/80 backdrop-blur-lg border-b border-neon/20 z-50">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      
+
       <div class="flex items-center gap-3">
         <div class="relative w-10 h-10 flex items-center justify-center">
           <div class="absolute inset-0 border-2 border-neon rotate-45 animate-pulse"></div>
@@ -192,7 +192,7 @@
   <!-- HERO MATRIX -->
   <!-- ============================================ -->
   <section class="relative min-h-screen flex items-center overflow-hidden pt-32">
-    
+
     <!-- Partículas cayendo -->
     <div class="absolute inset-0 pointer-events-none">
       <div class="falling" style="left:5%;animation-duration:4s"></div>
@@ -209,10 +209,10 @@
 
     <div class="relative max-w-7xl mx-auto px-6 py-20 w-full">
       <div class="grid md:grid-cols-5 gap-12 items-center">
-        
+
         <!-- Contenido (60%) -->
         <div class="md:col-span-3 space-y-8">
-          
+
           <div class="flex items-center gap-3 font-mono text-xs">
             <span class="px-3 py-1 border border-neon/40 text-neon">● ONLINE</span>
             <span class="text-white/40">// PROTOCOLO_LEGAL_ACTIVO</span>
@@ -231,7 +231,7 @@
           </h1>
 
           <p class="text-lg text-white/60 max-w-xl leading-relaxed font-mono">
-            <span class="text-neon">$</span> Defensa especializada en <span class="text-neon">citaciones CICPC/Fiscalía</span>, 
+            <span class="text-neon">$</span> Defensa especializada en <span class="text-neon">citaciones CICPC/Fiscalía</span>,
             bloqueos bancarios y disputas P2P/OTC. Blindaje legal operativo para traders, exchanges y holders.
           </p>
 
@@ -261,45 +261,204 @@
           </div>
         </div>
 
-        <!-- Terminal hack (40%) -->
+        <!-- Panel Crypto Defense (40%) -->
         <div class="md:col-span-2 relative">
-          <div class="holo-card p-6 font-mono text-xs">
+
+          <!-- Panel principal -->
+          <div class="holo-card p-6 relative">
             <!-- Esquinas decorativas -->
             <div class="corner top-0 left-0 border-r-0 border-b-0"></div>
             <div class="corner top-0 right-0 border-l-0 border-b-0"></div>
             <div class="corner bottom-0 left-0 border-r-0 border-t-0"></div>
             <div class="corner bottom-0 right-0 border-l-0 border-t-0"></div>
 
-            <div class="flex items-center gap-2 mb-4 pb-3 border-b border-white/10">
-              <span class="w-2 h-2 rounded-full bg-red-500"></span>
-              <span class="w-2 h-2 rounded-full bg-amber"></span>
-              <span class="w-2 h-2 rounded-full bg-neon"></span>
-              <span class="ml-2 text-white/40">node@bufete: ~/defensa</span>
+            <!-- Header del panel -->
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 bg-neon rounded-full animate-pulse"></div>
+                <span class="font-mono text-xs text-neon uppercase tracking-widest">ESCUDO_LEGAL_ACTIVO</span>
+              </div>
+              <span class="font-mono text-[10px] text-white/40">v2.0.25</span>
             </div>
 
-            <div class="space-y-2 text-white/70 leading-relaxed">
-              <p><span class="text-neon">$</span> auth --token BTC_P2P_TRADER</p>
-              <p class="text-neon">→ identidad verificada ✓</p>
-              <p class="mt-3"><span class="text-neon">$</span> scan --address 0x4f...</p>
-              <p class="text-white/50">→ analizando operaciones...</p>
-              <p class="text-amber">⚠ 47 transacciones P2P detectadas</p>
-              <p class="text-neon">→ blindaje configurado</p>
-              <p class="mt-3"><span class="text-neon">$</span> defense --prepare escrito.txt</p>
-              <p class="text-white/50">→ redactando recurso legal...</p>
-              <p class="text-plasma">► listo para presentar</p>
-              <p class="text-neon">▊</p>
+            <!-- Escudo central con logos orbitando -->
+            <div class="relative flex items-center justify-center py-8 mb-6">
+
+              <!-- Anillos orbitales decorativos -->
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-64 h-64 border border-neon/20 rounded-full"></div>
+                <div class="absolute w-48 h-48 border border-plasma/20 rounded-full"></div>
+                <div class="absolute w-80 h-80 border border-neon/10 rounded-full"></div>
+              </div>
+
+              <!-- Escudo central -->
+              <div class="relative z-10 w-32 h-32 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#00ff9d" stop-opacity="0.3"/>
+                      <stop offset="100%" stop-color="#b537f2" stop-opacity="0.3"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M50 5 L85 25 L85 55 Q85 80 50 95 Q15 80 15 55 L15 25 Z"
+                        fill="url(#shieldGrad)"
+                        stroke="#00ff9d"
+                        stroke-width="1.5"
+                        class="drop-shadow-[0_0_15px_rgba(0,255,157,0.5)]"/>
+                  <path d="M50 20 L75 32 L75 55 Q75 72 50 82 Q25 72 25 55 L25 32 Z"
+                        fill="none"
+                        stroke="#00ff9d"
+                        stroke-width="1"
+                        opacity="0.5"/>
+                  <text x="50" y="58" text-anchor="middle"
+                        fill="#00ff9d"
+                        font-family="monospace"
+                        font-weight="bold"
+                        font-size="20"
+                        class="glow-neon">₿</text>
+                </svg>
+
+                <div class="absolute inset-0 rounded-full animate-ping bg-neon/10"></div>
+              </div>
+
+              <!-- Bitcoin (arriba) -->
+              <div class="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg shadow-[#f7931a]/40 border border-white/20">
+                <svg viewBox="0 0 32 32" class="w-8 h-8">
+                  <circle cx="16" cy="16" r="16" fill="#f7931a"/>
+                  <path fill="#fff" d="M22.5 14.3c.3-2-1.2-3-3.3-3.8l.7-2.7-1.7-.4-.7 2.6c-.4-.1-.9-.2-1.4-.3l.7-2.6-1.7-.4-.7 2.7c-.3-.1-.7-.2-1-.2v-.1l-2.3-.6-.5 1.8s1.3.3 1.2.3c.7.2.8.6.8 1l-.8 3.1c0 .1.1.2.1.2l-1.1 4.5c-.1.2-.3.5-.9.4 0 0-1.2-.3-1.2-.3l-.9 2 2.2.6c.4.1.8.2 1.2.3l-.7 2.8 1.7.4.7-2.7c.5.1.9.2 1.4.3l-.7 2.7 1.7.4.7-2.8c2.9.5 5.1.3 6-2.3.7-2.1 0-3.3-1.6-4.1 1.1-.3 2-1 2.2-2.6zm-4 5.7c-.5 2.1-4.1 1-5.3.7l.9-3.7c1.2.3 5 1 4.4 3zm.5-5.7c-.5 1.9-3.5.9-4.4.7l.8-3.3c.9.2 4 .7 3.6 2.6z"/>
+                </svg>
+              </div>
+
+              <!-- Ethereum (derecha) -->
+              <div class="absolute top-1/2 right-0 -translate-y-1/2 w-14 h-14 bg-[#627eea]/20 backdrop-blur rounded-full flex items-center justify-center shadow-lg shadow-[#627eea]/40 border border-[#627eea]/40">
+                <svg viewBox="0 0 32 32" class="w-8 h-8">
+                  <circle cx="16" cy="16" r="16" fill="#627eea"/>
+                  <path fill="#fff" d="M16 4v9.3l7.5 3.4z" opacity=".6"/>
+                  <path fill="#fff" d="M16 4L8.5 16.7 16 13.3z"/>
+                  <path fill="#fff" d="M16 21.5V28l7.5-10.6z" opacity=".6"/>
+                  <path fill="#fff" d="M16 28v-6.5l-7.5-4.1z"/>
+                  <path fill="#fff" d="M16 20.1l7.5-4.4-7.5-3.4z" opacity=".2"/>
+                  <path fill="#fff" d="M8.5 15.7l7.5 4.4v-7.8z" opacity=".6"/>
+                </svg>
+              </div>
+
+              <!-- USDT (abajo) -->
+              <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-14 bg-[#26a17b]/20 backdrop-blur rounded-full flex items-center justify-center shadow-lg shadow-[#26a17b]/40 border border-[#26a17b]/40">
+                <svg viewBox="0 0 32 32" class="w-8 h-8">
+                  <circle cx="16" cy="16" r="16" fill="#26a17b"/>
+                  <path fill="#fff" d="M17.9 17.6v-2.3h4.7v-3.4H9.4v3.4h4.7v2.3c-3.8.2-6.7 1-6.7 1.8s2.9 1.6 6.7 1.8v5.9h3.8v-5.9c3.8-.2 6.7-1 6.7-1.8s-2.9-1.6-6.7-1.8zm0 3.3v-2.2h2.3c.6.1 1.2.2 1.8.4-.6.2-1.2.3-1.8.4v1.4h-2.3zm-3.8 0v-1.4c-.6-.1-1.2-.2-1.8-.4.6-.2 1.2-.3 1.8-.4h2.3v2.2h-2.3z"/>
+                </svg>
+              </div>
+
+              <!-- BNB (izquierda) -->
+              <div class="absolute top-1/2 left-0 -translate-y-1/2 w-14 h-14 bg-[#f3ba2f]/20 backdrop-blur rounded-full flex items-center justify-center shadow-lg shadow-[#f3ba2f]/40 border border-[#f3ba2f]/40">
+                <svg viewBox="0 0 32 32" class="w-8 h-8">
+                  <circle cx="16" cy="16" r="16" fill="#f3ba2f"/>
+                  <path fill="#fff" d="M12.1 16l-2.9 2.9L6.3 16l2.9-2.9zm3.9-3.9L20.9 16l-4.9 4.9-2.9-2.9 2-2-2-2zm8.8 3.9L21.9 13l-2.9 2.9 2.9 2.9zM16 12.1l2-2-2-2-2 2zm0 7.8l2-2-2-2-2 2z"/>
+                </svg>
+              </div>
+
+              <!-- Solana (arriba-izquierda) -->
+              <div class="absolute top-4 left-8 w-9 h-9 bg-gradient-to-br from-[#9945ff] to-[#14f195] rounded-full flex items-center justify-center shadow-lg shadow-purple-500/40 border border-white/20">
+                <svg viewBox="0 0 32 32" class="w-5 h-5">
+                  <path fill="#fff" d="M9 21.5c.2-.2.4-.3.7-.3h14.6c.4 0 .6.5.3.8l-2.9 2.9c-.2.2-.4.3-.7.3H6.4c-.4 0-.6-.5-.3-.8L9 21.5zM9 7c.2-.2.4-.3.7-.3h14.6c.4 0 .6.5.3.8L21.7 10c-.2.2-.4.3-.7.3H6.4c-.4 0-.6-.5-.3-.8L9 7zm12.4 7.2c-.2-.2-.4-.3-.7-.3H6.4c-.4 0-.6.5-.3.8l2.9 2.9c.2.2.4.3.7.3h14.6c.4 0 .6-.5.3-.8l-2.9-2.9z"/>
+                </svg>
+              </div>
+
+              <!-- Polygon (arriba-derecha) -->
+              <div class="absolute top-4 right-8 w-9 h-9 bg-[#8247e5]/20 backdrop-blur rounded-full flex items-center justify-center shadow-lg shadow-purple-500/40 border border-[#8247e5]/40">
+                <svg viewBox="0 0 32 32" class="w-5 h-5">
+                  <path fill="#8247e5" d="M23 12.5c-.5-.3-1.1-.3-1.6 0l-3.9 2.3-2.6 1.5-3.8 2.3c-.5.3-1.1.3-1.6 0l-3-1.8c-.5-.3-.8-.9-.8-1.5v-3.5c0-.6.3-1.2.8-1.5l3-1.7c.5-.3 1.1-.3 1.6 0l3 1.8c.5.3.8.9.8 1.5v2.3l2.6-1.5v-2.4c0-.6-.3-1.2-.8-1.5l-5.5-3.2c-.5-.3-1.1-.3-1.6 0l-5.6 3.2c-.5.4-.8 1-.8 1.6v6.4c0 .6.3 1.2.8 1.5l5.6 3.2c.5.3 1.1.3 1.6 0l3.8-2.2 2.6-1.5 3.8-2.2c.5-.3 1.1-.3 1.6 0l3 1.8c.5.3.8.9.8 1.5v3.5c0 .6-.3 1.2-.8 1.5l-3 1.7c-.5.3-1.1.3-1.6 0l-3-1.8c-.5-.3-.8-.9-.8-1.5v-2.3l-2.6 1.5v2.4c0 .6.3 1.2.8 1.5l5.5 3.2c.5.3 1.1.3 1.6 0l5.6-3.2c.5-.3.8-.9.8-1.5v-6.4c0-.6-.3-1.2-.8-1.5l-5.6-3.2z" transform="scale(0.6) translate(10, 8)"/>
+                </svg>
+              </div>
+
+            </div>
+
+            <!-- Exchanges protegidos -->
+            <div class="mb-5">
+              <p class="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-3">// EXCHANGES_PROTEGIDOS</p>
+              <div class="grid grid-cols-4 gap-2">
+
+                <!-- Binance -->
+                <div class="bg-black/40 border border-white/10 rounded p-2 flex flex-col items-center gap-1 hover:border-[#f0b90b]/60 transition group">
+                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition">
+                    <path fill="#f0b90b" d="M12.1 16l-2.9 2.9L6.3 16l2.9-2.9zm3.9-3.9L20.9 16l-4.9 4.9-2.9-2.9 2-2-2-2zm8.8 3.9L21.9 13l-2.9 2.9 2.9 2.9zM16 12.1l2-2-2-2-2 2zm0 7.8l2-2-2-2-2 2z"/>
+                  </svg>
+                  <span class="font-mono text-[9px] text-white/50">Binance</span>
+                </div>
+
+                <!-- Coinbase -->
+                <div class="bg-black/40 border border-white/10 rounded p-2 flex flex-col items-center gap-1 hover:border-[#0052ff]/60 transition group">
+                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition">
+                    <circle cx="16" cy="16" r="14" fill="#0052ff"/>
+                    <rect x="11" y="11" width="10" height="10" rx="1" fill="#fff"/>
+                  </svg>
+                  <span class="font-mono text-[9px] text-white/50">Coinbase</span>
+                </div>
+
+                <!-- OKX -->
+                <div class="bg-black/40 border border-white/10 rounded p-2 flex flex-col items-center gap-1 hover:border-white/40 transition group">
+                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition">
+                    <rect x="2" y="2" width="10" height="10" fill="#fff"/>
+                    <rect x="11" y="2" width="10" height="10" fill="#fff" opacity="0.7"/>
+                    <rect x="20" y="2" width="10" height="10" fill="#fff" opacity="0.4"/>
+                    <rect x="2" y="11" width="10" height="10" fill="#fff" opacity="0.7"/>
+                    <rect x="20" y="11" width="10" height="10" fill="#fff" opacity="0.7"/>
+                    <rect x="2" y="20" width="10" height="10" fill="#fff" opacity="0.4"/>
+                    <rect x="11" y="20" width="10" height="10" fill="#fff" opacity="0.7"/>
+                    <rect x="20" y="20" width="10" height="10" fill="#fff"/>
+                  </svg>
+                  <span class="font-mono text-[9px] text-white/50">OKX</span>
+                </div>
+
+                <!-- Bybit -->
+                <div class="bg-black/40 border border-white/10 rounded p-2 flex flex-col items-center gap-1 hover:border-[#f7a600]/60 transition group">
+                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition">
+                    <rect x="6" y="4" width="18" height="8" rx="2" fill="#f7a600" opacity="0.9"/>
+                    <rect x="6" y="14" width="18" height="8" rx="2" fill="#f7a600" opacity="0.6"/>
+                    <circle cx="10" cy="8" r="1.5" fill="#000"/>
+                  </svg>
+                  <span class="font-mono text-[9px] text-white/50">Bybit</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Estado del caso -->
+            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10">
+              <div class="text-center">
+                <p class="font-mono text-lg font-bold text-neon glow-neon">47</p>
+                <p class="font-mono text-[9px] text-white/40 uppercase">Ops_Analizadas</p>
+              </div>
+              <div class="text-center border-x border-white/10">
+                <p class="font-mono text-lg font-bold text-plasma glow-plasma">100%</p>
+                <p class="font-mono text-[9px] text-white/40 uppercase">Blindaje</p>
+              </div>
+              <div class="text-center">
+                <p class="font-mono text-lg font-bold text-amber">24/7</p>
+                <p class="font-mono text-[9px] text-white/40 uppercase">Defensa</p>
+              </div>
             </div>
 
             <!-- Barra de progreso -->
             <div class="mt-4 pt-3 border-t border-white/10">
-              <div class="flex justify-between text-white/40 mb-1">
-                <span>PROCESO</span><span class="text-neon">100%</span>
+              <div class="flex justify-between text-white/40 font-mono text-[10px] mb-1">
+                <span>ESTADO_LEGAL</span>
+                <span class="text-neon">PROTEGIDO</span>
               </div>
-              <div class="h-1 bg-white/10 overflow-hidden">
-                <div class="h-full w-full bg-gradient-to-r from-neon to-plasma"></div>
+              <div class="h-1 bg-white/10 overflow-hidden rounded">
+                <div class="h-full w-full bg-gradient-to-r from-neon via-neon to-plasma"></div>
               </div>
             </div>
+
           </div>
+
+          <!-- Badge flotante -->
+          <div class="absolute -bottom-4 -right-4 bg-void border border-neon/40 rounded-lg px-3 py-2 flex items-center gap-2 shadow-lg shadow-neon/20">
+            <span class="w-2 h-2 bg-neon rounded-full animate-pulse"></span>
+            <span class="font-mono text-[10px] text-neon">SISTEMA_ACTIVO</span>
+          </div>
+
         </div>
 
       </div>
@@ -311,7 +470,7 @@
   <!-- ============================================ -->
   <section id="servicios" class="relative py-24">
     <div class="max-w-7xl mx-auto px-6">
-      
+
       <div class="mb-16 max-w-2xl">
         <span class="font-mono text-xs text-neon tracking-widest">// 01_MODULES</span>
         <h2 class="text-4xl md:text-6xl font-bold mt-4 leading-tight text-white">
@@ -320,7 +479,7 @@
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        
+
         <div class="holo-card p-6">
           <div class="flex items-start justify-between mb-4">
             <span class="font-mono text-xs text-neon">[ 01 ]</span>
@@ -384,7 +543,7 @@
   <!-- ============================================ -->
   <section id="emergencia" class="relative py-24 bg-gradient-to-b from-void via-plasma/5 to-void">
     <div class="max-w-4xl mx-auto px-6">
-      
+
       <div class="text-center mb-12">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 border border-red-500/40 text-red-400 text-xs font-mono tracking-widest">
           <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
@@ -412,11 +571,11 @@
           </select>
         </div>
         <textarea rows="4" placeholder="> Describe tu situación..." class="w-full px-4 py-3 bg-black/40 border border-neon/20 text-white font-mono text-sm rounded focus:border-neon focus:outline-none transition placeholder:text-white/30"></textarea>
-        
+
         <button type="submit" class="btn-cyber w-full py-4 font-mono font-bold tracking-widest text-sm">
           ⚡ ENVIAR_PROTOCOLO_SOS
         </button>
-        
+
         <p class="text-xs text-white/30 text-center font-mono">
           🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente
         </p>
