@@ -48,23 +48,36 @@ async function login(req, res, next) {
       maxAge: 30 * 24 * 3600 * 1000
     });
 
+    // Obtener perfil completo para devolver al frontend
+    const [profiles] = await pool.execute(
+      `SELECT id, email, full_name, phone, document_id, birth_date,
+              avatar_url, role, totp_enabled
+         FROM users WHERE id = ? LIMIT 1`,
+      [user.id]
+    );
+
     logger.info({ userId: user.id, role: user.role }, 'Login OK');
 
     res.json({
       success: true,
       access_token: accessToken,
-      user: {
-        id: user.id,
-        email: user.email,
-        role: user.role,
-        full_name: user.full_name || null
-      }
+      user: profiles[0]
     });
   } catch (err) { next(err); }
 }
 
 async function me(req, res) {
-  res.json({ user: req.user });
+  try {
+    const [rows] = await pool.execute(
+      `SELECT id, email, full_name, phone, document_id, birth_date,
+              avatar_url, role, totp_enabled
+         FROM users WHERE id = ? LIMIT 1`,
+      [req.user.id]
+    );
+    res.json({ user: rows[0] || req.user });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 }
 
 async function setupTOTPHandler(req, res, next) {
@@ -83,6 +96,159 @@ async function enableTOTPHandler(req, res, next) {
   } catch (err) { next(err); }
 }
 
+async function disableTOTPHandler(req, res, next) {
+  try {
+    const { password } = req.body;
+    if (!password) return res.status(400).json({ error: 'Contraseña requerida' });
+
+    const bcrypt = require('bcrypt');
+    const [rows] = await pool.execute(
+      `SELECT password_hash FROM users WHERE id = ?`, [req.user.id]
+    );
+    const ok = await bcrypt.compare(password, rows[0].password_hash);
+    if (!ok) return res.status(401).json({ error: 'Contraseña incorrecta' });
+
+    await pool.execute(
+      `UPDATE users SET totp_enabled = 0, totp_secret = NULL WHERE id = ?`,
+      [req.user.id]
+    );
+    res.json({ disabled: true });
+  } catch (err) { next(err); }
+}
+
+async function verifyActivationToken(req, res, next) {
+  try {
+    const { token } = req.params;
+    if (!token) return res.status(400).json({ error: 'Token requerido' });
+
+    const [rows] = await pool.execute(
+      `SELECT id, email, full_name, activation_expires_at
+         FROM users
+        WHERE activation_token = ?
+          AND activation_expires_at > NOW()
+        LIMIT 1`,
+      [token]
+    );
+
+    if (!rows.length) {
+      return res.status(404).json({ error: 'Token inválido o expirado' });
+    }
+
+    res.json({
+      success: true,
+      user: {
+        id: rows[0].id,
+        email: rows[0].email,
+        full_name: rows[0].full_name
+      }
+    });
+  } catch (err) { next(err); }
+}
+
+async function activateAccount(req, res, next) {
+  try {
+    const { token, password } = req.body;
+
+    if (!token || !password) {
+      return res.status(400).json({ error: 'Token y contraseña requeridos' });
+    }
+    if (password.length < 10) {
+      return res.status(400).json({
+        error: 'La contraseña debe tener al menos 10 caracteres'
+      });
+    }
+
+    const [rows] = await pool.execute(
+      `SELECT id, email FROM users
+        WHERE activation_token = ?
+          AND activation_expires_at > NOW()
+        LIMIT 1`,
+      [token]
+    );
+    if (!rows.length) {
+      return res.status(404).json({ error: 'Token inválido o expirado' });
+    }
+
+    const hash = await auth.hashPassword(password);
+    await pool.execute(
+      `UPDATE users
+          SET password_hash = ?,
+              activation_token = NULL,
+              activation_expires_at = NULL
+        WHERE id = ?`,
+      [hash, rows[0].id]
+    );
+
+    logger.info({ userId: rows[0].id }, 'Cuenta activada (pendiente aprobación de pago)');
+
+    res.json({
+      success: true,
+      message: 'Contraseña establecida. Tu cuenta se activará cuando se apruebe el pago.',
+      user_id: rows[0].id,
+      email: rows[0].email
+    });
+  } catch (err) { next(err); }
+}
+
+async function getPendingPayment(req, res, next) {
+  try {
+    const { token } = req.params;
+    const [userRows] = await pool.execute(
+      `SELECT id FROM users WHERE activation_token = ? LIMIT 1`,
+      [token]
+    );
+    if (!userRows.length) {
+      return res.status(404).json({ error: 'Token inválido' });
+    }
+
+    const [orders] = await pool.execute(
+      `SELECT po.*, c.case_code
+         FROM payment_orders po
+         LEFT JOIN cases c ON c.id = po.case_id
+        WHERE po.user_id = ?
+          AND po.is_opening_fee = 1
+          AND po.status = 'PENDIENTE'
+        ORDER BY po.created_at DESC LIMIT 1`,
+      [userRows[0].id]
+    );
+    if (!orders.length) {
+      return res.status(404).json({ error: 'No hay pago pendiente' });
+    }
+    res.json({ success: true, order: orders[0] });
+  } catch (err) { next(err); }
+}
+
+async function reportActivationPayment(req, res, next) {
+  try {
+    const { token, reference } = req.body;
+    if (!token || !reference) {
+      return res.status(400).json({ error: 'Token y referencia requeridos' });
+    }
+
+    const [userRows] = await pool.execute(
+      `SELECT id FROM users WHERE activation_token = ? LIMIT 1`, [token]
+    );
+    if (!userRows.length) {
+      return res.status(404).json({ error: 'Token inválido' });
+    }
+
+    await pool.execute(
+      `UPDATE payment_orders
+          SET status = 'REPORTADO', reference = ?, reported_at = NOW()
+        WHERE user_id = ?
+          AND is_opening_fee = 1
+          AND status = 'PENDIENTE'`,
+      [reference, userRows[0].id]
+    );
+
+    res.json({ success: true, message: 'Pago reportado' });
+  } catch (err) { next(err); }
+}
+
 module.exports = {
-  login, me, setupTOTPHandler, enableTOTPHandler, loginValidators
+  login, me,
+  setupTOTPHandler, enableTOTPHandler, disableTOTPHandler,
+  verifyActivationToken, activateAccount,
+  getPendingPayment, reportActivationPayment,
+  loginValidators
 };
