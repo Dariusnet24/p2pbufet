@@ -45,10 +45,10 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 // 5) Rate limit global
 app.use(globalLimiter);
 
-// 6) Auditoría (registra cada request sensible)
+// 6) Auditoría
 app.use(auditLog);
 
-// 7) Healthcheck (antes de rutas para no contaminar logs)
+// 7) Healthcheck
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', ts: new Date().toISOString() });
 });
@@ -65,9 +65,23 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 // 11) Boot
-const PORT = process.env.PORT || 0000;
-const server = app.listen(PORT, () => {
-  logger.info({ port: PORT, env: process.env.NODE_ENV }, '🚀 Servidor iniciado');
+const PORT = Number(process.env.PORT) || 8080;
+const HOST = '0.0.0.0';
+
+const server = app.listen(PORT, HOST, () => {
+  logger.info(
+    { port: PORT, host: HOST, env: process.env.NODE_ENV },
+    `🚀 Servidor escuchando en http://${HOST}:${PORT}`
+  );
+});
+
+server.on('error', (err) => {
+  logger.error({ err: err.message }, '❌ Error en el servidor HTTP');
+  process.exit(1);
+});
+
+server.on('listening', () => {
+  logger.info('✅ Servidor HTTP listo para recibir tráfico');
 });
 
 // 12) Graceful shutdown
