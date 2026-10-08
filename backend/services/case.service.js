@@ -1,6 +1,6 @@
 // backend/services/case.service.js
 const { pool } = require('../config/db');
-const { nanoid } = require('nanoid');
+
 
 async function generateCaseCode() {
   const year = new Date().getFullYear();
