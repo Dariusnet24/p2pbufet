@@ -65,7 +65,7 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 // 11) Boot
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT || 0000;
 const server = app.listen(PORT, () => {
   logger.info({ port: PORT, env: process.env.NODE_ENV }, '🚀 Servidor iniciado');
 });
