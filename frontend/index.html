@@ -324,7 +324,7 @@
         <a href="#servicios" class="hover:opacity-80 transition" style="color: var(--text-primary);" data-i18n="nav_services">[ SERVICIOS ]</a>
         <a href="#blindaje" class="hover:opacity-80 transition" style="color: var(--text-primary);" data-i18n="nav_shield">[ BLINDAJE ]</a>
         <a href="#emergencia" class="hover:opacity-80 transition" style="color: var(--text-primary);" data-i18n="nav_sos">[ SOS ]</a>
-        <a href="/login" class="btn-cyber px-5 py-2 text-xs" data-i18n="nav_login">▸ ACCEDER</a>
+        <a href="/login.html" class="btn-cyber px-5 py-2 text-xs" data-i18n="nav_login">▸ ACCEDER</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -712,29 +712,31 @@
         </p>
       </div>
 
-      <form class="holo-card p-8 space-y-5">
-        <div class="grid md:grid-cols-2 gap-5">
-          <input type="text" data-i18n-placeholder="form_name" placeholder="NOMBRE_COMPLETO" class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary);" />
-          <input type="email" data-i18n-placeholder="form_email" placeholder="EMAIL@DOMINIO.COM" class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;" />
-          <input type="tel" data-i18n-placeholder="form_phone" placeholder="+58_XXX_XXX_XXXX" class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;" />
-          <select class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;">
-            <option data-i18n="form_opt_1">CITACION_CICPC</option>
-            <option data-i18n="form_opt_2">CITACION_FISCALIA</option>
-            <option data-i18n="form_opt_3">BLOQUEO_BANCARIO</option>
-            <option data-i18n="form_opt_4">DISPUTA_P2P_OTC</option>
-            <option data-i18n="form_opt_5">OTRO</option>
-          </select>
-        </div>
-        <textarea rows="4" data-i18n-placeholder="form_message" placeholder="> Describe tu situación..." class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;"></textarea>
+     <form id="sosForm" class="holo-card p-8 space-y-5">
+  <div class="grid md:grid-cols-2 gap-5">
+    <input type="text" id="sosName" data-i18n-placeholder="form_name" placeholder="NOMBRE_COMPLETO" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary);" />
+    <input type="email" id="sosEmail" data-i18n-placeholder="form_email" placeholder="EMAIL@DOMINIO.COM" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;" />
+    <input type="tel" id="sosPhone" data-i18n-placeholder="form_phone" placeholder="+58_XXX_XXX_XXXX" required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;" />
+    <select id="sosType" class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;">
+      <option value="CITACION_CICPC" data-i18n="form_opt_1">CITACION_CICPC</option>
+      <option value="CITACION_FISCALIA" data-i18n="form_opt_2">CITACION_FISCALIA</option>
+      <option value="BLOQUEO_BANCARIO" data-i18n="form_opt_3">BLOQUEO_BANCARIO</option>
+      <option value="P2P_OTC_DISPUTA" data-i18n="form_opt_4">DISPUTA_P2P_OTC</option>
+      <option value="OTRO" data-i18n="form_opt_5">OTRO</option>
+    </select>
+  </div>
+  <textarea id="sosMessage" rows="4" data-i18n-placeholder="form_message" placeholder="> Describe tu situación..." required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;"></textarea>
 
-        <button type="submit" class="btn-cyber w-full py-4 font-bold tracking-widest text-sm" data-i18n="form_submit">
-          ⚡ ENVIAR_PROTOCOLO_SOS
-        </button>
+  <button type="submit" id="sosSubmit" class="btn-cyber w-full py-4 font-bold tracking-widest text-sm" data-i18n="form_submit">
+    ⚡ ENVIAR_PROTOCOLO_SOS
+  </button>
 
-        <p class="text-xs text-center font-mono" style="color: var(--text-dim);" data-i18n="form_privacy">
-          🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente
-        </p>
-      </form>
+  <p id="sosStatus" class="text-xs text-center font-mono hidden" style="color: var(--text-dim);"></p>
+
+  <p class="text-xs text-center font-mono" style="color: var(--text-dim);" data-i18n="form_privacy">
+    🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente
+  </p>
+</form>
     </div>
   </section>
 
@@ -1007,5 +1009,68 @@
     });
   </script>
 
+<script>
+  // ============================================
+  // SOS FORM → envía al backend como "guest case"
+  // ============================================
+  (function() {
+    const API_BASE = window.location.hostname === 'localhost'
+      ? 'http://localhost:8080/api'
+      : 'https://bufete-legal-crypto.up.railway.app/api';
+
+    const form = document.getElementById('sosForm');
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('sosSubmit');
+      const status = document.getElementById('sosStatus');
+
+      btn.disabled = true;
+      btn.textContent = '⏳ ENVIANDO...';
+      status.classList.remove('hidden');
+
+      const payload = {
+        guest_name: document.getElementById('sosName').value,
+        guest_email: document.getElementById('sosEmail').value,
+        guest_phone: document.getElementById('sosPhone').value,
+        case_type: document.getElementById('sosType').value,
+        description: document.getElementById('sosMessage').value,
+        source: 'landing_sos'
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/cases/public-intake`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Error al enviar el reporte');
+        }
+
+        status.textContent = '✅ Caso reportado. Recibirás contacto en menos de 2h. Ref: ' + (data.case_code || 'pendiente');
+        status.style.color = 'var(--neon)';
+        status.style.fontWeight = '700';
+        btn.textContent = '✓ REPORTE ENVIADO';
+        form.reset();
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = '⚡ ENVIAR_PROTOCOLO_SOS';
+        }, 4000);
+      } catch (err) {
+        status.textContent = '⚠ ' + err.message;
+        status.style.color = '#ef4444';
+        btn.disabled = false;
+        btn.textContent = '⚡ ENVIAR_PROTOCOLO_SOS';
+      }
+    });
+  })();
+</script>
+
+  
 </body>
 </html>
