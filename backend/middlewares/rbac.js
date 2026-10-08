@@ -8,7 +8,6 @@ function requireRole(...roles) {
   };
 }
 
-// Requiere 2FA para roles sensibles
 function require2FAIfSensitive(req, res, next) {
   const sensitiveRoles = ['lawyer', 'admin'];
   if (sensitiveRoles.includes(req.user.role) && !req.user.totpEnabled) {
