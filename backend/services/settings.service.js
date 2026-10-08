@@ -5,9 +5,6 @@ const { encryptJSON, decryptJSON } = require('../utils/crypto');
 const cache = new Map();
 const CACHE_TTL_MS = 60_000;
 
-/**
- * Lee un setting por key. Los valores sensibles se descifran.
- */
 async function getSetting(key, { bypassCache = false } = {}) {
   const now = Date.now();
   const hit = cache.get(key);
@@ -27,13 +24,8 @@ async function getSetting(key, { bypassCache = false } = {}) {
   return value;
 }
 
-/**
- * Guarda/actualiza un setting. `sensitive=true` → cifrado AES-256-GCM.
- */
 async function setSetting(key, value, { sensitive = false, adminId } = {}) {
-  const payload = sensitive
-    ? encryptJSON(value)
-    : JSON.stringify(value);
+  const payload = sensitive ? encryptJSON(value) : JSON.stringify(value);
 
   await pool.execute(
     `INSERT INTO app_settings (setting_key, value_json, is_encrypted, updated_by)
@@ -50,9 +42,6 @@ async function setSetting(key, value, { sensitive = false, adminId } = {}) {
   return { key, saved: true };
 }
 
-/**
- * Lista settings (sin exponer valores sensibles en claro).
- */
 async function listSettings() {
   const [rows] = await pool.execute(
     `SELECT setting_key, is_encrypted, updated_at,
@@ -68,42 +57,27 @@ async function listSettings() {
   }));
 }
 
-/**
- * Configuración por defecto para pagos (se puede crear en seed).
- */
 async function ensurePaymentDefaults(adminId) {
   const current = await getSetting('payments');
   if (current) return current;
 
   const defaults = {
     exchange_rate_bs_per_usd: 0,
-    PAGO_MOVIL: {
-      enabled: false,
-      instructions: {
-        bank: '',
-        phone: '',
-        id_number: '',
-        holder: ''
-      }
-    },
-    TRANSFERENCIA: {
-      enabled: false,
-      instructions: {
-        bank: '',
-        account_number: '',
-        account_type: 'CORRIENTE',
-        id_number: '',
-        holder: '',
-        email: ''
-      }
-    },
-    BINANCE_PAY: {
-      enabled: false,
-      instructions: {
-        binance_pay_id: '',
-        binance_email: '',
-        note: 'Indica tu Binance Pay ID en la referencia'
-      }
+    opening_fee_usd: 10,
+    PAGO_MOVIL: { enabled: false, instructions: {} },
+    TRANSFERENCIA: { enabled: false, instructions: {} },
+    BINANCE_PAY: { enabled: false, instructions: {} },
+    services_pricing: {
+      CITACION_CICPC: 0,
+      CITACION_FISCALIA: 0,
+      BLOQUEO_BANCARIO: 0,
+      P2P_OTC_DISPUTA: 0,
+      BLINDAJE_CONTRACTUAL: 0,
+      ASESORIA_EXPRESS: 50,
+      DESBLOQUEO_BANCARIO: 0,
+      ACADEMIA: 0,
+      ESCRITO_JUDICIAL: 0,
+      OTRO: 0
     }
   };
 
