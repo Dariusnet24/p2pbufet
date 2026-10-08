@@ -34,16 +34,6 @@
       justify-content: center; color: var(--amber); font-weight: 700;
       transform: rotate(45deg); font-family: 'IBM Plex Mono', monospace; }
     .logo-mark span { transform: rotate(-45deg); }
-    .user-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
-      color: var(--text-muted); padding: 0.4rem 0.75rem;
-      background: var(--surface-2); border-radius: 6px;
-      border: 1px solid var(--border); }
-    .btn-logout { padding: 0.5rem 1rem; background: transparent;
-      border: 1.5px solid var(--plasma); color: var(--plasma);
-      border-radius: 8px; font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem; font-weight: 600; cursor: pointer;
-      text-transform: uppercase; }
-    .btn-logout:hover { background: var(--plasma); color: white; }
     .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
     .page-header h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-weight: 800; }
     .page-header p { margin: 0; color: var(--text-muted);
@@ -107,7 +97,7 @@
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5);
       display: none; align-items: center; justify-content: center;
       z-index: 100; padding: 1rem; }
-    .modal-overlay.show { display: flex; }
+    .modal-overlay.show { display: flex !important; }
     .modal { background: white; border-radius: 16px; padding: 2rem;
       max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; }
     .modal h2 { margin: 0 0 1rem; }
@@ -118,8 +108,6 @@
       width: 100%; padding: 0.7rem; background: var(--surface-2);
       border: 1px solid var(--border); border-radius: 8px;
       font-family: inherit; }
-
-    /* Modales mejorados */
     .modal-checkbox-list {
       display: flex; flex-direction: column; gap: 0.5rem;
       max-height: 300px; overflow-y: auto;
@@ -136,15 +124,7 @@
     .modal-checkbox-item input[type="checkbox"] {
       width: 18px; height: 18px; cursor: pointer;
     }
-    .modal-checkbox-item .lawyer-info { flex: 1; }
-    .modal-checkbox-item .lawyer-name { font-weight: 600; font-size: 0.9rem; }
-    .modal-checkbox-item .lawyer-email {
-      font-size: 0.75rem; color: var(--text-muted);
-      font-family: 'IBM Plex Mono', monospace;
-    }
-    .modal-radio-list {
-      display: flex; flex-direction: column; gap: 0.5rem;
-    }
+    .modal-radio-list { display: flex; flex-direction: column; gap: 0.5rem; }
     .modal-radio-item {
       display: flex; align-items: center; gap: 0.75rem;
       padding: 0.75rem 1rem; background: white; border-radius: 8px;
@@ -152,9 +132,7 @@
       transition: all 0.15s;
     }
     .modal-radio-item:hover { border-color: var(--amber); }
-    .modal-radio-item input[type="radio"] {
-      width: 18px; height: 18px; cursor: pointer;
-    }
+    .modal-radio-item input[type="radio"] { width: 18px; height: 18px; cursor: pointer; }
     .modal-radio-item.checked {
       border-color: var(--amber);
       background: color-mix(in srgb, var(--amber) 5%, white);
@@ -276,6 +254,10 @@
   </section>
 </main>
 
+<!-- ========================================== -->
+<!-- MODALES (todos juntos antes del script)    -->
+<!-- ========================================== -->
+
 <!-- Modal Asignar Abogados -->
 <div class="modal-overlay" id="assignModal">
   <div class="modal">
@@ -287,8 +269,8 @@
       <div class="modal-loading">Cargando abogados...</div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeAssignModal()">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveAssignments()">💾 Guardar asignaciones</button>
+      <button type="button" class="btn btn-ghost" onclick="closeAssignModal()">Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="saveAssignments()">💾 Guardar asignaciones</button>
     </div>
   </div>
 </div>
@@ -302,13 +284,57 @@
     </p>
     <div id="statusOptions" class="modal-radio-list"></div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeStatusModal()">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveStatus()">💾 Cambiar estado</button>
+      <button type="button" class="btn btn-ghost" onclick="closeStatusModal()">Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="saveStatus()">💾 Cambiar estado</button>
     </div>
   </div>
 </div>
 
+<!-- Modal Crear Usuario -->
+<div class="modal-overlay" id="createUserModal">
+  <div class="modal">
+    <h2>👤 Crear nuevo usuario</h2>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">
+      Crea una cuenta de cliente, abogado o administrador.
+    </p>
+    <form id="createUserForm">
+      <label>Email *</label>
+      <input type="email" id="cuEmail" required />
+
+      <label>Nombre completo *</label>
+      <input type="text" id="cuFullName" required minlength="3" />
+
+      <label>Teléfono</label>
+      <input type="tel" id="cuPhone" placeholder="+58 412 1234567" />
+
+      <label>Rol *</label>
+      <select id="cuRole" required>
+        <option value="">-- Selecciona un rol --</option>
+        <option value="client">👤 Cliente</option>
+        <option value="lawyer">👨‍⚖️ Abogado</option>
+        <option value="admin">🛡️ Administrador</option>
+      </select>
+
+      <label>Contraseña (mín. 10 caracteres) *</label>
+      <input type="password" id="cuPassword" required minlength="10" />
+
+      <label>Confirmar contraseña *</label>
+      <input type="password" id="cuPasswordConfirm" required minlength="10" />
+
+      <p id="cuError" style="color:var(--danger);font-size:0.85rem;margin:0;display:none;"></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeCreateUserModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="cuSubmitBtn">💾 Crear usuario</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
+// ============================================
+// CONFIGURACIÓN
+// ============================================
 const API_BASE = window.location.hostname === 'localhost'
   ? 'http://localhost:8080/api'
   : 'https://bufete-legal-crypto.up.railway.app/api';
@@ -320,13 +346,14 @@ const state = {
 
 const modalState = {
   assignCaseId: null,
-  assignCaseCode: '',
   selectedLawyerIds: new Set(),
   statusCaseId: null,
-  statusCaseCode: '',
   selectedStatus: null
 };
 
+// ============================================
+// HELPERS
+// ============================================
 function getToken() { try { return localStorage.getItem('token'); } catch(e) { return null; } }
 function getUser() {
   try { const r = localStorage.getItem('user'); return r ? JSON.parse(r) : null; } catch(e) { return null; }
@@ -352,16 +379,91 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
-const STATUS_MAP = {
-  PENDIENTE_ASIGNACION: ['Pendiente', 'badge-warn'],
-  EN_REVISION: ['En revisión', 'badge-info'],
-  ASIGNADO: ['Asignado', 'badge-info'],
-  EN_PROGRESO: ['En progreso', 'badge-ok'],
-  ESPERANDO_CLIENTE: ['Esperando cliente', 'badge-warn'],
-  CONCLUIDO: ['Concluido', 'badge-ok'],
-  ARCHIVADO: ['Archivado', 'badge-info']
+// ============================================
+// ACCIONES GLOBALES (se definen PRIMERO)
+// ============================================
+
+// --- Ver expediente ---
+window.openCaseDetail = function(id) {
+  if (!id) { alert('Error: ID de caso no válido'); return; }
+  window.location.href = '/case-detail.html?id=' + id;
 };
 
+// --- Asignar abogados ---
+window.openAssignModal = async function(caseId) {
+  try {
+    const caseData = await apiFetch(`/cases/${caseId}`);
+    const currentIds = new Set((caseData.lawyers || []).map(l => l.lawyer_id));
+
+    modalState.assignCaseId = caseId;
+    modalState.selectedLawyerIds = new Set(currentIds);
+
+    document.getElementById('assignCaseCode').textContent = caseData.case.case_code;
+
+    const list = document.getElementById('assignLawyersList');
+    if (!state.lawyers.length) {
+      list.innerHTML = '<div class="modal-loading">No hay abogados registrados. Crea uno desde la pestaña Usuarios.</div>';
+    } else {
+      list.innerHTML = `<div class="modal-checkbox-list">${state.lawyers.map(l => `
+        <label class="modal-checkbox-item">
+          <input type="checkbox" ${currentIds.has(l.id) ? 'checked' : ''}
+            onchange="toggleLawyerSelection(${l.id}, this.checked)" />
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;">${l.full_name}</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;">${l.email}</div>
+          </div>
+        </label>`).join('')}</div>`;
+    }
+
+    document.getElementById('assignModal').classList.add('show');
+  } catch (e) {
+    alert('Error al cargar el caso: ' + e.message);
+  }
+};
+
+window.toggleLawyerSelection = function(lawyerId, checked) {
+  if (checked) modalState.selectedLawyerIds.add(lawyerId);
+  else modalState.selectedLawyerIds.delete(lawyerId);
+};
+
+window.closeAssignModal = function() {
+  document.getElementById('assignModal').classList.remove('show');
+  modalState.assignCaseId = null;
+  modalState.selectedLawyerIds.clear();
+};
+
+window.saveAssignments = async function() {
+  const caseId = modalState.assignCaseId;
+  if (!caseId) return;
+
+  try {
+    const caseData = await apiFetch(`/cases/${caseId}`);
+    const currentIds = new Set((caseData.lawyers || []).map(l => l.lawyer_id));
+    const newIds = modalState.selectedLawyerIds;
+
+    const toAssign = [...newIds].filter(id => !currentIds.has(id));
+    const toRevoke = [...currentIds].filter(id => !newIds.has(id));
+
+    for (const lawyerId of toAssign) {
+      await apiFetch(`/cases/${caseId}/assign`, {
+        method: 'POST',
+        body: JSON.stringify({ lawyer_id: lawyerId, is_lead: false })
+      });
+    }
+
+    for (const lawyerId of toRevoke) {
+      await apiFetch(`/cases/${caseId}/assign/${lawyerId}`, { method: 'DELETE' });
+    }
+
+    alert(`✅ Asignaciones actualizadas\n+ ${toAssign.length} asignados\n- ${toRevoke.length} revocados`);
+    closeAssignModal();
+    loadAll();
+  } catch (e) {
+    alert('Error al guardar: ' + e.message);
+  }
+};
+
+// --- Cambiar estado ---
 const STATUS_LABELS = {
   PENDIENTE_ASIGNACION: { label: '⏳ Pendiente de asignación', desc: 'Aún no se ha asignado abogado' },
   EN_REVISION:          { label: '🔍 En revisión',              desc: 'El admin está revisando el caso' },
@@ -372,49 +474,210 @@ const STATUS_LABELS = {
   ARCHIVADO:            { label: '📦 Archivado',                desc: 'Cerrado administrativamente' }
 };
 
-// ============ MÉTRICAS ============
+window.openStatusModal = async function(caseId) {
+  try {
+    const caseData = await apiFetch(`/cases/${caseId}`);
+    modalState.statusCaseId = caseId;
+    modalState.selectedStatus = caseData.case.status;
+
+    document.getElementById('statusCaseCode').textContent = caseData.case.case_code;
+
+    const options = document.getElementById('statusOptions');
+    options.innerHTML = Object.entries(STATUS_LABELS).map(([key, info]) => `
+      <label class="modal-radio-item ${key === caseData.case.status ? 'checked' : ''}"
+             data-status="${key}">
+        <input type="radio" name="caseStatus" value="${key}"
+          ${key === caseData.case.status ? 'checked' : ''}
+          onchange="selectStatus('${key}')" />
+        <div>
+          <div style="font-weight:600;">${info.label}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">${info.desc}</div>
+        </div>
+      </label>`).join('');
+
+    document.getElementById('statusModal').classList.add('show');
+  } catch (e) {
+    alert('Error al cargar el caso: ' + e.message);
+  }
+};
+
+window.selectStatus = function(status) {
+  modalState.selectedStatus = status;
+  document.querySelectorAll('.modal-radio-item').forEach(el => {
+    el.classList.toggle('checked', el.dataset.status === status);
+  });
+};
+
+window.closeStatusModal = function() {
+  document.getElementById('statusModal').classList.remove('show');
+  modalState.statusCaseId = null;
+  modalState.selectedStatus = null;
+};
+
+window.saveStatus = async function() {
+  const caseId = modalState.statusCaseId;
+  const newStatus = modalState.selectedStatus;
+  if (!caseId || !newStatus) return;
+  try {
+    await apiFetch(`/cases/${caseId}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: newStatus })
+    });
+    alert('✅ Estado actualizado');
+    closeStatusModal();
+    loadAll();
+  } catch (e) { alert('Error al cambiar estado: ' + e.message); }
+};
+
+// --- Crear usuario ---
+window.openCreateUserModal = function() {
+  document.getElementById('createUserForm').reset();
+  document.getElementById('cuError').style.display = 'none';
+  document.getElementById('createUserModal').classList.add('show');
+};
+
+window.closeCreateUserModal = function() {
+  document.getElementById('createUserModal').classList.remove('show');
+};
+
+window.submitCreateUser = async function(e) {
+  e.preventDefault();
+  const err = document.getElementById('cuError');
+  err.style.display = 'none';
+
+  const email = document.getElementById('cuEmail').value.trim();
+  const full_name = document.getElementById('cuFullName').value.trim();
+  const phone = document.getElementById('cuPhone').value.trim();
+  const role = document.getElementById('cuRole').value;
+  const password = document.getElementById('cuPassword').value;
+  const password2 = document.getElementById('cuPasswordConfirm').value;
+
+  if (password !== password2) {
+    err.textContent = '⚠ Las contraseñas no coinciden';
+    err.style.display = 'block';
+    return;
+  }
+  if (password.length < 10) {
+    err.textContent = '⚠ La contraseña debe tener al menos 10 caracteres';
+    err.style.display = 'block';
+    return;
+  }
+
+  const btn = document.getElementById('cuSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Creando...';
+
+  try {
+    await apiFetch('/admin/users', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, full_name, role, phone })
+    });
+    closeCreateUserModal();
+    alert('✅ Usuario creado correctamente');
+    loadAll();
+  } catch (e2) {
+    err.textContent = '⚠ ' + e2.message;
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💾 Crear usuario';
+  }
+};
+
+// --- Otras acciones ---
+window.toggleUser = async function(id) {
+  if (!confirm('¿Cambiar el estado del usuario?')) return;
+  try {
+    await apiFetch(`/admin/users/${id}/toggle`, { method: 'PATCH' });
+    loadAll();
+  } catch (e) { alert('Error: ' + e.message); }
+};
+
+window.reviewOrder = async function(orderId, approve) {
+  const note = prompt('Nota (opcional):') || '';
+  try {
+    await apiFetch(`/payments/${orderId}/review`, {
+      method: 'POST',
+      body: JSON.stringify({ approve, note })
+    });
+    alert(approve ? '✅ Aprobado' : '❌ Rechazado');
+    loadAll();
+  } catch (e) { alert('Error: ' + e.message); }
+};
+
+window.saveSettings = async function() {
+  const current = state.settings || {};
+  const newSettings = {
+    ...current,
+    exchange_rate_bs_per_usd: Number(document.getElementById('cfgRate').value || 0),
+    opening_fee_usd: Number(document.getElementById('cfgOpening').value || 0),
+    PAGO_MOVIL: {
+      enabled: document.getElementById('cfgPmEnabled').checked,
+      instructions: {
+        bank: document.getElementById('cfgPmBank').value,
+        phone: document.getElementById('cfgPmPhone').value,
+        id_number: document.getElementById('cfgPmId').value,
+        holder: document.getElementById('cfgPmHolder').value
+      }
+    },
+    TRANSFERENCIA: {
+      enabled: document.getElementById('cfgTfEnabled').checked,
+      instructions: {
+        bank: document.getElementById('cfgTfBank').value,
+        account_number: document.getElementById('cfgTfAccount').value,
+        holder: document.getElementById('cfgTfHolder').value,
+        id_number: document.getElementById('cfgTfId').value,
+        account_type: 'CORRIENTE'
+      }
+    },
+    BINANCE_PAY: {
+      enabled: document.getElementById('cfgBnEnabled').checked,
+      instructions: {
+        binance_pay_id: document.getElementById('cfgBnId').value,
+        binance_email: document.getElementById('cfgBnEmail').value
+      }
+    }
+  };
+  try {
+    await apiFetch('/admin/settings/payments', {
+      method: 'PUT',
+      body: JSON.stringify({ value: newSettings })
+    });
+    state.settings = newSettings;
+    alert('✅ Configuración guardada');
+  } catch (e) { alert('Error: ' + e.message); }
+};
+
+// ============================================
+// RENDER
+// ============================================
+const STATUS_MAP = {
+  PENDIENTE_ASIGNACION: ['Pendiente', 'badge-warn'],
+  EN_REVISION: ['En revisión', 'badge-info'],
+  ASIGNADO: ['Asignado', 'badge-info'],
+  EN_PROGRESO: ['En progreso', 'badge-ok'],
+  ESPERANDO_CLIENTE: ['Esperando cliente', 'badge-warn'],
+  CONCLUIDO: ['Concluido', 'badge-ok'],
+  ARCHIVADO: ['Archivado', 'badge-info']
+};
+
 function renderMetrics() {
   const c = document.getElementById('tabContent');
   if (!state.metrics) { c.innerHTML = '<div class="loading">Cargando...</div>'; return; }
   const m = state.metrics;
   c.innerHTML = `
     <div class="metrics-grid">
-      <div class="metric-card">
-        <span class="metric-card__label">Clientes</span>
-        <span class="metric-card__value" style="color:var(--plasma);">${m.clients}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-card__label">Abogados</span>
-        <span class="metric-card__value" style="color:var(--amber);">${m.lawyers}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-card__label">Casos Totales</span>
-        <span class="metric-card__value">${m.total_cases}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-card__label">Pendientes Asignación</span>
-        <span class="metric-card__value" style="color:var(--danger);">${m.cases_pending}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-card__label">En Progreso</span>
-        <span class="metric-card__value" style="color:var(--neon);">${m.cases_progress}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-card__label">Concluidos</span>
-        <span class="metric-card__value" style="color:var(--neon);">${m.cases_done}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-card__label">Pagos Pendientes</span>
-        <span class="metric-card__value" style="color:var(--amber);">${m.payments_pending}</span>
-      </div>
-      <div class="metric-card">
-        <span class="metric-card__label">Documentos</span>
-        <span class="metric-card__value">${m.docs_total}</span>
-      </div>
+      <div class="metric-card"><span class="metric-card__label">Clientes</span><span class="metric-card__value" style="color:var(--plasma);">${m.clients}</span></div>
+      <div class="metric-card"><span class="metric-card__label">Abogados</span><span class="metric-card__value" style="color:var(--amber);">${m.lawyers}</span></div>
+      <div class="metric-card"><span class="metric-card__label">Casos Totales</span><span class="metric-card__value">${m.total_cases}</span></div>
+      <div class="metric-card"><span class="metric-card__label">Pendientes Asignación</span><span class="metric-card__value" style="color:var(--danger);">${m.cases_pending}</span></div>
+      <div class="metric-card"><span class="metric-card__label">En Progreso</span><span class="metric-card__value" style="color:var(--neon);">${m.cases_progress}</span></div>
+      <div class="metric-card"><span class="metric-card__label">Concluidos</span><span class="metric-card__value" style="color:var(--neon);">${m.cases_done}</span></div>
+      <div class="metric-card"><span class="metric-card__label">Pagos Pendientes</span><span class="metric-card__value" style="color:var(--amber);">${m.payments_pending}</span></div>
+      <div class="metric-card"><span class="metric-card__label">Documentos</span><span class="metric-card__value">${m.docs_total}</span></div>
     </div>`;
 }
 
-// ============ CASOS ============
 function renderCases() {
   const c = document.getElementById('tabContent');
   if (!state.cases.length) {
@@ -426,9 +689,7 @@ function renderCases() {
     return `
       <article class="card">
         <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
-          <span class="mono" style="font-size:0.75rem;color:var(--amber);font-weight:700;">
-            ${cs.case_code}
-          </span>
+          <span class="mono" style="font-size:0.75rem;color:var(--amber);font-weight:700;">${cs.case_code}</span>
           <span class="badge ${sc}">${st}</span>
         </div>
         <h3>${cs.title}</h3>
@@ -447,7 +708,6 @@ function renderCases() {
   }).join('')}</div>`;
 }
 
-// ============ USUARIOS ============
 function renderUsers() {
   const c = document.getElementById('tabContent');
   c.innerHTML = `
@@ -477,12 +737,10 @@ function renderUsers() {
               ${u.is_active ? 'Desactivar' : 'Activar'}
             </button>
           </td>
-        </tr>
-      `).join('')}</tbody>
+        </tr>`).join('')}</tbody>
     </table>`;
 }
 
-// ============ ÓRDENES ============
 function renderOrders() {
   const c = document.getElementById('tabContent');
   if (!state.orders.length) {
@@ -516,311 +774,59 @@ function renderOrders() {
               <button class="btn btn-danger" onclick="reviewOrder(${o.id}, false)">Rechazar</button>
             ` : '—'}
           </td>
-        </tr>
-      `).join('')}</tbody>
+        </tr>`).join('')}</tbody>
     </table>`;
 }
 
-// ============ SETTINGS ============
 function renderSettings() {
   const c = document.getElementById('tabContent');
   const s = state.settings || {};
   c.innerHTML = `
     <div style="background:white;padding:2rem;border-radius:12px;max-width:800px;">
       <h2 style="margin-top:0;">Configuración de Pagos y Cobros</h2>
-
-      <label style="display:block;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;text-transform:uppercase;margin:1rem 0 0.35rem;">
-        Tasa Bs/USD
-      </label>
-      <input type="number" step="0.01" id="cfgRate" value="${s.exchange_rate_bs_per_usd || 0}"
-        style="width:100%;padding:0.7rem;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;" />
-
-      <label style="display:block;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;text-transform:uppercase;margin:1rem 0 0.35rem;">
-        Cobro de apertura (USD)
-      </label>
-      <input type="number" step="0.01" id="cfgOpening" value="${s.opening_fee_usd || 0}"
-        style="width:100%;padding:0.7rem;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;" />
-
+      <label style="display:block;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;text-transform:uppercase;margin:1rem 0 0.35rem;">Tasa Bs/USD</label>
+      <input type="number" step="0.01" id="cfgRate" value="${s.exchange_rate_bs_per_usd || 0}" style="width:100%;padding:0.7rem;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;" />
+      <label style="display:block;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;text-transform:uppercase;margin:1rem 0 0.35rem;">Cobro de apertura (USD)</label>
+      <input type="number" step="0.01" id="cfgOpening" value="${s.opening_fee_usd || 0}" style="width:100%;padding:0.7rem;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;" />
       <fieldset style="margin-top:1.5rem;border:1px solid var(--border);border-radius:8px;padding:1rem;">
         <legend style="color:var(--neon);padding:0 0.5rem;">📱 Pago Móvil</legend>
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Habilitado</label>
         <input type="checkbox" id="cfgPmEnabled" ${s.PAGO_MOVIL?.enabled ? 'checked' : ''} />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Banco</label>
-        <input id="cfgPmBank" value="${s.PAGO_MOVIL?.instructions?.bank || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgPmBank" value="${s.PAGO_MOVIL?.instructions?.bank || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Teléfono</label>
-        <input id="cfgPmPhone" value="${s.PAGO_MOVIL?.instructions?.phone || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgPmPhone" value="${s.PAGO_MOVIL?.instructions?.phone || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Cédula/RIF</label>
-        <input id="cfgPmId" value="${s.PAGO_MOVIL?.instructions?.id_number || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgPmId" value="${s.PAGO_MOVIL?.instructions?.id_number || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Titular</label>
-        <input id="cfgPmHolder" value="${s.PAGO_MOVIL?.instructions?.holder || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgPmHolder" value="${s.PAGO_MOVIL?.instructions?.holder || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
       </fieldset>
-
       <fieldset style="margin-top:1rem;border:1px solid var(--border);border-radius:8px;padding:1rem;">
         <legend style="color:var(--plasma);padding:0 0.5rem;">🏦 Transferencia</legend>
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Habilitado</label>
         <input type="checkbox" id="cfgTfEnabled" ${s.TRANSFERENCIA?.enabled ? 'checked' : ''} />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Banco</label>
-        <input id="cfgTfBank" value="${s.TRANSFERENCIA?.instructions?.bank || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgTfBank" value="${s.TRANSFERENCIA?.instructions?.bank || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Nº Cuenta</label>
-        <input id="cfgTfAccount" value="${s.TRANSFERENCIA?.instructions?.account_number || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgTfAccount" value="${s.TRANSFERENCIA?.instructions?.account_number || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Titular</label>
-        <input id="cfgTfHolder" value="${s.TRANSFERENCIA?.instructions?.holder || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgTfHolder" value="${s.TRANSFERENCIA?.instructions?.holder || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Cédula/RIF</label>
-        <input id="cfgTfId" value="${s.TRANSFERENCIA?.instructions?.id_number || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgTfId" value="${s.TRANSFERENCIA?.instructions?.id_number || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
       </fieldset>
-
       <fieldset style="margin-top:1rem;border:1px solid var(--border);border-radius:8px;padding:1rem;">
         <legend style="color:var(--amber);padding:0 0.5rem;">🪙 Binance Pay</legend>
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Habilitado</label>
         <input type="checkbox" id="cfgBnEnabled" ${s.BINANCE_PAY?.enabled ? 'checked' : ''} />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Binance Pay ID</label>
-        <input id="cfgBnId" value="${s.BINANCE_PAY?.instructions?.binance_pay_id || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgBnId" value="${s.BINANCE_PAY?.instructions?.binance_pay_id || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
         <label style="display:block;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Email Binance</label>
-        <input id="cfgBnEmail" value="${s.BINANCE_PAY?.instructions?.binance_email || ''}"
-          style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
+        <input id="cfgBnEmail" value="${s.BINANCE_PAY?.instructions?.binance_email || ''}" style="width:100%;padding:0.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;" />
       </fieldset>
-
-      <button class="btn btn-primary" style="margin-top:1.5rem;padding:0.9rem 2rem;"
-        onclick="saveSettings()">💾 Guardar configuración</button>
+      <button class="btn btn-primary" style="margin-top:1.5rem;padding:0.9rem 2rem;" onclick="saveSettings()">💾 Guardar configuración</button>
     </div>`;
 }
 
-async function saveSettings() {
-  const current = state.settings || {};
-  const newSettings = {
-    ...current,
-    exchange_rate_bs_per_usd: Number(document.getElementById('cfgRate').value || 0),
-    opening_fee_usd: Number(document.getElementById('cfgOpening').value || 0),
-    PAGO_MOVIL: {
-      enabled: document.getElementById('cfgPmEnabled').checked,
-      instructions: {
-        bank: document.getElementById('cfgPmBank').value,
-        phone: document.getElementById('cfgPmPhone').value,
-        id_number: document.getElementById('cfgPmId').value,
-        holder: document.getElementById('cfgPmHolder').value
-      }
-    },
-    TRANSFERENCIA: {
-      enabled: document.getElementById('cfgTfEnabled').checked,
-      instructions: {
-        bank: document.getElementById('cfgTfBank').value,
-        account_number: document.getElementById('cfgTfAccount').value,
-        holder: document.getElementById('cfgTfHolder').value,
-        id_number: document.getElementById('cfgTfId').value,
-        account_type: 'CORRIENTE'
-      }
-    },
-    BINANCE_PAY: {
-      enabled: document.getElementById('cfgBnEnabled').checked,
-      instructions: {
-        binance_pay_id: document.getElementById('cfgBnId').value,
-        binance_email: document.getElementById('cfgBnEmail').value
-      }
-    }
-  };
-
-  try {
-    await apiFetch('/admin/settings/payments', {
-      method: 'PUT',
-      body: JSON.stringify({ value: newSettings })
-    });
-    state.settings = newSettings;
-    alert('✅ Configuración guardada');
-  } catch (e) { alert('Error: ' + e.message); }
-}
-
-// ============ ACCIONES ============
-window.openCaseDetail = (id) => {
-  window.location.href = `/case-detail.html?id=${id}`;
-};
-
-window.openAssignModal = async (caseId) => {
-  try {
-    const caseData = await apiFetch(`/cases/${caseId}`);
-    const currentLawyerIds = new Set(
-      (caseData.lawyers || []).map(l => l.lawyer_id)
-    );
-
-    modalState.assignCaseId = caseId;
-    modalState.assignCaseCode = caseData.case.case_code;
-    modalState.selectedLawyerIds = new Set(currentLawyerIds);
-
-    document.getElementById('assignCaseCode').textContent = caseData.case.case_code;
-
-    const list = document.getElementById('assignLawyersList');
-    if (!state.lawyers.length) {
-      list.innerHTML = '<div class="modal-loading">No hay abogados registrados. Crea uno desde la pestaña Usuarios.</div>';
-    } else {
-      list.innerHTML = `
-        <div class="modal-checkbox-list">
-          ${state.lawyers.map(l => `
-            <label class="modal-checkbox-item">
-              <input type="checkbox" data-lawyer-id="${l.id}"
-                ${currentLawyerIds.has(l.id) ? 'checked' : ''}
-                onchange="toggleLawyerSelection(${l.id}, this.checked)" />
-              <div class="lawyer-info">
-                <div class="lawyer-name">${l.full_name}</div>
-                <div class="lawyer-email">${l.email}</div>
-              </div>
-            </label>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    document.getElementById('assignModal').classList.add('show');
-  } catch (e) {
-    alert('Error al cargar el caso: ' + e.message);
-  }
-};
-
-window.toggleLawyerSelection = (lawyerId, checked) => {
-  if (checked) modalState.selectedLawyerIds.add(lawyerId);
-  else modalState.selectedLawyerIds.delete(lawyerId);
-};
-
-window.closeAssignModal = () => {
-  document.getElementById('assignModal').classList.remove('show');
-  modalState.assignCaseId = null;
-  modalState.selectedLawyerIds.clear();
-};
-
-window.saveAssignments = async () => {
-  const caseId = modalState.assignCaseId;
-  if (!caseId) return;
-
-  try {
-    const caseData = await apiFetch(`/cases/${caseId}`);
-    const currentIds = new Set((caseData.lawyers || []).map(l => l.lawyer_id));
-    const newIds = modalState.selectedLawyerIds;
-
-    const toAssign = [...newIds].filter(id => !currentIds.has(id));
-    const toRevoke = [...currentIds].filter(id => !newIds.has(id));
-
-    for (const lawyerId of toAssign) {
-      await apiFetch(`/cases/${caseId}/assign`, {
-        method: 'POST',
-        body: JSON.stringify({ lawyer_id: lawyerId, is_lead: false })
-      });
-    }
-
-    for (const lawyerId of toRevoke) {
-      await apiFetch(`/cases/${caseId}/assign/${lawyerId}`, {
-        method: 'DELETE'
-      });
-    }
-
-    alert(`✅ Asignaciones actualizadas\n+ ${toAssign.length} asignados\n- ${toRevoke.length} revocados`);
-    closeAssignModal();
-    loadAll();
-  } catch (e) {
-    alert('Error al guardar: ' + e.message);
-  }
-};
-
-window.openStatusModal = async (caseId) => {
-  try {
-    const caseData = await apiFetch(`/cases/${caseId}`);
-
-    modalState.statusCaseId = caseId;
-    modalState.statusCaseCode = caseData.case.case_code;
-    modalState.selectedStatus = caseData.case.status;
-
-    document.getElementById('statusCaseCode').textContent = caseData.case.case_code;
-
-    const options = document.getElementById('statusOptions');
-    options.innerHTML = Object.entries(STATUS_LABELS).map(([key, info]) => `
-      <label class="modal-radio-item ${key === caseData.case.status ? 'checked' : ''}"
-             data-status="${key}">
-        <input type="radio" name="caseStatus" value="${key}"
-          ${key === caseData.case.status ? 'checked' : ''}
-          onchange="selectStatus('${key}')" />
-        <div>
-          <div style="font-weight:600;">${info.label}</div>
-          <div style="font-size:0.75rem;color:var(--text-muted);">${info.desc}</div>
-        </div>
-      </label>
-    `).join('');
-
-    document.getElementById('statusModal').classList.add('show');
-  } catch (e) {
-    alert('Error al cargar el caso: ' + e.message);
-  }
-};
-
-window.selectStatus = (status) => {
-  modalState.selectedStatus = status;
-  document.querySelectorAll('.modal-radio-item').forEach(el => {
-    el.classList.toggle('checked', el.dataset.status === status);
-  });
-};
-
-window.closeStatusModal = () => {
-  document.getElementById('statusModal').classList.remove('show');
-  modalState.statusCaseId = null;
-  modalState.selectedStatus = null;
-};
-
-window.saveStatus = async () => {
-  const caseId = modalState.statusCaseId;
-  const newStatus = modalState.selectedStatus;
-  if (!caseId || !newStatus) return;
-
-  try {
-    await apiFetch(`/cases/${caseId}/status`, {
-      method: 'PATCH',
-      body: JSON.stringify({ status: newStatus })
-    });
-    alert('✅ Estado actualizado');
-    closeStatusModal();
-    loadAll();
-  } catch (e) {
-    alert('Error al cambiar estado: ' + e.message);
-  }
-};
-
-window.toggleUser = async (id) => {
-  if (!confirm('¿Cambiar el estado del usuario?')) return;
-  try {
-    await apiFetch(`/admin/users/${id}/toggle`, { method: 'PATCH' });
-    loadAll();
-  } catch (e) { alert('Error: ' + e.message); }
-};
-
-window.reviewOrder = async (orderId, approve) => {
-  const note = prompt('Nota (opcional):') || '';
-  try {
-    await apiFetch(`/payments/${orderId}/review`, {
-      method: 'POST',
-      body: JSON.stringify({ approve, note })
-    });
-    alert(approve ? '✅ Aprobado' : '❌ Rechazado');
-    loadAll();
-  } catch (e) { alert('Error: ' + e.message); }
-};
-
-window.openCreateUserModal = () => {
-  const email = prompt('Email:'); if (!email) return;
-  const password = prompt('Contraseña (mín. 10 caracteres):'); if (!password) return;
-  const fullName = prompt('Nombre completo:'); if (!fullName) return;
-  const role = prompt('Rol (client/lawyer/admin):'); if (!role) return;
-  apiFetch('/admin/users', {
-    method: 'POST',
-    body: JSON.stringify({ email, password, full_name: fullName, role })
-  }).then(() => { alert('✅ Usuario creado'); loadAll(); })
-    .catch(e => alert('Error: ' + e.message));
-};
-
-// ============ RENDER ============
 function renderActiveTab() {
   document.getElementById('errorBanner').classList.remove('show');
   switch (state.activeTab) {
@@ -832,15 +838,9 @@ function renderActiveTab() {
   }
 }
 
-document.querySelectorAll('.tab').forEach(t => {
-  t.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    state.activeTab = t.dataset.tab;
-    renderActiveTab();
-  });
-});
-
+// ============================================
+// CARGA DE DATOS
+// ============================================
 async function loadAll() {
   document.getElementById('tabContent').innerHTML = '<div class="loading">Cargando...</div>';
   try {
@@ -866,6 +866,18 @@ async function loadAll() {
   }
 }
 
+// ============================================
+// EVENT LISTENERS (al final)
+// ============================================
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    state.activeTab = t.dataset.tab;
+    renderActiveTab();
+  });
+});
+
 document.getElementById('logoutBtn').onclick = logout;
 
 document.getElementById('userTrigger').onclick = (e) => {
@@ -874,9 +886,15 @@ document.getElementById('userTrigger').onclick = (e) => {
 };
 
 document.addEventListener('click', () => {
-  document.getElementById('userDropdown').classList.remove('show');
+  const dd = document.getElementById('userDropdown');
+  if (dd) dd.classList.remove('show');
 });
 
+document.getElementById('createUserForm').addEventListener('submit', window.submitCreateUser);
+
+// ============================================
+// INIT
+// ============================================
 (function init() {
   const token = getToken();
   const user = getUser();
@@ -887,7 +905,6 @@ document.addEventListener('click', () => {
     return;
   }
 
-  // User menu
   document.getElementById('userEmail').textContent = user.email;
   document.getElementById('userDropdownName').textContent = user.full_name || user.email;
   document.getElementById('userDropdownEmail').textContent = user.email;
@@ -899,7 +916,6 @@ document.addEventListener('click', () => {
     avatarEl.textContent = (user.full_name || user.email).charAt(0).toUpperCase();
   }
 
-  // Refresh avatar from backend
   apiFetch('/users/me').then(d => {
     const u = d.user;
     if (u.avatar_url) {
