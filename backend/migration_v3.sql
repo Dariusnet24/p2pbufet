@@ -6,7 +6,9 @@
 
 USE `p2pburot`;
 
+-- ----------------------------------------------------------------
 -- 1. Agregar nuevos valores al enum de case_type
+-- ----------------------------------------------------------------
 ALTER TABLE `cases`
 MODIFY COLUMN `case_type` ENUM(
   'CITACION_CICPC','CITACION_FISCALIA','BLOQUEO_BANCARIO',
@@ -14,26 +16,46 @@ MODIFY COLUMN `case_type` ENUM(
   'DESBLOQUEO_BANCARIO','ACADEMIA','ESCRITO_JUDICIAL','OTRO'
 ) NOT NULL DEFAULT 'OTRO';
 
--- 2. Migrar estados viejos a nuevos
+-- ----------------------------------------------------------------
+-- 2. Actualizar enum de status
+-- ----------------------------------------------------------------
 ALTER TABLE `cases`
 MODIFY COLUMN `status` ENUM(
   'PENDIENTE_ASIGNACION','EN_REVISION','ASIGNADO','EN_PROGRESO',
   'ESPERANDO_CLIENTE','CONCLUIDO','ARCHIVADO'
 ) NOT NULL DEFAULT 'PENDIENTE_ASIGNACION';
 
--- 3. Migrar casos existentes: los "EN_REVISION" pasan a "PENDIENTE_ASIGNACION"
-UPDATE `cases` SET `status` = 'PENDIENTE_ASIGNACION' 
-WHERE `status` = 'EN_REVISION' AND `lawyer_id_old` IS NULL;
+-- ----------------------------------------------------------------
+-- 3. Migrar casos existentes con status viejo
+-- Los casos en EN_REVISION que NO tienen abogado asignado → PENDIENTE_ASIGNACION
+-- ----------------------------------------------------------------
+UPDATE `cases` 
+   SET `status` = 'PENDIENTE_ASIGNACION'
+ WHERE `status` = 'EN_REVISION'
+   AND `id` NOT IN (
+     SELECT DISTINCT case_id FROM case_lawyer_access WHERE is_active = 1
+   );
 
--- 4. Agregar columna a payment_orders
+-- ----------------------------------------------------------------
+-- 4. Agregar columna is_opening_fee a payment_orders
+-- ----------------------------------------------------------------
 ALTER TABLE `payment_orders`
 ADD COLUMN `is_opening_fee` TINYINT(1) NOT NULL DEFAULT 0 
 AFTER `rate_used`;
 
--- 5. Crear tabla de asignaciones (si no existe)
--- (ya la crea schema.sql con IF NOT EXISTS)
+-- ----------------------------------------------------------------
+-- 5. Agregar columnas de activación a users
+-- ----------------------------------------------------------------
+ALTER TABLE `users`
+ADD COLUMN `activation_token` VARCHAR(64) DEFAULT NULL 
+  AFTER `totp_enabled`,
+ADD COLUMN `activation_expires_at` DATETIME DEFAULT NULL 
+  AFTER `activation_token`,
+ADD INDEX `idx_users_activation_token` (`activation_token`);
 
+-- ----------------------------------------------------------------
 -- 6. Insertar setting de pagos y cobros por defecto
+-- ----------------------------------------------------------------
 INSERT INTO `app_settings` (`setting_key`, `value_json`, `is_encrypted`)
 VALUES (
   'payments',
