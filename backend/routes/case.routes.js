@@ -4,7 +4,7 @@ const { auth } = require('../middlewares/auth');
 const { requireRole } = require('../middlewares/rbac');
 const { scopeFilter, assertCaseAccess } = require('../middlewares/caseAccess');
 const { loginLimiter } = require('../middlewares/rateLimiter');
-const upload = require('../middlewares/upload'); // 🔥 Importamos multer
+const upload = require('../middlewares/upload');
 const ctrl = require('../controllers/case.controller');
 
 // ============================================================
@@ -13,7 +13,7 @@ const ctrl = require('../controllers/case.controller');
 router.post(
   '/public-intake',
   loginLimiter,
-  upload.single('evidence_image'), // 🔥 Acepta 1 imagen (JPG/PNG)
+  upload.single('evidence_image'), // <-- Recibe la imagen
   ctrl.publicIntake
 );
 
