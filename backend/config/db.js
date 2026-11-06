@@ -1,10 +1,9 @@
 // backend/config/db.js
 const mysql = require('mysql2/promise');
-const fs = require('fs');
 const logger = require('../utils/logger');
 
 const sslConfig = process.env.DB_SSL === 'true'
-  ? { rejectUnauthorized: false } // Railway usa cert autofirmado en su MySQL interno
+  ? { rejectUnauthorized: false }
   : undefined;
 
 const pool = mysql.createPool({
@@ -22,15 +21,24 @@ const pool = mysql.createPool({
   namedPlaceholders: true
 });
 
+// 🔥 No usamos await aquí para no bloquear el arranque del servidor
+pool.getConnection()
+  .then(conn => {
+    logger.info('✅ MySQL conectado exitosamente');
+    conn.release();
+  })
+  .catch(err => {
+    logger.error({ err: err.message }, '❌ Error conectando a MySQL (El servidor seguirá funcionando, pero las consultas fallarán)');
+  });
+
 async function healthCheck() {
   try {
     const conn = await pool.getConnection();
     await conn.ping();
     conn.release();
-    logger.info('✅ MySQL conectado');
     return true;
   } catch (err) {
-    logger.error({ err: err.message }, '❌ MySQL no disponible');
+    logger.error({ err: err.message }, '❌ MySQL no disponible en healthcheck');
     return false;
   }
 }
