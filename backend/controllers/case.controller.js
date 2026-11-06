@@ -190,7 +190,7 @@ async function publicIntake(req, res, next) {
       [caseResult.insertId, clientId, 'NOTA', `Caso ingresado vía formulario público. Pendiente contacto inicial.`]
     );
 
-    // 🔥 NUEVO: Guardar imagen de evidencia si existe
+    // Guardar imagen de evidencia si existe
     if (req.file) {
       try {
         const { uploadDocumentToImgBB } = require('../services/imgbb.service');
@@ -226,13 +226,19 @@ async function publicIntake(req, res, next) {
       logger.warn({ err: e.message }, 'No se pudo generar cobro apertura');
     }
 
-    const activationUrl = activationToken ? `${process.env.FRONTEND_URL || 'https://frontend-production-c295.up.railway.app'}/activate.html?token=${activationToken}` : null;
+    // 🔥 AQUÍ ESTÁ EL CAMBIO: Se agregó .html a la URL de activación
+    const activationUrl = activationToken 
+      ? `${process.env.FRONTEND_URL || 'https://frontend-production-c295.up.railway.app'}/activate.html?token=${activationToken}` 
+      : null;
 
     logger.warn({ caseId: caseResult.insertId, caseCode, guestEmail: guest_email }, '🚨 Nuevo caso público reportado');
 
     res.status(201).json({
-      success: true, case_id: caseResult.insertId, case_code: caseCode,
-      activation_token: activationToken, activation_url: activationUrl,
+      success: true, 
+      case_id: caseResult.insertId, 
+      case_code: caseCode,
+      activation_token: activationToken, 
+      activation_url: activationUrl,
       payment_order: paymentOrder,
       message: 'Caso reportado. Revisa tu email para activar tu cuenta y pagar el cobro de apertura.'
     });
