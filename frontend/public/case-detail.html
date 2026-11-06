@@ -988,14 +988,49 @@ document.getElementById('imgModal').addEventListener('click', (e) => {
 
   state.user = user;
 
-  // Get caseId from URL
+  // 🔍 DEBUG: Mostrar la URL exacta en consola
+  console.log('🔍 URL completa:', window.location.href);
+  console.log('🔍 Parámetros:', window.location.search);
+
+  // Get caseId from URL (con múltiples métodos de respaldo)
   const params = new URLSearchParams(window.location.search);
-  const caseId = Number(params.get('id'));
+  let caseId = Number(params.get('id'));
+
+  // Método 2: Si no está en search, buscar en el hash (algunos servidores lo mueven ahí)
+  if (!caseId && window.location.hash) {
+    const hashParams = new URLSearchParams(window.location.hash.replace('#', '?'));
+    caseId = Number(hashParams.get('id'));
+  }
+
+  // Método 3: Si aún no, buscar en la ruta (por si acaso)
+  if (!caseId) {
+    const pathParts = window.location.pathname.split('/');
+    const lastPart = pathParts[pathParts.length - 1];
+    if (lastPart && !isNaN(Number(lastPart)) && lastPart !== 'case-detail.html') {
+      caseId = Number(lastPart);
+    }
+  }
+
   if (!caseId) {
     document.getElementById('caseContent').innerHTML =
-      `<div class="card"><div style="color:var(--danger);">⚠ Falta el parámetro ?id= en la URL</div></div>`;
+      `<div class="card">
+        <div style="color:var(--danger);font-weight:600;">
+          ⚠ Falta el parámetro ?id= en la URL
+        </div>
+        <div class="mono" style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;word-break:break-all;">
+          URL actual: <br>${window.location.href}
+        </div>
+        <div style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">
+          <strong>¿Cómo solucionar?</strong><br>
+          Asegúrate de abrir la URL así: <br>
+          <code class="mono" style="background:var(--surface-2);padding:0.25rem 0.5rem;border-radius:4px;display:inline-block;margin-top:0.25rem;">
+            /case-detail.html?id=1
+          </code>
+        </div>
+      </div>`;
     return;
   }
+
   state.caseId = caseId;
 
   // Configurar link de regreso según rol
