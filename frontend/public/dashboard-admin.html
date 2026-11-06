@@ -69,7 +69,7 @@
     .btn { padding: 0.5rem 0.9rem; border-radius: 8px;
       font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
       font-weight: 600; text-transform: uppercase; cursor: pointer;
-      border: none; transition: all 0.2s; margin: 0.15rem; }
+      border: none; transition: all 0.2s; margin: 0.15rem; text-decoration: none; display: inline-block; text-align: center; }
     .btn-primary { background: var(--neon); color: white; }
     .btn-primary:hover { background: #009468; }
     .btn-warn { background: var(--amber); color: white; }
@@ -145,7 +145,6 @@
     .modal-loading { text-align: center; padding: 2rem; color: var(--text-muted);
       font-family: 'IBM Plex Mono', monospace; }
 
-    /* Menú de usuario */
     .user-menu-wrap { position: relative; display: flex; align-items: center; gap: 0.75rem; }
     .user-trigger {
       display: flex; align-items: center; gap: 0.5rem;
@@ -700,7 +699,9 @@ function renderCases() {
           <li><span>👨‍⚖️</span><span>Abogados: ${cs.lawyers_count || 0}</span></li>
         </ul>
         <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.25rem;">
-          <button class="btn btn-primary" onclick="openCaseDetail(${cs.id})">Ver</button>
+          <!-- 🔥 AQUÍ ESTÁ EL CAMBIO: Ahora es un enlace <a> en vez de un botón con onclick -->
+          <a href="/case-detail.html?id=${cs.id}" class="btn btn-primary">Ver</a>
+          
           <button class="btn btn-warn" onclick="openAssignModal(${cs.id})">Asignar abogado</button>
           <button class="btn btn-ghost" onclick="openStatusModal(${cs.id})">Cambiar estado</button>
         </div>
