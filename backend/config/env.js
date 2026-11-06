@@ -1,5 +1,6 @@
 // backend/config/env.js
 const { z } = require('zod');
+const logger = require('../utils/logger');
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('production'),
@@ -25,12 +26,14 @@ const envSchema = z.object({
 function validateEnv() {
   const parsed = envSchema.safeParse(process.env);
   if (!parsed.success) {
-    // eslint-disable-next-line no-console
-    console.error('❌ Variables de entorno inválidas:',
-      parsed.error.flatten().fieldErrors);
-    process.exit(1);
+    // 🔥 Ya no apagamos el servidor. Solo mostramos un error en los logs.
+    logger.error(
+      { errors: parsed.error.flatten().fieldErrors }, 
+      '⚠️ Advertencia: Faltan variables de entorno o están mal configuradas. El servidor arrancará, pero algunas funciones fallarán.'
+    );
+    // process.exit(1); // <-- ELIMINADO: No tumbamos el servidor
   }
-  return parsed.data;
+  return process.env; // Retornamos las variables tal cual
 }
 
 module.exports = { validateEnv };
