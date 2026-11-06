@@ -130,7 +130,13 @@ const API_BASE = window.location.hostname === 'localhost'
   : 'https://bufete-legal-crypto.up.railway.app/api';
 
 const params = new URLSearchParams(window.location.search);
-const token = params.get('token');
+// 🔥 LÓGICA CLAVE: Lee el token de la URL, o si Railway lo borró, del localStorage
+let token = params.get('token');
+
+if (!token) {
+  token = localStorage.getItem('activation_token');
+}
+
 let currentUser = null;
 let currentOrder = null;
 
@@ -149,7 +155,7 @@ function hideAlerts() {
 
 async function verifyToken() {
   if (!token) {
-    showError('Token de activación no encontrado en la URL');
+    showError('Token de activación no encontrado. Por favor, vuelve a llenar el formulario.');
     return;
   }
   try {
@@ -159,8 +165,7 @@ async function verifyToken() {
 
     currentUser = data.user;
     document.getElementById('pageTitle').textContent = 'Activa tu cuenta';
-    document.getElementById('pageSubtitle').textContent =
-      `// Bienvenido, ${data.user.full_name}`;
+    document.getElementById('pageSubtitle').textContent = `// Bienvenido, ${data.user.full_name}`;
     document.getElementById('emailDisplay').value = data.user.email;
     document.getElementById('passwordForm').classList.remove('hidden');
 
@@ -202,7 +207,6 @@ document.getElementById('passwordForm').addEventListener('submit', async (e) => 
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Error');
 
-    // 🔥 Ocultar formulario y mostrar mensaje de revisión
     document.getElementById('passwordForm').classList.add('hidden');
     document.getElementById('pageTitle').textContent = 'Cuenta registrada';
     document.getElementById('pageSubtitle').textContent = '// Tu caso está en revisión';
