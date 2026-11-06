@@ -462,7 +462,16 @@ document.getElementById('imgModal').addEventListener('click', (e) => { if (e.tar
   console.log('🔍 URL completa:', window.location.href);
   console.log('🔍 Parámetros:', window.location.search);
 
-  let caseId = Number(urlParams.get('id'));
+   let caseId = Number(urlParams.get('id'));
+  
+  // Si Railway borró el ?id= de la URL, lo recuperamos del localStorage
+  if (!caseId) {
+    caseId = Number(localStorage.getItem('last_case_id'));
+    const savedToken = localStorage.getItem('last_case_token');
+    if (savedToken) {
+      localStorage.setItem('token', savedToken);
+    }
+  }
 
   if (!caseId && window.location.hash) {
     const hashParams = new URLSearchParams(window.location.hash.replace('#', '?'));
