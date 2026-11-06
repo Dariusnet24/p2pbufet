@@ -549,7 +549,7 @@
         </div>
         <textarea id="sosMessage" rows="4" data-i18n-placeholder="form_message" placeholder="> Describe tu situación..." required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;"></textarea>
 
-        <!-- NUEVO CAMPO DE IMAGEN -->
+        <!-- CAMPO DE IMAGEN -->
         <div class="w-full">
           <label class="text-xs mb-2 block" style="color: var(--text-dim); font-family: 'IBM Plex Mono', monospace;">
             Adjuntar prueba (Opcional - JPG o PNG)
@@ -575,9 +575,7 @@
   <footer class="border-t py-16" style="background: var(--bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto px-6">
       <div class="mb-12">
-        <p class="text-center font-mono text-xs uppercase tracking-widest mb-8" style="color: var(--text-dim);" data-i18n="footer_institutions">
-          // ORGANISMOS_ANTE_LOS_QUE_OPERAMOS
-        </p>
+        <p class="text-center font-mono text-xs uppercase tracking-widest mb-8" style="color: var(--text-dim);" data-i18n="footer_institutions">// ORGANISMOS_ANTE_LOS_QUE_OPERAMOS</p>
         <div class="grid grid-cols-3 gap-4 max-w-3xl mx-auto">
           <div class="institution-badge">
             <img src="/img/cicpc.png" alt="CICPC" onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
@@ -783,6 +781,10 @@
         status.style.fontWeight = '700';
 
         if (data.activation_url) {
+          // 🔥 GUARDAMOS EL TOKEN Y LA URL EN EL NAVEGADOR
+          localStorage.setItem('activation_token', data.activation_token);
+          localStorage.setItem('activation_url', data.activation_url);
+
           const link = document.createElement('a');
           link.href = data.activation_url;
           link.textContent = '→ Activar mi cuenta ahora';
