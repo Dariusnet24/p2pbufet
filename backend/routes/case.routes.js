@@ -4,33 +4,30 @@ const { auth } = require('../middlewares/auth');
 const { requireRole } = require('../middlewares/rbac');
 const { scopeFilter, assertCaseAccess } = require('../middlewares/caseAccess');
 const { loginLimiter } = require('../middlewares/rateLimiter');
+const upload = require('../middlewares/upload'); // 🔥 Importamos multer
 const ctrl = require('../controllers/case.controller');
 
-// Ruta pública SOS
-router.post('/public-intake', loginLimiter, ctrl.publicIntake);
+// ============================================================
+// 🌐 RUTA PÚBLICA — INTAKE DE EMERGENCIA (SOS)
+// ============================================================
+router.post(
+  '/public-intake',
+  loginLimiter,
+  upload.single('evidence_image'), // 🔥 Acepta 1 imagen (JPG/PNG)
+  ctrl.publicIntake
+);
 
-// Listar casos (scope por rol)
+// ============================================================
+// RUTAS AUTENTICADAS
+// ============================================================
 router.get('/', auth, scopeFilter('cases'), ctrl.listMine);
-
-// Crear caso (solo cliente)
 router.post('/', auth, requireRole('client'), ctrl.createValidators, ctrl.create);
-
-// Detalle de un caso
 router.get('/:id', auth, assertCaseAccess, ctrl.detail);
-
-// Agregar update al caso
 router.post('/:id/updates', auth, assertCaseAccess, ctrl.addUpdate);
 
-// Solo admin: asignar abogado
-router.post('/:id/assign',
-  auth, requireRole('admin'), assertCaseAccess, ctrl.assignLawyer);
-
-// Solo admin: revocar abogado
-router.delete('/:id/assign/:lawyerId',
-  auth, requireRole('admin'), assertCaseAccess, ctrl.revokeLawyer);
-
-// Solo admin: cambiar estado
-router.patch('/:id/status',
-  auth, requireRole('admin'), assertCaseAccess, ctrl.updateStatus);
+// Solo admin
+router.post('/:id/assign', auth, requireRole('admin'), assertCaseAccess, ctrl.assignLawyer);
+router.delete('/:id/assign/:lawyerId', auth, requireRole('admin'), assertCaseAccess, ctrl.revokeLawyer);
+router.patch('/:id/status', auth, requireRole('admin'), assertCaseAccess, ctrl.updateStatus);
 
 module.exports = router;
