@@ -30,9 +30,6 @@
     }
   </script>
   <style>
-    /* ============================================ */
-    /* VARIABLES DE TEMA                            */
-    /* ============================================ */
     :root {
       --bg: #050507;
       --panel-bg: rgba(13,13,18,0.9);
@@ -98,9 +95,6 @@
                    0 0 30px color-mix(in srgb, var(--plasma) 30%, transparent);
     }
 
-    /* ============================================ */
-    /* ÓRBITAS ROTATORIAS                           */
-    /* ============================================ */
     @keyframes orbit-cw {
       from { transform: rotate(0deg) translateX(var(--radius)) rotate(0deg); }
       to   { transform: rotate(360deg) translateX(var(--radius)) rotate(-360deg); }
@@ -130,7 +124,6 @@
     }
 
     .orbit-item--ccw { animation-name: orbit-ccw; }
-
     .holo-card:hover .orbit-item { animation-play-state: paused; }
 
     @keyframes fall {
@@ -204,9 +197,6 @@
       border: 2px solid var(--neon);
     }
 
-    /* ============================================ */
-    /* FOOTER INSTITUCIONAL                        */
-    /* ============================================ */
     .institution-badge {
       display: flex;
       flex-direction: column;
@@ -247,9 +237,7 @@
       font-weight: 600;
       text-align: center;
     }
-    .institution-badge--fallback {
-      position: relative;
-    }
+    .institution-badge--fallback { position: relative; }
     .institution-badge--fallback::before {
       content: '';
       width: 64px;
@@ -260,9 +248,6 @@
       display: block;
     }
 
-    /* ============================================ */
-    /* CONTROLES DE TEMA / IDIOMA                  */
-    /* ============================================ */
     .control-btn {
       background: transparent;
       border: 1px solid var(--border-color);
@@ -291,7 +276,6 @@
       box-shadow: 0 0 10px color-mix(in srgb, var(--neon) 30%, transparent);
     }
 
-    /* Estado del formulario SOS */
     #sosStatus.hidden { display: none; }
     #sosStatus a {
       color: var(--neon);
@@ -305,12 +289,8 @@
 </head>
 <body class="font-display">
 
-  <!-- ============================================ -->
-  <!-- NAVBAR -->
-  <!-- ============================================ -->
   <header class="fixed top-0 left-0 w-full backdrop-blur-lg border-b z-50" style="background: var(--panel-bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-
       <div class="flex items-center gap-3">
         <div class="relative w-10 h-10 flex items-center justify-center">
           <div class="absolute inset-0 border-2 rotate-45 animate-pulse" style="border-color: var(--neon);"></div>
@@ -339,7 +319,6 @@
           <button class="control-btn" data-theme-btn="light" title="Modo claro">☀️</button>
         </div>
       </div>
-
       <button class="lg:hidden text-2xl" style="color: var(--neon);">≡</button>
     </div>
 
@@ -357,11 +336,7 @@
     </div>
   </header>
 
-  <!-- ============================================ -->
-  <!-- HERO MATRIX -->
-  <!-- ============================================ -->
   <section class="relative min-h-screen flex items-center overflow-hidden pt-32">
-
     <div class="absolute inset-0 pointer-events-none">
       <div class="falling" style="left:5%;animation-duration:4s"></div>
       <div class="falling" style="left:15%;animation-duration:6s;animation-delay:1s"></div>
@@ -376,9 +351,7 @@
 
     <div class="relative max-w-7xl mx-auto px-6 py-20 w-full">
       <div class="grid md:grid-cols-5 gap-12 items-center">
-
         <div class="md:col-span-3 space-y-8">
-
           <div class="flex items-center gap-3 font-mono text-xs">
             <span class="px-3 py-1 border" style="border-color: var(--border-strong); color: var(--neon);" data-i18n="badge_online">● ONLINE</span>
             <span style="color: var(--text-dim);">// PROTOCOLO_LEGAL_ACTIVO</span>
@@ -387,13 +360,9 @@
           <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tight" style="color: var(--text-primary);">
             <span class="font-mono text-2xl block mb-4" style="color: var(--text-dim);" data-i18n="hero_label">// DEFENSA_CRIPTO:</span>
             <span class="block" data-i18n="hero_line_1">Cuando el sistema</span>
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-neon via-neon to-plasma glow-neon" data-i18n="hero_line_2">
-              te señala,
-            </span>
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-neon via-neon to-plasma glow-neon" data-i18n="hero_line_2">te señala,</span>
             <span class="block" data-i18n="hero_line_3">nosotros</span>
-            <span class="block">
-              <span data-i18n="hero_line_4">respondemos</span><span style="color: var(--neon);">_</span>
-            </span>
+            <span class="block"><span data-i18n="hero_line_4">respondemos</span><span style="color: var(--neon);">_</span></span>
           </h1>
 
           <p class="text-lg max-w-xl leading-relaxed font-mono" style="color: var(--text-muted);">
@@ -402,32 +371,18 @@
           </p>
 
           <div class="flex flex-wrap gap-4 pt-4">
-            <a href="#emergencia" class="btn-cyber px-8 py-4 font-bold text-sm" data-i18n="cta_emergency">
-              ⚡ REPORTAR_CASO_URGENTE
-            </a>
-            <a href="#servicios" class="px-8 py-4 font-mono text-sm border transition-all duration-300" style="border-color: color-mix(in srgb, var(--plasma) 40%, transparent); color: var(--plasma);" onmouseover="this.style.background='var(--plasma)';this.style.color='var(--bg)'" onmouseout="this.style.background='transparent';this.style.color='var(--plasma)'" data-i18n="cta_services">
-              ► VER_SERVICIOS
-            </a>
+            <a href="#emergencia" class="btn-cyber px-8 py-4 font-bold text-sm" data-i18n="cta_emergency">⚡ REPORTAR_CASO_URGENTE</a>
+            <a href="#servicios" class="px-8 py-4 font-mono text-sm border transition-all duration-300" style="border-color: color-mix(in srgb, var(--plasma) 40%, transparent); color: var(--plasma);" onmouseover="this.style.background='var(--plasma)';this.style.color='var(--bg)'" onmouseout="this.style.background='transparent';this.style.color='var(--plasma)'" data-i18n="cta_services">► VER_SERVICIOS</a>
           </div>
 
           <div class="grid grid-cols-3 gap-4 pt-8 border-t max-w-lg" style="border-color: var(--border-color);">
-            <div>
-              <p class="font-mono text-3xl font-bold glow-neon" style="color: var(--neon);">120+</p>
-              <p class="text-xs font-mono mt-1" style="color: var(--text-dim);" data-i18n="stat_1">CASOS_RESUELTOS</p>
-            </div>
-            <div>
-              <p class="font-mono text-3xl font-bold glow-plasma" style="color: var(--plasma);">98%</p>
-              <p class="text-xs font-mono mt-1" style="color: var(--text-dim);" data-i18n="stat_2">EFECTIVIDAD</p>
-            </div>
-            <div>
-              <p class="font-mono text-3xl font-bold" style="color: var(--amber);">2H</p>
-              <p class="text-xs font-mono mt-1" style="color: var(--text-dim);" data-i18n="stat_3">RESPUESTA_SOS</p>
-            </div>
+            <div><p class="font-mono text-3xl font-bold glow-neon" style="color: var(--neon);">120+</p><p class="text-xs font-mono mt-1" style="color: var(--text-dim);" data-i18n="stat_1">CASOS_RESUELTOS</p></div>
+            <div><p class="font-mono text-3xl font-bold glow-plasma" style="color: var(--plasma);">98%</p><p class="text-xs font-mono mt-1" style="color: var(--text-dim);" data-i18n="stat_2">EFECTIVIDAD</p></div>
+            <div><p class="font-mono text-3xl font-bold" style="color: var(--amber);">2H</p><p class="text-xs font-mono mt-1" style="color: var(--text-dim);" data-i18n="stat_3">RESPUESTA_SOS</p></div>
           </div>
         </div>
 
         <div class="md:col-span-2 relative">
-
           <div class="holo-card p-6 relative">
             <div class="corner top-0 left-0 border-r-0 border-b-0"></div>
             <div class="corner top-0 right-0 border-l-0 border-b-0"></div>
@@ -443,7 +398,6 @@
             </div>
 
             <div class="relative flex items-center justify-center py-8 mb-6 min-h-[320px]">
-
               <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div class="w-64 h-64 border rounded-full" style="border-color: color-mix(in srgb, var(--neon) 20%, transparent);"></div>
                 <div class="absolute w-48 h-48 border rounded-full" style="border-color: color-mix(in srgb, var(--plasma) 20%, transparent);"></div>
@@ -458,145 +412,73 @@
                       <stop offset="100%" stop-color="#b537f2" stop-opacity="0.3"/>
                     </linearGradient>
                   </defs>
-                  <path d="M50 5 L85 25 L85 55 Q85 80 50 95 Q15 80 15 55 L15 25 Z"
-                        fill="url(#shieldGrad)"
-                        stroke="var(--neon)"
-                        stroke-width="1.5"/>
-                  <path d="M50 20 L75 32 L75 55 Q75 72 50 82 Q25 72 25 55 L25 32 Z"
-                        fill="none"
-                        stroke="var(--neon)"
-                        stroke-width="1"
-                        opacity="0.5"/>
-                  <text x="50" y="58" text-anchor="middle"
-                        fill="var(--neon)"
-                        font-family="monospace"
-                        font-weight="bold"
-                        font-size="20">₿</text>
+                  <path d="M50 5 L85 25 L85 55 Q85 80 50 95 Q15 80 15 55 L15 25 Z" fill="url(#shieldGrad)" stroke="var(--neon)" stroke-width="1.5"/>
+                  <path d="M50 20 L75 32 L75 55 Q75 72 50 82 Q25 72 25 55 L25 32 Z" fill="none" stroke="var(--neon)" stroke-width="1" opacity="0.5"/>
+                  <text x="50" y="58" text-anchor="middle" fill="var(--neon)" font-family="monospace" font-weight="bold" font-size="20">₿</text>
                 </svg>
                 <div class="absolute inset-0 rounded-full animate-ping" style="background: color-mix(in srgb, var(--neon) 10%, transparent);"></div>
               </div>
 
               <div class="orbit-container">
-
                 <div class="orbit-item" style="--radius: 130px; animation-duration: 20s;">
                   <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg border border-white/20">
-                    <svg viewBox="0 0 32 32" class="w-8 h-8">
-                      <circle cx="16" cy="16" r="16" fill="#f7931a"/>
-                      <path fill="#fff" d="M22.5 14.3c.3-2-1.2-3-3.3-3.8l.7-2.7-1.7-.4-.7 2.6c-.4-.1-.9-.2-1.4-.3l.7-2.6-1.7-.4-.7 2.7c-.3-.1-.7-.2-1-.2v-.1l-2.3-.6-.5 1.8s1.3.3 1.2.3c.7.2.8.6.8 1l-.8 3.1c0 .1.1.2.1.2l-1.1 4.5c-.1.2-.3.5-.9.4 0 0-1.2-.3-1.2-.3l-.9 2 2.2.6c.4.1.8.2 1.2.3l-.7 2.8 1.7.4.7-2.7c.5.1.9.2 1.4.3l-.7 2.7 1.7.4.7-2.8c2.9.5 5.1.3 6-2.3.7-2.1 0-3.3-1.6-4.1 1.1-.3 2-1 2.2-2.6zm-4 5.7c-.5 2.1-4.1 1-5.3.7l.9-3.7c1.2.3 5 1 4.4 3zm.5-5.7c-.5 1.9-3.5.9-4.4.7l.8-3.3c.9.2 4 .7 3.6 2.6z"/>
-                    </svg>
+                    <svg viewBox="0 0 32 32" class="w-8 h-8"><circle cx="16" cy="16" r="16" fill="#f7931a"/><path fill="#fff" d="M22.5 14.3c.3-2-1.2-3-3.3-3.8l.7-2.7-1.7-.4-.7 2.6c-.4-.1-.9-.2-1.4-.3l.7-2.6-1.7-.4-.7 2.7c-.3-.1-.7-.2-1-.2v-.1l-2.3-.6-.5 1.8s1.3.3 1.2.3c.7.2.8.6.8 1l-.8 3.1c0 .1.1.2.1.2l-1.1 4.5c-.1.2-.3.5-.9.4 0 0-1.2-.3-1.2-.3l-.9 2 2.2.6c.4.1.8.2 1.2.3l-.7 2.8 1.7.4.7-2.7c.5.1.9.2 1.4.3l-.7 2.7 1.7.4.7-2.8c2.9.5 5.1.3 6-2.3.7-2.1 0-3.3-1.6-4.1 1.1-.3 2-1 2.2-2.6zm-4 5.7c-.5 2.1-4.1 1-5.3.7l.9-3.7c1.2.3 5 1 4.4 3zm.5-5.7c-.5 1.9-3.5.9-4.4.7l.8-3.3c.9.2 4 .7 3.6 2.6z"/></svg>
                   </div>
                 </div>
-
                 <div class="orbit-item orbit-item--ccw" style="--radius: 130px; animation-duration: 25s; animation-delay: -6s;">
                   <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center shadow-lg" style="background: rgba(98,126,234,0.2); border: 1px solid rgba(98,126,234,0.4);">
-                    <svg viewBox="0 0 32 32" class="w-8 h-8">
-                      <circle cx="16" cy="16" r="16" fill="#627eea"/>
-                      <path fill="#fff" d="M16 4v9.3l7.5 3.4z" opacity=".6"/>
-                      <path fill="#fff" d="M16 4L8.5 16.7 16 13.3z"/>
-                      <path fill="#fff" d="M16 21.5V28l7.5-10.6z" opacity=".6"/>
-                      <path fill="#fff" d="M16 28v-6.5l-7.5-4.1z"/>
-                      <path fill="#fff" d="M16 20.1l7.5-4.4-7.5-3.4z" opacity=".2"/>
-                      <path fill="#fff" d="M8.5 15.7l7.5 4.4v-7.8z" opacity=".6"/>
-                    </svg>
+                    <svg viewBox="0 0 32 32" class="w-8 h-8"><circle cx="16" cy="16" r="16" fill="#627eea"/><path fill="#fff" d="M16 4v9.3l7.5 3.4z" opacity=".6"/><path fill="#fff" d="M16 4L8.5 16.7 16 13.3z"/><path fill="#fff" d="M16 21.5V28l7.5-10.6z" opacity=".6"/><path fill="#fff" d="M16 28v-6.5l-7.5-4.1z"/><path fill="#fff" d="M16 20.1l7.5-4.4-7.5-3.4z" opacity=".2"/><path fill="#fff" d="M8.5 15.7l7.5 4.4v-7.8z" opacity=".6"/></svg>
                   </div>
                 </div>
-
                 <div class="orbit-item" style="--radius: 130px; animation-duration: 22s; animation-delay: -12s;">
                   <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(38,161,123,0.2); border: 1px solid rgba(38,161,123,0.4);">
-                    <svg viewBox="0 0 32 32" class="w-8 h-8">
-                      <circle cx="16" cy="16" r="16" fill="#26a17b"/>
-                      <path fill="#fff" d="M17.9 17.6v-2.3h4.7v-3.4H9.4v3.4h4.7v2.3c-3.8.2-6.7 1-6.7 1.8s2.9 1.6 6.7 1.8v5.9h3.8v-5.9c3.8-.2 6.7-1 6.7-1.8s-2.9-1.6-6.7-1.8zm0 3.3v-2.2h2.3c.6.1 1.2.2 1.8.4-.6.2-1.2.3-1.8.4v1.4h-2.3zm-3.8 0v-1.4c-.6-.1-1.2-.2-1.8-.4.6-.2 1.2-.3 1.8-.4h2.3v2.2h-2.3z"/>
-                    </svg>
+                    <svg viewBox="0 0 32 32" class="w-8 h-8"><circle cx="16" cy="16" r="16" fill="#26a17b"/><path fill="#fff" d="M17.9 17.6v-2.3h4.7v-3.4H9.4v3.4h4.7v2.3c-3.8.2-6.7 1-6.7 1.8s2.9 1.6 6.7 1.8v5.9h3.8v-5.9c3.8-.2 6.7-1 6.7-1.8s-2.9-1.6-6.7-1.8zm0 3.3v-2.2h2.3c.6.1 1.2.2 1.8.4-.6.2-1.2.3-1.8.4v1.4h-2.3zm-3.8 0v-1.4c-.6-.1-1.2-.2-1.8-.4.6-.2 1.2-.3 1.8-.4h2.3v2.2h-2.3z"/></svg>
                   </div>
                 </div>
-
                 <div class="orbit-item orbit-item--ccw" style="--radius: 130px; animation-duration: 28s; animation-delay: -18s;">
                   <div class="w-14 h-14 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(243,186,47,0.2); border: 1px solid rgba(243,186,47,0.4);">
-                    <svg viewBox="0 0 32 32" class="w-8 h-8">
-                      <circle cx="16" cy="16" r="16" fill="#f3ba2f"/>
-                      <path fill="#fff" d="M12.1 16l-2.9 2.9L6.3 16l2.9-2.9zm3.9-3.9L20.9 16l-4.9 4.9-2.9-2.9 2-2-2-2zm8.8 3.9L21.9 13l-2.9 2.9 2.9 2.9zM16 12.1l2-2-2-2-2 2zm0 7.8l2-2-2-2-2 2z"/>
-                    </svg>
+                    <svg viewBox="0 0 32 32" class="w-8 h-8"><circle cx="16" cy="16" r="16" fill="#f3ba2f"/><path fill="#fff" d="M12.1 16l-2.9 2.9L6.3 16l2.9-2.9zm3.9-3.9L20.9 16l-4.9 4.9-2.9-2.9 2-2-2-2zm8.8 3.9L21.9 13l-2.9 2.9 2.9 2.9zM16 12.1l2-2-2-2-2 2zm0 7.8l2-2-2-2-2 2z"/></svg>
                   </div>
                 </div>
-
                 <div class="orbit-item" style="--radius: 90px; animation-duration: 14s; animation-delay: -3s;">
                   <div class="w-9 h-9 rounded-full flex items-center justify-center shadow-lg border border-white/20" style="background: linear-gradient(135deg, #9945ff, #14f195);">
-                    <svg viewBox="0 0 32 32" class="w-5 h-5">
-                      <path fill="#fff" d="M9 21.5c.2-.2.4-.3.7-.3h14.6c.4 0 .6.5.3.8l-2.9 2.9c-.2.2-.4.3-.7.3H6.4c-.4 0-.6-.5-.3-.8L9 21.5zM9 7c.2-.2.4-.3.7-.3h14.6c.4 0 .6.5.3.8L21.7 10c-.2.2-.4.3-.7.3H6.4c-.4 0-.6-.5-.3-.8L9 7zm12.4 7.2c-.2-.2-.4-.3-.7-.3H6.4c-.4 0-.6.5-.3.8l2.9 2.9c.2.2.4.3.7.3h14.6c.4 0 .6-.5.3-.8l-2.9-2.9z"/>
-                    </svg>
+                    <svg viewBox="0 0 32 32" class="w-5 h-5"><path fill="#fff" d="M9 21.5c.2-.2.4-.3.7-.3h14.6c.4 0 .6.5.3.8l-2.9 2.9c-.2.2-.4.3-.7.3H6.4c-.4 0-.6-.5-.3-.8L9 21.5zM9 7c.2-.2.4-.3.7-.3h14.6c.4 0 .6.5.3.8L21.7 10c-.2.2-.4.3-.7.3H6.4c-.4 0-.6-.5-.3-.8L9 7zm12.4 7.2c-.2-.2-.4-.3-.7-.3H6.4c-.4 0-.6.5-.3.8l2.9 2.9c.2.2.4.3.7.3h14.6c.4 0 .6-.5.3-.8l-2.9-2.9z"/></svg>
                   </div>
                 </div>
-
                 <div class="orbit-item orbit-item--ccw" style="--radius: 90px; animation-duration: 18s; animation-delay: -8s;">
                   <div class="w-9 h-9 backdrop-blur rounded-full flex items-center justify-center" style="background: rgba(130,71,229,0.2); border: 1px solid rgba(130,71,229,0.4);">
-                    <svg viewBox="0 0 32 32" class="w-5 h-5">
-                      <path fill="#8247e5" d="M23 12.5c-.5-.3-1.1-.3-1.6 0l-3.9 2.3-2.6 1.5-3.8 2.3c-.5.3-1.1.3-1.6 0l-3-1.8c-.5-.3-.8-.9-.8-1.5v-3.5c0-.6.3-1.2.8-1.5l3-1.7c.5-.3 1.1-.3 1.6 0l3 1.8c.5.3.8.9.8 1.5v2.3l2.6-1.5v-2.4c0-.6-.3-1.2-.8-1.5l-5.5-3.2c-.5-.3-1.1-.3-1.6 0l-5.6 3.2c-.5.4-.8 1-.8 1.6v6.4c0 .6.3 1.2.8 1.5l5.6 3.2c.5.3 1.1.3 1.6 0l3.8-2.2 2.6-1.5 3.8-2.2c.5-.3 1.1-.3 1.6 0l3 1.8c.5.3.8.9.8 1.5v3.5c0 .6-.3 1.2-.8 1.5l-3 1.7c-.5.3-1.1.3-1.6 0l-3-1.8c-.5-.3-.8-.9-.8-1.5v-2.3l-2.6 1.5v2.4c0 .6.3 1.2.8 1.5l5.5 3.2c.5.3 1.1.3 1.6 0l5.6-3.2c.5-.3.8-.9.8-1.5v-6.4c0-.6-.3-1.2-.8-1.5l-5.6-3.2z" transform="scale(0.6) translate(10, 8)"/>
-                    </svg>
+                    <svg viewBox="0 0 32 32" class="w-5 h-5"><path fill="#8247e5" d="M23 12.5c-.5-.3-1.1-.3-1.6 0l-3.9 2.3-2.6 1.5-3.8 2.3c-.5.3-1.1.3-1.6 0l-3-1.8c-.5-.3-.8-.9-.8-1.5v-3.5c0-.6.3-1.2.8-1.5l3-1.7c.5-.3 1.1-.3 1.6 0l3 1.8c.5.3.8.9.8 1.5v2.3l2.6-1.5v-2.4c0-.6-.3-1.2-.8-1.5l-5.5-3.2c-.5-.3-1.1-.3-1.6 0l-5.6 3.2c-.5.4-.8 1-.8 1.6v6.4c0 .6.3 1.2.8 1.5l5.6 3.2c.5.3 1.1.3 1.6 0l3.8-2.2 2.6-1.5 3.8-2.2c.5-.3 1.1-.3 1.6 0l3 1.8c.5.3.8.9.8 1.5v3.5c0 .6-.3 1.2-.8 1.5l-3 1.7c-.5.3-1.1.3-1.6 0l-3-1.8c-.5-.3-.8-.9-.8-1.5v-2.3l-2.6 1.5v2.4c0 .6.3 1.2.8 1.5l5.5 3.2c.5.3 1.1.3 1.6 0l5.6-3.2c.5-.3.8-.9.8-1.5v-6.4c0-.6-.3-1.2-.8-1.5l-5.6-3.2z" transform="scale(0.6) translate(10, 8)"/></svg>
                   </div>
                 </div>
-
               </div>
-
             </div>
 
             <div class="mb-5">
               <p class="font-mono text-[10px] uppercase tracking-widest mb-3" style="color: var(--text-dim);" data-i18n="panel_exchanges">// EXCHANGES_PROTEGIDOS</p>
               <div class="grid grid-cols-4 gap-2">
-
                 <div class="border rounded p-2 flex flex-col items-center gap-1 transition group hover:-translate-y-0.5" style="background: var(--input-bg); border-color: var(--border-color);">
-                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition">
-                    <path fill="#f0b90b" d="M12.1 16l-2.9 2.9L6.3 16l2.9-2.9zm3.9-3.9L20.9 16l-4.9 4.9-2.9-2.9 2-2-2-2zm8.8 3.9L21.9 13l-2.9 2.9 2.9 2.9zM16 12.1l2-2-2-2-2 2zm0 7.8l2-2-2-2-2 2z"/>
-                  </svg>
+                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition"><path fill="#f0b90b" d="M12.1 16l-2.9 2.9L6.3 16l2.9-2.9zm3.9-3.9L20.9 16l-4.9 4.9-2.9-2.9 2-2-2-2zm8.8 3.9L21.9 13l-2.9 2.9 2.9 2.9zM16 12.1l2-2-2-2-2 2zm0 7.8l2-2-2-2-2 2z"/></svg>
                   <span class="font-mono text-[9px]" style="color: var(--text-muted);">Binance</span>
                 </div>
-
                 <div class="border rounded p-2 flex flex-col items-center gap-1 transition group hover:-translate-y-0.5" style="background: var(--input-bg); border-color: var(--border-color);">
-                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition">
-                    <circle cx="16" cy="16" r="14" fill="#0052ff"/>
-                    <rect x="11" y="11" width="10" height="10" rx="1" fill="#fff"/>
-                  </svg>
+                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition"><circle cx="16" cy="16" r="14" fill="#0052ff"/><rect x="11" y="11" width="10" height="10" rx="1" fill="#fff"/></svg>
                   <span class="font-mono text-[9px]" style="color: var(--text-muted);">Coinbase</span>
                 </div>
-
                 <div class="border rounded p-2 flex flex-col items-center gap-1 transition group hover:-translate-y-0.5" style="background: var(--input-bg); border-color: var(--border-color);">
-                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition">
-                    <rect x="2" y="2" width="10" height="10" fill="currentColor" style="color: var(--text-primary);"/>
-                    <rect x="11" y="2" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.7"/>
-                    <rect x="20" y="2" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.4"/>
-                    <rect x="2" y="11" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.7"/>
-                    <rect x="20" y="11" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.7"/>
-                    <rect x="2" y="20" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.4"/>
-                    <rect x="11" y="20" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.7"/>
-                    <rect x="20" y="20" width="10" height="10" fill="currentColor" style="color: var(--text-primary);"/>
-                  </svg>
+                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition"><rect x="2" y="2" width="10" height="10" fill="currentColor" style="color: var(--text-primary);"/><rect x="11" y="2" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.7"/><rect x="20" y="2" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.4"/><rect x="2" y="11" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.7"/><rect x="20" y="11" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.7"/><rect x="2" y="20" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.4"/><rect x="11" y="20" width="10" height="10" fill="currentColor" style="color: var(--text-primary);" opacity="0.7"/><rect x="20" y="20" width="10" height="10" fill="currentColor" style="color: var(--text-primary);"/></svg>
                   <span class="font-mono text-[9px]" style="color: var(--text-muted);">OKX</span>
                 </div>
-
                 <div class="border rounded p-2 flex flex-col items-center gap-1 transition group hover:-translate-y-0.5" style="background: var(--input-bg); border-color: var(--border-color);">
-                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition">
-                    <rect x="6" y="4" width="18" height="8" rx="2" fill="#f7a600" opacity="0.9"/>
-                    <rect x="6" y="14" width="18" height="8" rx="2" fill="#f7a600" opacity="0.6"/>
-                    <circle cx="10" cy="8" r="1.5" fill="#000"/>
-                  </svg>
+                  <svg viewBox="0 0 32 32" class="w-6 h-6 group-hover:scale-110 transition"><rect x="6" y="4" width="18" height="8" rx="2" fill="#f7a600" opacity="0.9"/><rect x="6" y="14" width="18" height="8" rx="2" fill="#f7a600" opacity="0.6"/><circle cx="10" cy="8" r="1.5" fill="#000"/></svg>
                   <span class="font-mono text-[9px]" style="color: var(--text-muted);">Bybit</span>
                 </div>
-
               </div>
             </div>
 
             <div class="grid grid-cols-3 gap-2 pt-4 border-t" style="border-color: var(--border-color);">
-              <div class="text-center">
-                <p class="font-mono text-lg font-bold glow-neon" style="color: var(--neon);">47</p>
-                <p class="font-mono text-[9px] uppercase" style="color: var(--text-dim);" data-i18n="panel_ops">Ops_Analizadas</p>
-              </div>
-              <div class="text-center border-x" style="border-color: var(--border-color);">
-                <p class="font-mono text-lg font-bold glow-plasma" style="color: var(--plasma);">100%</p>
-                <p class="font-mono text-[9px] uppercase" style="color: var(--text-dim);" data-i18n="panel_shield_pct">Blindaje</p>
-              </div>
-              <div class="text-center">
-                <p class="font-mono text-lg font-bold" style="color: var(--amber);">24/7</p>
-                <p class="font-mono text-[9px] uppercase" style="color: var(--text-dim);" data-i18n="panel_defense">Defensa</p>
-              </div>
+              <div class="text-center"><p class="font-mono text-lg font-bold glow-neon" style="color: var(--neon);">47</p><p class="font-mono text-[9px] uppercase" style="color: var(--text-dim);" data-i18n="panel_ops">Ops_Analizadas</p></div>
+              <div class="text-center border-x" style="border-color: var(--border-color);"><p class="font-mono text-lg font-bold glow-plasma" style="color: var(--plasma);">100%</p><p class="font-mono text-[9px] uppercase" style="color: var(--text-dim);" data-i18n="panel_shield_pct">Blindaje</p></div>
+              <div class="text-center"><p class="font-mono text-lg font-bold" style="color: var(--amber);">24/7</p><p class="font-mono text-[9px] uppercase" style="color: var(--text-dim);" data-i18n="panel_defense">Defensa</p></div>
             </div>
 
             <div class="mt-4 pt-3 border-t" style="border-color: var(--border-color);">
@@ -608,26 +490,19 @@
                 <div class="h-full w-full bg-gradient-to-r from-neon via-neon to-plasma"></div>
               </div>
             </div>
-
           </div>
 
           <div class="absolute -bottom-4 -right-4 border rounded-lg px-3 py-2 flex items-center gap-2 shadow-lg" style="background: var(--bg); border-color: var(--border-strong);">
             <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--neon);"></span>
             <span class="font-mono text-[10px]" style="color: var(--neon);" data-i18n="panel_active">SISTEMA_ACTIVO</span>
           </div>
-
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ============================================ -->
-  <!-- SERVICIOS -->
-  <!-- ============================================ -->
   <section id="servicios" class="relative py-24">
     <div class="max-w-7xl mx-auto px-6">
-
       <div class="mb-16 max-w-2xl">
         <span class="font-mono text-xs tracking-widest" style="color: var(--neon);" data-i18n="services_label">// 01_MODULES</span>
         <h2 class="text-4xl md:text-6xl font-bold mt-4 leading-tight" style="color: var(--text-primary);">
@@ -636,71 +511,18 @@
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-        <div class="holo-card p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="font-mono text-xs" style="color: var(--neon);">[ 01 ]</span>
-            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--neon);"></span>
-          </div>
-          <h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_1_title">Asistencia CICPC / Fiscalía</h3>
-          <p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_1_desc">Acompañamiento presencial en citaciones por criptoactivos.</p>
-        </div>
-
-        <div class="holo-card p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="font-mono text-xs" style="color: var(--plasma);">[ 02 ]</span>
-            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--plasma);"></span>
-          </div>
-          <h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_2_title">Blindaje P2P / OTC</h3>
-          <p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_2_desc">Contratos, NDAs y protocolos KYC/AML personalizados.</p>
-        </div>
-
-        <div class="holo-card p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="font-mono text-xs" style="color: var(--amber);">[ 03 ]</span>
-            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--amber);"></span>
-          </div>
-          <h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_3_title">Asesoría Express 1:1</h3>
-          <p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_3_desc">Sesión por Zoom con abogado especialista.</p>
-        </div>
-
-        <div class="holo-card p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="font-mono text-xs" style="color: var(--neon);">[ 04 ]</span>
-            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--neon);"></span>
-          </div>
-          <h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_4_title">Desbloqueo Bancario</h3>
-          <p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_4_desc">Defensa ante SUDEBAN y bloqueos bancarios.</p>
-        </div>
-
-        <div class="holo-card p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="font-mono text-xs" style="color: var(--plasma);">[ 05 ]</span>
-            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--plasma);"></span>
-          </div>
-          <h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_5_title">Alianzas Academias</h3>
-          <p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_5_desc">Formación en compliance cripto para operadores.</p>
-        </div>
-
-        <div class="holo-card p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="font-mono text-xs" style="color: var(--amber);">[ 06 ]</span>
-            <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--amber);"></span>
-          </div>
-          <h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_6_title">Escritos Judiciales</h3>
-          <p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_6_desc">Recursos y alegatos penales financieros.</p>
-        </div>
-
+        <div class="holo-card p-6"><div class="flex items-start justify-between mb-4"><span class="font-mono text-xs" style="color: var(--neon);">[ 01 ]</span><span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--neon);"></span></div><h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_1_title">Asistencia CICPC / Fiscalía</h3><p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_1_desc">Acompañamiento presencial en citaciones por criptoactivos.</p></div>
+        <div class="holo-card p-6"><div class="flex items-start justify-between mb-4"><span class="font-mono text-xs" style="color: var(--plasma);">[ 02 ]</span><span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--plasma);"></span></div><h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_2_title">Blindaje P2P / OTC</h3><p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_2_desc">Contratos, NDAs y protocolos KYC/AML personalizados.</p></div>
+        <div class="holo-card p-6"><div class="flex items-start justify-between mb-4"><span class="font-mono text-xs" style="color: var(--amber);">[ 03 ]</span><span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--amber);"></span></div><h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_3_title">Asesoría Express 1:1</h3><p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_3_desc">Sesión por Zoom con abogado especialista.</p></div>
+        <div class="holo-card p-6"><div class="flex items-start justify-between mb-4"><span class="font-mono text-xs" style="color: var(--neon);">[ 04 ]</span><span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--neon);"></span></div><h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_4_title">Desbloqueo Bancario</h3><p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_4_desc">Defensa ante SUDEBAN y bloqueos bancarios.</p></div>
+        <div class="holo-card p-6"><div class="flex items-start justify-between mb-4"><span class="font-mono text-xs" style="color: var(--plasma);">[ 05 ]</span><span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--plasma);"></span></div><h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_5_title">Alianzas Academias</h3><p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_5_desc">Formación en compliance cripto para operadores.</p></div>
+        <div class="holo-card p-6"><div class="flex items-start justify-between mb-4"><span class="font-mono text-xs" style="color: var(--amber);">[ 06 ]</span><span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--amber);"></span></div><h3 class="text-lg font-bold mb-3" style="color: var(--text-primary);" data-i18n="svc_6_title">Escritos Judiciales</h3><p class="text-sm leading-relaxed font-mono" style="color: var(--text-muted);" data-i18n="svc_6_desc">Recursos y alegatos penales financieros.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================ -->
-  <!-- EMERGENCIA -->
-  <!-- ============================================ -->
   <section id="emergencia" class="relative py-24">
     <div class="max-w-4xl mx-auto px-6">
-
       <div class="text-center mb-12">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 border text-xs font-mono tracking-widest" style="border-color: rgba(239,68,68,0.4); color: #ef4444;">
           <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
@@ -709,9 +531,7 @@
         <h2 class="text-4xl md:text-6xl font-bold mt-6 leading-tight" style="color: var(--text-primary);">
           ¿<span class="glow-neon" style="color: var(--neon);" data-i18n="sos_title_a">Citación</span> <span data-i18n="sos_title_or">o</span> <span style="color: #ef4444;" data-i18n="sos_title_b">bloqueo</span>?
         </h2>
-        <p class="mt-6 font-mono text-sm" style="color: var(--text-muted);" data-i18n="sos_desc">
-          &gt; Reporta tu caso. Respuesta en &lt;2h.
-        </p>
+        <p class="mt-6 font-mono text-sm" style="color: var(--text-muted);" data-i18n="sos_desc">&gt; Reporta tu caso. Respuesta en &lt;2h.</p>
       </div>
 
       <form id="sosForm" class="holo-card p-8 space-y-5">
@@ -729,6 +549,16 @@
         </div>
         <textarea id="sosMessage" rows="4" data-i18n-placeholder="form_message" placeholder="> Describe tu situación..." required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;"></textarea>
 
+        <!-- NUEVO CAMPO DE IMAGEN -->
+        <div class="w-full">
+          <label class="text-xs mb-2 block" style="color: var(--text-dim); font-family: 'IBM Plex Mono', monospace;">
+            Adjuntar prueba (Opcional - JPG o PNG)
+          </label>
+          <input type="file" id="sosImage" accept="image/jpeg, image/png" 
+                 class="w-full px-4 py-2 border text-sm rounded file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-[var(--neon)] file:text-[var(--bg)] hover:file:bg-[#009468]"
+                 style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary);" />
+        </div>
+
         <button type="submit" id="sosSubmit" class="btn-cyber w-full py-4 font-bold tracking-widest text-sm" data-i18n="form_submit">
           ⚡ ENVIAR_PROTOCOLO_SOS
         </button>
@@ -742,39 +572,27 @@
     </div>
   </section>
 
-  <!-- ============================================ -->
-  <!-- FOOTER INSTITUCIONAL -->
-  <!-- ============================================ -->
   <footer class="border-t py-16" style="background: var(--bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto px-6">
-
       <div class="mb-12">
         <p class="text-center font-mono text-xs uppercase tracking-widest mb-8" style="color: var(--text-dim);" data-i18n="footer_institutions">
           // ORGANISMOS_ANTE_LOS_QUE_OPERAMOS
         </p>
         <div class="grid grid-cols-3 gap-4 max-w-3xl mx-auto">
-
           <div class="institution-badge">
-            <img src="/img/cicpc.png" alt="CICPC"
-                 onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
+            <img src="/img/cicpc.png" alt="CICPC" onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
             <span>CICPC</span>
           </div>
-
           <div class="institution-badge">
-            <img src="/img/fiscalia.svg" alt="Fiscalía"
-                 onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
+            <img src="/img/fiscalia.svg" alt="Fiscalía" onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
             <span data-i18n="inst_fiscalia">Fiscalía</span>
           </div>
-
           <div class="institution-badge">
-            <img src="/img/sudeban.png" alt="SUDEBAN"
-                 onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
+            <img src="/img/sudeban.png" alt="SUDEBAN" onerror="this.style.display='none'; this.parentElement.classList.add('institution-badge--fallback');" />
             <span>SUDEBAN</span>
           </div>
-
         </div>
       </div>
-
       <div class="border-t pt-8" style="border-color: var(--border-color);">
         <div class="flex flex-col md:flex-row justify-between gap-6 text-xs font-mono">
           <div>
@@ -788,169 +606,83 @@
           </div>
         </div>
       </div>
-
     </div>
   </footer>
 
-  <!-- ============================================ -->
-  <!-- SISTEMA DE TEMAS E IDIOMAS                   -->
-  <!-- ============================================ -->
   <script>
     const translations = {
       es: {
-        nav_services: '[ SERVICIOS ]',
-        nav_shield: '[ BLINDAJE ]',
-        nav_sos: '[ SOS ]',
-        nav_login: '▸ ACCEDER',
-        alert_1: '⚠ ALERTA · Citaciones CICPC activas en Venezuela',
-        alert_2: '● Defensa penal financiera 24/7',
-        alert_3: '⚠ Bloqueos bancarios SUDEBAN en aumento',
-        alert_4: '● Confidencialidad absoluta cliente-abogado',
-        badge_online: '● ONLINE',
-        hero_label: '// DEFENSA_CRIPTO:',
-        hero_line_1: 'Cuando el sistema',
-        hero_line_2: 'te señala,',
-        hero_line_3: 'nosotros',
-        hero_line_4: 'respondemos',
+        nav_services: '[ SERVICIOS ]', nav_shield: '[ BLINDAJE ]', nav_sos: '[ SOS ]',
+        nav_login: '▸ ACCEDER', alert_1: '⚠ ALERTA · Citaciones CICPC activas en Venezuela',
+        alert_2: '● Defensa penal financiera 24/7', alert_3: '⚠ Bloqueos bancarios SUDEBAN en aumento',
+        alert_4: '● Confidencialidad absoluta cliente-abogado', badge_online: '● ONLINE',
+        hero_label: '// DEFENSA_CRIPTO:', hero_line_1: 'Cuando el sistema', hero_line_2: 'te señala,',
+        hero_line_3: 'nosotros', hero_line_4: 'respondemos',
         hero_desc: 'Defensa especializada en citaciones CICPC/Fiscalía, bloqueos bancarios y disputas P2P/OTC. Blindaje legal operativo para traders, exchanges y holders.',
-        cta_emergency: '⚡ REPORTAR_CASO_URGENTE',
-        cta_services: '► VER_SERVICIOS',
-        stat_1: 'CASOS_RESUELTOS',
-        stat_2: 'EFECTIVIDAD',
-        stat_3: 'RESPUESTA_SOS',
-        panel_status: 'ESCUDO_LEGAL_ACTIVO',
-        panel_exchanges: '// EXCHANGES_PROTEGIDOS',
-        panel_ops: 'Ops_Analizadas',
-        panel_shield_pct: 'Blindaje',
-        panel_defense: 'Defensa',
-        panel_legal_status: 'ESTADO_LEGAL',
-        panel_protected: 'PROTEGIDO',
-        panel_active: 'SISTEMA_ACTIVO',
-        services_label: '// 01_MODULES',
-        services_title_a: 'Servicios',
-        services_title_b: 'ciber-legales',
-        svc_1_title: 'Asistencia CICPC / Fiscalía',
-        svc_1_desc: 'Acompañamiento presencial en citaciones por criptoactivos.',
-        svc_2_title: 'Blindaje P2P / OTC',
-        svc_2_desc: 'Contratos, NDAs y protocolos KYC/AML personalizados.',
-        svc_3_title: 'Asesoría Express 1:1',
-        svc_3_desc: 'Sesión por Zoom con abogado especialista.',
-        svc_4_title: 'Desbloqueo Bancario',
-        svc_4_desc: 'Defensa ante SUDEBAN y bloqueos bancarios.',
-        svc_5_title: 'Alianzas Academias',
-        svc_5_desc: 'Formación en compliance cripto para operadores.',
-        svc_6_title: 'Escritos Judiciales',
-        svc_6_desc: 'Recursos y alegatos penales financieros.',
-        sos_badge: 'PROTOCOLO_SOS_ACTIVADO',
-        sos_title_a: 'Citación',
-        sos_title_or: 'o',
-        sos_title_b: 'bloqueo',
-        sos_desc: '> Reporta tu caso. Respuesta en <2h.',
-        form_name: 'NOMBRE_COMPLETO',
-        form_email: 'EMAIL@DOMINIO.COM',
-        form_phone: '+58_XXX_XXX_XXXX',
-        form_opt_1: 'CITACION_CICPC',
-        form_opt_2: 'CITACION_FISCALIA',
-        form_opt_3: 'BLOQUEO_BANCARIO',
-        form_opt_4: 'DISPUTA_P2P_OTC',
-        form_opt_5: 'OTRO',
-        form_message: '> Describe tu situación...',
-        form_submit: '⚡ ENVIAR_PROTOCOLO_SOS',
-        form_privacy: '🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente',
-        footer_institutions: '// ORGANISMOS_ANTE_LOS_QUE_OPERAMOS',
-        inst_fiscalia: 'Fiscalía',
-        footer_rights: 'Todos_los_derechos_reservados',
-        footer_legal: '[ LEGAL ]',
-        footer_privacy: '[ PRIVACIDAD ]',
-        footer_contact: '[ CONTACTO ]'
+        cta_emergency: '⚡ REPORTAR_CASO_URGENTE', cta_services: '► VER_SERVICIOS',
+        stat_1: 'CASOS_RESUELTOS', stat_2: 'EFECTIVIDAD', stat_3: 'RESPUESTA_SOS',
+        panel_status: 'ESCUDO_LEGAL_ACTIVO', panel_exchanges: '// EXCHANGES_PROTEGIDOS',
+        panel_ops: 'Ops_Analizadas', panel_shield_pct: 'Blindaje', panel_defense: 'Defensa',
+        panel_legal_status: 'ESTADO_LEGAL', panel_protected: 'PROTEGIDO', panel_active: 'SISTEMA_ACTIVO',
+        services_label: '// 01_MODULES', services_title_a: 'Servicios', services_title_b: 'ciber-legales',
+        svc_1_title: 'Asistencia CICPC / Fiscalía', svc_1_desc: 'Acompañamiento presencial en citaciones por criptoactivos.',
+        svc_2_title: 'Blindaje P2P / OTC', svc_2_desc: 'Contratos, NDAs y protocolos KYC/AML personalizados.',
+        svc_3_title: 'Asesoría Express 1:1', svc_3_desc: 'Sesión por Zoom con abogado especialista.',
+        svc_4_title: 'Desbloqueo Bancario', svc_4_desc: 'Defensa ante SUDEBAN y bloqueos bancarios.',
+        svc_5_title: 'Alianzas Academias', svc_5_desc: 'Formación en compliance cripto para operadores.',
+        svc_6_title: 'Escritos Judiciales', svc_6_desc: 'Recursos y alegatos penales financieros.',
+        sos_badge: 'PROTOCOLO_SOS_ACTIVADO', sos_title_a: 'Citación', sos_title_or: 'o',
+        sos_title_b: 'bloqueo', sos_desc: '> Reporta tu caso. Respuesta en <2h.',
+        form_name: 'NOMBRE_COMPLETO', form_email: 'EMAIL@DOMINIO.COM', form_phone: '+58_XXX_XXX_XXXX',
+        form_opt_1: 'CITACION_CICPC', form_opt_2: 'CITACION_FISCALIA', form_opt_3: 'BLOQUEO_BANCARIO',
+        form_opt_4: 'DISPUTA_P2P_OTC', form_opt_5: 'OTRO', form_message: '> Describe tu situación...',
+        form_submit: '⚡ ENVIAR_PROTOCOLO_SOS', form_privacy: '🔒 ENCRIPTACIÓN_END_TO_END · Privilegio abogado-cliente',
+        footer_institutions: '// ORGANISMOS_ANTE_LOS_QUE_OPERAMOS', inst_fiscalia: 'Fiscalía',
+        footer_rights: 'Todos_los_derechos_reservados', footer_legal: '[ LEGAL ]', footer_privacy: '[ PRIVACIDAD ]', footer_contact: '[ CONTACTO ]'
       },
       en: {
-        nav_services: '[ SERVICES ]',
-        nav_shield: '[ SHIELDING ]',
-        nav_sos: '[ SOS ]',
-        nav_login: '▸ SIGN IN',
-        alert_1: '⚠ ALERT · Active CICPC citations in Venezuela',
-        alert_2: '● 24/7 financial criminal defense',
-        alert_3: '⚠ SUDEBAN bank freezes on the rise',
-        alert_4: '● Absolute attorney-client confidentiality',
-        badge_online: '● ONLINE',
-        hero_label: '// CRYPTO_DEFENSE:',
-        hero_line_1: 'When the system',
-        hero_line_2: 'flags you,',
-        hero_line_3: 'we',
-        hero_line_4: 'respond',
+        nav_services: '[ SERVICES ]', nav_shield: '[ SHIELDING ]', nav_sos: '[ SOS ]',
+        nav_login: '▸ SIGN IN', alert_1: '⚠ ALERT · Active CICPC citations in Venezuela',
+        alert_2: '● 24/7 financial criminal defense', alert_3: '⚠ SUDEBAN bank freezes on the rise',
+        alert_4: '● Absolute attorney-client confidentiality', badge_online: '● ONLINE',
+        hero_label: '// CRYPTO_DEFENSE:', hero_line_1: 'When the system', hero_line_2: 'flags you,',
+        hero_line_3: 'we', hero_line_4: 'respond',
         hero_desc: 'Specialized defense in CICPC/Prosecutor citations, bank freezes and P2P/OTC disputes. Operational legal shielding for traders, exchanges and holders.',
-        cta_emergency: '⚡ REPORT_URGENT_CASE',
-        cta_services: '► VIEW_SERVICES',
-        stat_1: 'CASES_RESOLVED',
-        stat_2: 'EFFECTIVENESS',
-        stat_3: 'SOS_RESPONSE',
-        panel_status: 'LEGAL_SHIELD_ACTIVE',
-        panel_exchanges: '// PROTECTED_EXCHANGES',
-        panel_ops: 'Ops_Analyzed',
-        panel_shield_pct: 'Shielding',
-        panel_defense: 'Defense',
-        panel_legal_status: 'LEGAL_STATUS',
-        panel_protected: 'PROTECTED',
-        panel_active: 'SYSTEM_ACTIVE',
-        services_label: '// 01_MODULES',
-        services_title_a: 'Cyber-legal',
-        services_title_b: 'services',
-        svc_1_title: 'CICPC / Prosecutor Assistance',
-        svc_1_desc: 'In-person support during citations for crypto operations.',
-        svc_2_title: 'P2P / OTC Shielding',
-        svc_2_desc: 'Tailored contracts, NDAs and KYC/AML protocols.',
-        svc_3_title: 'Express 1:1 Advisory',
-        svc_3_desc: 'Zoom session with a specialist attorney.',
-        svc_4_title: 'Bank Unfreezing',
-        svc_4_desc: 'Defense against SUDEBAN and bank freezes.',
-        svc_5_title: 'Academy Alliances',
-        svc_5_desc: 'Crypto compliance training for operators.',
-        svc_6_title: 'Judicial Filings',
-        svc_6_desc: 'Financial criminal appeals and pleadings.',
-        sos_badge: 'SOS_PROTOCOL_ACTIVATED',
-        sos_title_a: 'Citation',
-        sos_title_or: 'or',
-        sos_title_b: 'freeze',
-        sos_desc: '> Report your case. Response in <2h.',
-        form_name: 'FULL_NAME',
-        form_email: 'EMAIL@DOMAIN.COM',
-        form_phone: '+58_XXX_XXX_XXXX',
-        form_opt_1: 'CICPC_CITATION',
-        form_opt_2: 'PROSECUTOR_CITATION',
-        form_opt_3: 'BANK_FREEZE',
-        form_opt_4: 'P2P_OTC_DISPUTE',
-        form_opt_5: 'OTHER',
-        form_message: '> Describe your situation...',
-        form_submit: '⚡ SEND_SOS_PROTOCOL',
-        form_privacy: '🔒 END_TO_END_ENCRYPTION · Attorney-client privilege',
-        footer_institutions: '// AGENCIES_WE_OPERATE_BEFORE',
-        inst_fiscalia: 'Prosecutor',
-        footer_rights: 'All_rights_reserved',
-        footer_legal: '[ LEGAL ]',
-        footer_privacy: '[ PRIVACY ]',
-        footer_contact: '[ CONTACT ]'
+        cta_emergency: '⚡ REPORT_URGENT_CASE', cta_services: '► VIEW_SERVICES',
+        stat_1: 'CASES_RESOLVED', stat_2: 'EFFECTIVENESS', stat_3: 'SOS_RESPONSE',
+        panel_status: 'LEGAL_SHIELD_ACTIVE', panel_exchanges: '// PROTECTED_EXCHANGES',
+        panel_ops: 'Ops_Analyzed', panel_shield_pct: 'Shielding', panel_defense: 'Defense',
+        panel_legal_status: 'LEGAL_STATUS', panel_protected: 'PROTECTED', panel_active: 'SYSTEM_ACTIVE',
+        services_label: '// 01_MODULES', services_title_a: 'Cyber-legal', services_title_b: 'services',
+        svc_1_title: 'CICPC / Prosecutor Assistance', svc_1_desc: 'In-person support during citations for crypto operations.',
+        svc_2_title: 'P2P / OTC Shielding', svc_2_desc: 'Tailored contracts, NDAs and KYC/AML protocols.',
+        svc_3_title: 'Express 1:1 Advisory', svc_3_desc: 'Zoom session with a specialist attorney.',
+        svc_4_title: 'Bank Unfreezing', svc_4_desc: 'Defense against SUDEBAN and bank freezes.',
+        svc_5_title: 'Academy Alliances', svc_5_desc: 'Crypto compliance training for operators.',
+        svc_6_title: 'Judicial Filings', svc_6_desc: 'Financial criminal appeals and pleadings.',
+        sos_badge: 'SOS_PROTOCOL_ACTIVATED', sos_title_a: 'Citation', sos_title_or: 'or',
+        sos_title_b: 'freeze', sos_desc: '> Report your case. Response in <2h.',
+        form_name: 'FULL_NAME', form_email: 'EMAIL@DOMAIN.COM', form_phone: '+58_XXX_XXX_XXXX',
+        form_opt_1: 'CICPC_CITATION', form_opt_2: 'PROSECUTOR_CITATION', form_opt_3: 'BANK_FREEZE',
+        form_opt_4: 'P2P_OTC_DISPUTE', form_opt_5: 'OTHER', form_message: '> Describe your situation...',
+        form_submit: '⚡ SEND_SOS_PROTOCOL', form_privacy: '🔒 END_TO_END_ENCRYPTION · Attorney-client privilege',
+        footer_institutions: '// AGENCIES_WE_OPERATE_BEFORE', inst_fiscalia: 'Prosecutor',
+        footer_rights: 'All_rights_reserved', footer_legal: '[ LEGAL ]', footer_privacy: '[ PRIVACY ]', footer_contact: '[ CONTACT ]'
       }
     };
 
     function setLanguage(lang) {
       document.documentElement.lang = lang;
       const dict = translations[lang] || translations.es;
-
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key] !== undefined) el.textContent = dict[key];
       });
-
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
         if (dict[key] !== undefined) el.placeholder = dict[key];
       });
-
-      document.title = lang === 'en'
-        ? 'CRYPTO_LAW · Blockchain Financial Criminal Defense'
-        : 'BUFETE_CRIPTO · Defensa Penal Financiera Blockchain';
-
+      document.title = lang === 'en' ? 'CRYPTO_LAW · Blockchain Financial Criminal Defense' : 'BUFETE_CRIPTO · Defensa Penal Financiera Blockchain';
       try { localStorage.setItem('bufete_lang', lang); } catch(e) {}
       updateLangButtons(lang);
     }
@@ -978,27 +710,31 @@
       document.querySelectorAll('[data-lang-btn]').forEach(btn => {
         btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-btn')));
       });
-
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
         btn.addEventListener('click', () => setTheme(btn.getAttribute('data-theme-btn')));
       });
-
       let savedLang = 'es';
       let savedTheme = 'dark';
       try {
         savedLang = localStorage.getItem('bufete_lang') || 'es';
         savedTheme = localStorage.getItem('bufete_theme') || 'dark';
       } catch(e) {}
-
       setTheme(savedTheme);
       setLanguage(savedLang);
     });
   </script>
 
   <script>
-  // ============================================
-  // SOS FORM → envía al backend con activación
-  // ============================================
+  document.addEventListener('click', function(e) {
+    var loginBtn = e.target.closest('[data-i18n="nav_login"]');
+    if (loginBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = '/login.html';
+      return false;
+    }
+  }, true);
+
   (function() {
     const API_BASE = window.location.hostname === 'localhost'
       ? 'http://localhost:8080/api'
@@ -1011,40 +747,41 @@
       e.preventDefault();
       const btn = document.getElementById('sosSubmit');
       const status = document.getElementById('sosStatus');
+      const imageFile = document.getElementById('sosImage').files[0];
 
       btn.disabled = true;
       btn.textContent = '⏳ ENVIANDO...';
       status.classList.remove('hidden');
 
-      const payload = {
-        guest_name: document.getElementById('sosName').value,
-        guest_email: document.getElementById('sosEmail').value,
-        guest_phone: document.getElementById('sosPhone').value,
-        case_type: document.getElementById('sosType').value,
-        description: document.getElementById('sosMessage').value,
-        source: 'landing_sos'
-      };
+      // Usamos FormData para enviar los campos + la imagen
+      const fd = new FormData();
+      fd.append('guest_name', document.getElementById('sosName').value);
+      fd.append('guest_email', document.getElementById('sosEmail').value);
+      fd.append('guest_phone', document.getElementById('sosPhone').value);
+      fd.append('case_type', document.getElementById('sosType').value);
+      fd.append('description', document.getElementById('sosMessage').value);
+      fd.append('source', 'landing_sos');
+      
+      if (imageFile) {
+        fd.append('evidence_image', imageFile);
+      }
 
       try {
         const res = await fetch(`${API_BASE}/cases/public-intake`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          // NOTA: NO ponemos 'Content-Type', el navegador lo agrega automáticamente al usar FormData
+          body: fd
         });
 
         const data = await res.json();
 
-        if (!res.ok) {
-          throw new Error(data.error || 'Error al enviar el reporte');
-        }
+        if (!res.ok) throw new Error(data.error || 'Error al enviar el reporte');
 
-        // Mensaje con código de caso
         status.innerHTML = `✅ Caso <b>${data.case_code}</b> recibido.<br>
           Revisa tu correo para activar tu cuenta y completar el pago.`;
         status.style.color = 'var(--neon)';
         status.style.fontWeight = '700';
 
-        // Si viene URL de activación, mostrarla como link
         if (data.activation_url) {
           const link = document.createElement('a');
           link.href = data.activation_url;
@@ -1054,6 +791,7 @@
 
         btn.textContent = '✓ REPORTE ENVIADO';
         form.reset();
+        document.getElementById('sosImage').value = '';
 
         setTimeout(() => {
           btn.disabled = false;
@@ -1067,19 +805,6 @@
       }
     });
   })();
-  </script>
-
-  <!-- FIX: Botón ACCEDER siempre navega a /login.html -->
-  <script>
-  document.addEventListener('click', function(e) {
-    var loginBtn = e.target.closest('[data-i18n="nav_login"]');
-    if (loginBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      window.location.href = '/login.html';
-      return false;
-    }
-  }, true);
   </script>
 
 </body>
