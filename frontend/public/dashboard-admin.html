@@ -475,7 +475,7 @@ function renderCases() {
       </ul>
       <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.25rem;">
         <!-- AQUÍ ESTÁ EL CAMBIO: Se envía el token por la URL -->
-        <a href="/case-detail.html?id=${cs.id}&token=${getToken()}" class="btn btn-primary">Ver</a>
+        <button onclick="guardarYAbrirCaso(${cs.id})" class="btn btn-primary">Ver</button>
         <button class="btn btn-warn" onclick="openAssignModal(${cs.id})">Asignar abogado</button>
         <button class="btn btn-ghost" onclick="openStatusModal(${cs.id})">Cambiar estado</button>
       </div>
@@ -580,6 +580,14 @@ document.getElementById('createUserForm').addEventListener('submit', window.subm
   apiFetch('/users/me').then(d => { const u = d.user; if (u.avatar_url) document.getElementById('userAvatar').innerHTML = `<img src="${u.avatar_url}" alt="avatar" />`; }).catch(() => {});
   loadAll();
 })();
+
+  window.guardarYAbrirCaso = function(id) {
+  // Guardamos el token y el ID del caso en el almacenamiento local del navegador
+  localStorage.setItem('last_case_token', getToken());
+  localStorage.setItem('last_case_id', id);
+  // Navegamos a la página
+  window.location.href = '/case-detail.html?id=' + id;
+};
 </script>
 </body>
 </html>
