@@ -34,41 +34,43 @@
       justify-content: center; color: var(--neon); font-weight: 700;
       transform: rotate(45deg); font-family: 'IBM Plex Mono', monospace; }
     .logo-mark span { transform: rotate(-45deg); }
+    .user-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
+      color: var(--text-muted); padding: 0.4rem 0.75rem;
+      background: var(--surface-2); border-radius: 6px;
+      border: 1px solid var(--border); }
+    .btn-logout { padding: 0.5rem 1rem; background: transparent;
+      border: 1.5px solid var(--plasma); color: var(--plasma);
+      border-radius: 8px; font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem; font-weight: 600; cursor: pointer;
+      text-transform: uppercase; }
+    .btn-logout:hover { background: var(--plasma); color: white; }
     .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-    .page-header { display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
     .page-header h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-weight: 800; }
     .page-header p { margin: 0; color: var(--text-muted);
       font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; }
-    .btn-new-case {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.85rem 1.5rem; background: var(--neon); color: white;
-      border: none; border-radius: 10px; font-weight: 700;
-      cursor: pointer; font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.8rem; text-transform: uppercase;
-      letter-spacing: 0.05em; transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(0,168,120,0.25);
-    }
-    .btn-new-case:hover { background: #009468; transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,168,120,0.35); }
+    .btn-new-case { display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.25rem; background: var(--neon); color: white;
+      border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+      margin: 1.5rem 0; font-family: inherit; transition: all 0.2s; }
+    .btn-new-case:hover { background: #009468; transform: translateY(-1px); }
     .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+      border-bottom: 1px solid var(--border); }
     .tab { background: transparent; border: none;
       border-bottom: 2px solid transparent; padding: 0.75rem 1.25rem;
       cursor: pointer; font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.85rem; color: var(--text-muted);
-      transition: all 0.2s; margin-bottom: -1px; }
+      font-size: 0.85rem; color: var(--text-muted); transition: all 0.2s;
+      margin-bottom: -1px; }
     .tab:hover { color: var(--neon); }
     .tab.active { color: var(--neon); border-bottom-color: var(--neon);
       font-weight: 700; }
     .grid { display: grid; gap: 1.25rem;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
     .card { background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.25rem; transition: all 0.25s;
-      box-shadow: 0 1px 3px rgba(10,10,20,0.04); }
+      border-radius: var(--radius); padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(10,10,20,0.04); transition: all 0.25s; }
     .card:hover { border-color: var(--neon);
       box-shadow: 0 8px 24px rgba(0,168,120,0.12); transform: translateY(-2px); }
-    .card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+    .card h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
     .card-meta { list-style: none; padding: 0; margin: 0.5rem 0 0;
       display: flex; flex-direction: column; gap: 0.35rem;
       color: var(--text-muted); font-size: 0.85rem; }
@@ -83,10 +85,9 @@
       font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
       font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
       cursor: pointer; text-decoration: none; display: inline-flex;
-      align-items: center; justify-content: center; gap: 0.4rem;
-      border: none; transition: all 0.2s; }
+      align-items: center; gap: 0.4rem; border: none; transition: all 0.2s; }
     .btn-primary { background: var(--neon); color: white; }
-    .btn-primary:hover { background: #009468; transform: translateY(-1px); }
+    .btn-primary:hover { background: #009468; }
     .btn-ghost { background: transparent; color: var(--plasma);
       border: 1.5px solid var(--plasma); }
     .btn-ghost:hover { background: var(--plasma); color: white; }
@@ -112,82 +113,12 @@
       z-index: 100; padding: 1rem; }
     .modal-overlay.show { display: flex; }
     .modal { background: white; border-radius: 16px; padding: 2rem;
-      max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; }
+      max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; }
     .modal h2 { margin: 0 0 1rem; }
-    .modal label { display: block; font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;
-      margin: 1rem 0 0.35rem; font-weight: 600; }
     .modal input, .modal textarea, .modal select {
-      width: 100%; padding: 0.7rem; background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 8px;
-      font-family: inherit; }
-    .modal input:focus, .modal textarea:focus, .modal select:focus {
-      outline: none; border-color: var(--neon);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 15%, transparent);
-    }
-    .modal-actions {
-      display: flex; gap: 0.5rem; justify-content: flex-end;
-      margin-top: 1.5rem; padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-    .modal-error { color: var(--danger); font-size: 0.85rem;
-      margin: 0.5rem 0 0; display: none; }
-    .modal-error.show { display: block; }
-
-    /* Menú de usuario */
-    .user-menu-wrap { position: relative; display: flex; align-items: center; gap: 0.75rem; }
-    .user-trigger {
-      display: flex; align-items: center; gap: 0.5rem;
-      padding: 0.4rem 0.75rem 0.4rem 0.4rem;
+      width: 100%; padding: 0.7rem; margin-bottom: 0.75rem;
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 999px; cursor: pointer; transition: all 0.2s;
-    }
-    .user-trigger:hover { border-color: var(--neon); }
-    .user-avatar {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: var(--neon); color: white;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.85rem;
-      overflow: hidden; flex-shrink: 0;
-    }
-    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .user-email {
-      font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
-      color: var(--text-muted); max-width: 180px;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    @media (max-width: 768px) { .user-email { display: none; } }
-    .user-dropdown {
-      position: absolute; top: calc(100% + 0.5rem); right: 0;
-      background: white; border: 1px solid var(--border);
-      border-radius: 12px; min-width: 220px;
-      box-shadow: 0 12px 32px rgba(10,10,20,0.15);
-      opacity: 0; pointer-events: none; transform: translateY(-8px);
-      transition: all 0.2s; z-index: 100; overflow: hidden;
-    }
-    .user-dropdown.show {
-      opacity: 1; pointer-events: all; transform: translateY(0);
-    }
-    .user-dropdown__header {
-      padding: 1rem; border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-    .user-dropdown__header strong { display: block; font-size: 0.9rem; margin-bottom: 0.15rem; }
-    .user-dropdown__header span {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem; color: var(--text-muted);
-    }
-    .user-dropdown__item {
-      display: flex; align-items: center; gap: 0.75rem;
-      padding: 0.75rem 1rem; text-decoration: none;
-      color: var(--text); font-size: 0.9rem;
-      border: none; background: transparent;
-      width: 100%; text-align: left; cursor: pointer;
-      transition: background 0.15s;
-    }
-    .user-dropdown__item:hover { background: var(--surface-2); }
-    .user-dropdown__item.danger { color: var(--danger); }
-    .user-dropdown__divider { height: 1px; background: var(--border); margin: 0.25rem 0; }
+      border-radius: 8px; font-family: inherit; }
   </style>
 </head>
 <body>
@@ -202,37 +133,21 @@
       </div>
     </div>
   </div>
-
-  <div class="user-menu-wrap">
-    <button class="user-trigger" id="userTrigger">
-      <div class="user-avatar" id="userAvatar">?</div>
-      <span class="user-email" id="userEmail">Cargando...</span>
-      <span style="color:var(--text-muted);font-size:0.7rem;">▾</span>
-    </button>
-    <div class="user-dropdown" id="userDropdown">
-      <div class="user-dropdown__header">
-        <strong id="userDropdownName">—</strong>
-        <span id="userDropdownEmail">—</span>
-      </div>
-      <a href="/profile.html" class="user-dropdown__item">👤 Mi perfil</a>
-      <a href="/" class="user-dropdown__item">🏠 Ir al inicio</a>
-      <div class="user-dropdown__divider"></div>
-      <button class="user-dropdown__item danger" id="logoutBtn">🚪 Cerrar sesión</button>
-    </div>
+  <div style="display:flex;gap:1rem;align-items:center;">
+    <span class="user-badge" id="userBadge">Cargando...</span>
+    <button class="btn-logout" id="logoutBtn">▸ Salir</button>
   </div>
 </header>
 
 <main class="container">
-
   <div class="page-header">
-    <div>
-      <h1>Mi Panel Legal</h1>
-      <p>// Mis casos · Mis pagos · Mis citas · Mis documentos</p>
-    </div>
-    <button class="btn-new-case" id="newCaseBtn">
-      ➕ Abrir nuevo caso
-    </button>
+    <h1>Mi Panel Legal</h1>
+    <p>// Mis casos · Mis pagos · Mis citas · Mis documentos</p>
   </div>
+
+  <button class="btn-new-case" id="newCaseBtn">
+    ➕ Abrir nuevo caso
+  </button>
 
   <div id="errorBanner" class="error-banner"></div>
 
@@ -255,30 +170,23 @@
       Se generará un cobro de apertura simbólico. Un abogado revisará tu caso.
     </p>
     <form id="newCaseForm">
-      <label>Título del caso *</label>
-      <input type="text" id="ncTitle" required minlength="4" maxlength="200" placeholder="Ej: Citación CICPC por operaciones P2P" />
-
-      <label>Tipo de caso *</label>
+      <input type="text" id="ncTitle" placeholder="Título breve del caso" required />
       <select id="ncType" required>
-        <option value="">-- Selecciona un tipo --</option>
-        <option value="CITACION_CICPC">🏛️ Asistencia CICPC / Fiscalía</option>
-        <option value="BLINDAJE_CONTRACTUAL">🛡️ Blindaje P2P / OTC</option>
-        <option value="ASESORIA_EXPRESS">⚡ Asesoría Express 1:1</option>
-        <option value="DESBLOQUEO_BANCARIO">🏦 Desbloqueo Bancario</option>
-        <option value="ACADEMIA">🎓 Alianzas Academias</option>
-        <option value="ESCRITO_JUDICIAL">📝 Escritos Judiciales</option>
-        <option value="OTRO">📋 Otro</option>
+        <option value="">-- Tipo de caso --</option>
+        <option value="CITACION_CICPC">Asistencia CICPC / Fiscalía</option>
+        <option value="BLINDAJE_CONTRACTUAL">Blindaje P2P / OTC</option>
+        <option value="ASESORIA_EXPRESS">Asesoría Express 1:1</option>
+        <option value="DESBLOQUEO_BANCARIO">Desbloqueo Bancario</option>
+        <option value="ACADEMIA">Alianzas Academias</option>
+        <option value="ESCRITO_JUDICIAL">Escritos Judiciales</option>
+        <option value="OTRO">Otro</option>
       </select>
-
-      <label>Descripción *</label>
-      <textarea id="ncDescription" rows="4" required minlength="10" placeholder="Describe tu situación con el mayor detalle posible..."></textarea>
-
-      <p class="modal-error" id="ncError"></p>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" onclick="closeNewCaseModal()">Cancelar</button>
-        <button type="submit" class="btn btn-primary" id="ncSubmitBtn">💾 Abrir caso</button>
-      </div>
+      <textarea id="ncDescription" rows="4" placeholder="Describe tu situación..." required></textarea>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Abrir caso</button>
+      <button type="button" class="btn btn-ghost" style="width:100%;margin-top:0.5rem;"
+        onclick="document.getElementById('newCaseModal').classList.remove('show')">
+        Cancelar
+      </button>
     </form>
   </div>
 </div>
@@ -298,7 +206,7 @@ const state = {
 
 function getToken() { try { return localStorage.getItem('token'); } catch(e) { return null; } }
 function getUser() {
-  try { const r = localStorage.getItem('user'); return r ? JSON.parse(r) : null; } catch(e) { return null; }
+  try { const raw = localStorage.getItem('user'); return raw ? JSON.parse(raw) : null; } catch(e) { return null; }
 }
 function logout() {
   try { localStorage.removeItem('token'); localStorage.removeItem('user'); } catch(e) {}
@@ -324,43 +232,33 @@ async function apiFetch(path, options = {}) {
 function showError(msg) {
   const b = document.getElementById('errorBanner');
   b.textContent = '⚠ ' + msg; b.classList.add('show');
-  setTimeout(() => b.classList.remove('show'), 5000);
 }
+function hideError() { document.getElementById('errorBanner').classList.remove('show'); }
 
 const STATUS_MAP = {
-  PENDIENTE_ASIGNACION: ['⏳ Pendiente de asignación', 'badge-warn'],
-  EN_REVISION: ['🔍 En revisión', 'badge-info'],
-  ASIGNADO: ['👨‍⚖️ Abogado asignado', 'badge-info'],
-  EN_PROGRESO: ['⚙️ En progreso', 'badge-ok'],
-  ESPERANDO_CLIENTE: ['⏸️ Esperando tu respuesta', 'badge-warn'],
-  CONCLUIDO: ['✅ Concluido', 'badge-ok'],
-  ARCHIVADO: ['📦 Archivado', 'badge-info']
+  PENDIENTE_ASIGNACION: ['Pendiente de asignación', 'badge-warn'],
+  EN_REVISION: ['En revisión', 'badge-info'],
+  ASIGNADO: ['Abogado asignado', 'badge-info'],
+  EN_PROGRESO: ['En progreso', 'badge-ok'],
+  ESPERANDO_CLIENTE: ['Esperando tu respuesta', 'badge-warn'],
+  CONCLUIDO: ['Concluido', 'badge-ok'],
+  ARCHIVADO: ['Archivado', 'badge-info']
 };
 
-const PRIORITY_MAP = {
-  low: ['🟢 Baja', 'badge-info'],
-  medium: ['🟡 Media', 'badge-warn'],
-  high: ['🟠 Alta', 'badge-warn'],
-  critical: ['🔴 Crítica', 'badge-danger']
-};
-
-// ============ MIS CASOS ============
 function renderCases() {
   const c = document.getElementById('tabContent');
   if (!state.cases.length) {
     c.innerHTML = `<div class="empty-state">
       <div style="font-size:3rem;">📁</div>
-      <p style="font-weight:600;">Aún no tienes casos abiertos</p>
-      <p style="font-size:0.85rem;margin-top:0.5rem;">Haz click en "Abrir nuevo caso" para comenzar.</p>
+      <p>No tienes casos abiertos. Abre uno para empezar.</p>
     </div>`;
     return;
   }
   c.innerHTML = `<div class="grid">${state.cases.map(cs => {
     const [st, sc] = STATUS_MAP[cs.status] || [cs.status, 'badge-info'];
-    const [pt, pc] = PRIORITY_MAP[cs.priority] || [cs.priority, 'badge-info'];
     return `
       <article class="card">
-        <div style="display:flex;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;flex-wrap:wrap;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
           <span class="mono" style="font-size:0.75rem;color:var(--neon);font-weight:700;">
             ${cs.case_code}
           </span>
@@ -368,42 +266,29 @@ function renderCases() {
         </div>
         <h3>${cs.title}</h3>
         <ul class="card-meta">
-          <li><span>📋</span><span>Tipo: ${cs.case_type}</span></li>
-          <li><span>⚡</span><span>Prioridad: <span class="badge ${pc}">${pt}</span></span></li>
-          <li><span>👨‍⚖️</span><span>Abogados asignados: ${cs.lawyers_count || 0}</span></li>
-          <li><span>📆</span><span>Actualizado: ${new Date(cs.updated_at).toLocaleDateString('es-VE')}</span></li>
+          <li><span>📋</span><span>${cs.case_type}</span></li>
+          <li><span>⚡</span><span>Prioridad: ${cs.priority}</span></li>
+          <li><span>👨‍⚖️</span><span>Abogados: ${cs.lawyers_count || 0}</span></li>
+          <li><span>📆</span><span>${new Date(cs.updated_at).toLocaleDateString('es-VE')}</span></li>
         </ul>
-        <button class="btn btn-primary" style="margin-top:1rem;width:100%;"
+        <button class="btn btn-ghost" style="margin-top:1rem;width:100%;"
           onclick="openCaseDetail(${cs.id})">
-          📂 Ver expediente completo
+          Ver detalle
         </button>
       </article>`;
   }).join('')}</div>`;
 }
 
-// ============ MIS PAGOS ============
 function renderPayments() {
   const c = document.getElementById('tabContent');
   if (!state.orders.length) {
     c.innerHTML = `<div class="empty-state">
       <div style="font-size:3rem;">💳</div>
-      <p style="font-weight:600;">No tienes pagos registrados</p>
-      <p style="font-size:0.85rem;margin-top:0.5rem;">Los cobros aparecerán aquí cuando abras un caso o contratés un servicio.</p>
+      <p>No tienes pagos pendientes.</p>
     </div>`;
     return;
   }
-  const METHOD = {
-    PAGO_MOVIL: '📱 Pago Móvil',
-    TRANSFERENCIA: '🏦 Transferencia',
-    BINANCE_PAY: '🪙 Binance Pay'
-  };
-  const STATUS_COLOR = {
-    PENDIENTE: 'badge-warn',
-    REPORTADO: 'badge-info',
-    APROBADO: 'badge-ok',
-    RECHAZADO: 'badge-danger',
-    EXPIRADO: 'badge-danger'
-  };
+  const METHOD = { PAGO_MOVIL:'📱 Pago Móvil', TRANSFERENCIA:'🏦 Transferencia', BINANCE_PAY:'🪙 Binance Pay' };
   c.innerHTML = `
     <table class="table">
       <thead><tr>
@@ -413,11 +298,11 @@ function renderPayments() {
       <tbody>${state.orders.map(o => `
         <tr>
           <td class="mono">#${o.id}</td>
-          <td>${o.concept}${o.is_opening_fee ? ' <span class="badge badge-warn" style="font-size:0.6rem;">APERTURA</span>' : ''}</td>
+          <td>${o.concept}</td>
           <td class="mono" style="font-size:0.75rem;">${o.case_code || '—'}</td>
           <td>${METHOD[o.method] || o.method}</td>
-          <td class="mono" style="font-weight:700;">$${o.amount_usd}</td>
-          <td><span class="badge ${STATUS_COLOR[o.status] || 'badge-info'}">${o.status}</span></td>
+          <td class="mono">$${o.amount_usd}</td>
+          <td><span class="badge badge-info">${o.status}</span></td>
           <td>
             ${o.status === 'PENDIENTE' ? `
               <button class="btn btn-primary" onclick="reportPayment(${o.id})">
@@ -429,14 +314,12 @@ function renderPayments() {
     </table>`;
 }
 
-// ============ MIS CITAS ============
 function renderAppointments() {
   const c = document.getElementById('tabContent');
   if (!state.appointments.length) {
     c.innerHTML = `<div class="empty-state">
       <div style="font-size:3rem;">📅</div>
-      <p style="font-weight:600;">No tienes citas programadas</p>
-      <p style="font-size:0.85rem;margin-top:0.5rem;">Tu abogado agendará las citas contigo cuando sea necesario.</p>
+      <p>No tienes citas programadas.</p>
     </div>`;
     return;
   }
@@ -445,30 +328,21 @@ function renderAppointments() {
     const date = new Date(a.scheduled_at);
     return `
       <article class="card">
-        <div style="margin-bottom:0.5rem;">
-          <span class="badge ${isZoom ? 'badge-info' : 'badge-warn'}">
-            ${isZoom ? '🖥️ Zoom' : '🏛️ Presencial'}
-          </span>
-        </div>
-        <h3>${a.title}</h3>
+        <span class="badge ${isZoom ? 'badge-info' : 'badge-warn'}">
+          ${isZoom ? '🖥️ Zoom' : '🏛️ Presencial'}
+        </span>
+        <h3 style="margin-top:0.5rem;">${a.title}</h3>
         <ul class="card-meta">
           <li><span>📅</span><span>${date.toLocaleString('es-VE')}</span></li>
-          <li><span>⏱️</span><span>${a.duration_min || 60} minutos</span></li>
-          ${a.lawyer_name ? `<li><span>👨‍⚖️</span><span>Abogado: ${a.lawyer_name}</span></li>` : ''}
+          ${isZoom && a.zoom_url ? `<li><a href="${a.zoom_url}" target="_blank">🔗 Entrar a Zoom</a></li>` : ''}
           ${a.agency_name ? `<li><span>🏢</span><span>${a.agency_name}</span></li>` : ''}
-          ${a.agency_address ? `<li><span>📍</span><span>${a.agency_address}</span></li>` : ''}
         </ul>
-        ${isZoom && a.zoom_url ? `
-          <a href="${a.zoom_url}" target="_blank" rel="noopener"
-             class="btn btn-primary" style="margin-top:1rem;width:100%;">
-            🔗 Entrar a Zoom
-          </a>` : ''}
       </article>`;
   }).join('')}</div>`;
 }
 
-// ============ RENDER POR TAB ============
 function renderActiveTab() {
+  hideError();
   if (state.activeTab === 'cases') renderCases();
   else if (state.activeTab === 'payments') renderPayments();
   else if (state.activeTab === 'appointments') renderAppointments();
@@ -483,10 +357,8 @@ document.querySelectorAll('.tab').forEach(t => {
   });
 });
 
-// ============ CARGA DE DATOS ============
 async function loadAll() {
-  document.getElementById('tabContent').innerHTML =
-    '<div class="loading">Cargando información...</div>';
+  document.getElementById('tabContent').innerHTML = '<div class="loading">Cargando...</div>';
   try {
     const [c, o, a] = await Promise.all([
       apiFetch('/cases'),
@@ -502,93 +374,56 @@ async function loadAll() {
   }
 }
 
-// ============ ACCIONES ============
+document.getElementById('newCaseBtn').onclick = () => {
+  document.getElementById('newCaseModal').classList.add('show');
+};
+
+document.getElementById('newCaseForm').onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const data = await apiFetch('/cases', {
+      method: 'POST',
+      body: JSON.stringify({
+        title: document.getElementById('ncTitle').value,
+        case_type: document.getElementById('ncType').value,
+        description: document.getElementById('ncDescription').value,
+        priority: 'medium'
+      })
+    });
+    document.getElementById('newCaseModal').classList.remove('show');
+    document.getElementById('newCaseForm').reset();
+    alert(`✅ Caso ${data.case.case_code} creado.\n` +
+      (data.payment_order ? `💰 Cobro de apertura generado: $${data.payment_order.amount_usd}` : ''));
+    loadAll();
+  } catch (err) {
+    alert('⚠ ' + err.message);
+  }
+};
+
+// 🔥 AQUÍ ESTÁ EL CAMBIO CLAVE PARA GUARDAR EN LOCALSTORAGE
 window.openCaseDetail = (caseId) => {
+  localStorage.setItem('last_case_token', getToken());
+  localStorage.setItem('last_case_id', caseId);
   window.location.href = `/case-detail.html?id=${caseId}`;
 };
 
 window.reportPayment = async (orderId) => {
-  const reference = prompt('Ingresa la referencia de tu pago (número de confirmación):');
+  const reference = prompt('Ingresa la referencia de tu pago:');
   if (!reference) return;
   try {
     await apiFetch(`/payments/${orderId}/report`, {
       method: 'POST',
-      body: JSON.stringify({
-        reference,
-        paidAt: new Date().toISOString()
-      })
+      body: JSON.stringify({ reference, paidAt: new Date().toISOString() })
     });
-    alert('✅ Pago reportado. Un administrador lo revisará en menos de 24h.');
+    alert('✅ Pago reportado. El administrador lo revisará.');
     loadAll();
   } catch (e) {
     alert('Error: ' + e.message);
   }
 };
 
-// ============ MODAL NUEVO CASO ============
-function openNewCaseModal() {
-  document.getElementById('newCaseForm').reset();
-  document.getElementById('ncError').classList.remove('show');
-  document.getElementById('newCaseModal').classList.add('show');
-}
-
-window.closeNewCaseModal = () => {
-  document.getElementById('newCaseModal').classList.remove('show');
-};
-
-document.getElementById('newCaseBtn').onclick = openNewCaseModal;
-
-document.getElementById('newCaseForm').onsubmit = async (e) => {
-  e.preventDefault();
-  const err = document.getElementById('ncError');
-  err.classList.remove('show');
-  const btn = document.getElementById('ncSubmitBtn');
-  btn.disabled = true;
-  btn.textContent = '⏳ Creando caso...';
-
-  try {
-    const data = await apiFetch('/cases', {
-      method: 'POST',
-      body: JSON.stringify({
-        title: document.getElementById('ncTitle').value.trim(),
-        case_type: document.getElementById('ncType').value,
-        description: document.getElementById('ncDescription').value.trim(),
-        priority: 'medium'
-      })
-    });
-
-    closeNewCaseModal();
-
-    let msg = `✅ Caso ${data.case.case_code} creado correctamente.`;
-    if (data.payment_order) {
-      msg += `\n\n💰 Cobro de apertura: $${data.payment_order.amount_usd}`;
-      msg += `\n📋 Método: ${data.payment_order.method}`;
-      msg += `\n\nVe a la pestaña "Mis Pagos" para ver los detalles.`;
-    }
-    alert(msg);
-    loadAll();
-  } catch (err2) {
-    err.textContent = '⚠ ' + err2.message;
-    err.classList.add('show');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '💾 Abrir caso';
-  }
-};
-
-// ============ USER MENU ============
 document.getElementById('logoutBtn').onclick = logout;
 
-document.getElementById('userTrigger').onclick = (e) => {
-  e.stopPropagation();
-  document.getElementById('userDropdown').classList.toggle('show');
-};
-
-document.addEventListener('click', () => {
-  document.getElementById('userDropdown').classList.remove('show');
-});
-
-// ============ INIT ============
 (function init() {
   const token = getToken();
   const user = getUser();
@@ -596,36 +431,13 @@ document.addEventListener('click', () => {
     window.location.href = '/login.html';
     return;
   }
-
-  // Redirigir si no es cliente
   if (user.role !== 'client') {
     if (user.role === 'admin') window.location.href = '/dashboard-admin.html';
     else if (user.role === 'lawyer') window.location.href = '/dashboard-lawyer.html';
     return;
   }
 
-  // Rellenar menú de usuario
-  document.getElementById('userEmail').textContent = user.email;
-  document.getElementById('userDropdownName').textContent = user.full_name || user.email;
-  document.getElementById('userDropdownEmail').textContent = user.email;
-
-  const avatarEl = document.getElementById('userAvatar');
-  if (user.avatar_url) {
-    avatarEl.innerHTML = `<img src="${user.avatar_url}" alt="avatar" />`;
-  } else {
-    avatarEl.textContent = (user.full_name || user.email).charAt(0).toUpperCase();
-  }
-
-  // Refrescar avatar desde el backend
-  apiFetch('/users/me').then(d => {
-    const u = d.user;
-    if (u.avatar_url) {
-      document.getElementById('userAvatar').innerHTML =
-        `<img src="${u.avatar_url}" alt="avatar" />`;
-    }
-  }).catch(() => {});
-
-  // Cargar datos
+  document.getElementById('userBadge').textContent = user.email + ' · Cliente';
   loadAll();
 })();
 </script>
