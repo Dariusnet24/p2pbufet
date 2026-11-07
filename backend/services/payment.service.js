@@ -47,6 +47,7 @@ async function createPaymentOrder({
   };
 }
 
+// 🔥 CORREGIDO: Función para generar cobro desde el abogado
 async function createLawyerInvoice({
   caseId, clientId, lawyerId, amountUsd, concept, method, payment_source = 'admin', notes
 }) {
@@ -55,39 +56,53 @@ async function createLawyerInvoice({
   }
 
   let instructions = {};
-  let rate = 0;
+  let rate = 1; // Tasa por defecto si no hay configuración
 
   if (payment_source === 'lawyer') {
     const [rows] = await pool.execute(`SELECT payment_settings FROM users WHERE id = ?`, [lawyerId]);
     if (!rows.length) throw new Error('Abogado no encontrado');
     
     let settings = rows[0].payment_settings;
-    if (typeof settings === 'string') settings = JSON.parse(settings);
+    
+    // Convertir de string a objeto si es necesario
+    if (typeof settings === 'string') {
+      settings = JSON.parse(settings);
+    }
     
     if (!settings || Object.keys(settings).length === 0) {
       throw Object.assign(new Error('El abogado no ha configurado sus datos de pago en su perfil.'), { status: 400 });
     }
 
     const methodCfg = settings[method];
-    if (!methodCfg) throw new Error(`El abogado no ha configurado el método ${method}`);
-    
+    if (!methodCfg) {
+      throw Object.assign(new Error(`El abogado no ha configurado el método ${method}`), { status: 400 });
+    }
+
+    // Verificar que los datos del método no estén vacíos
+    const hasData = Object.values(methodCfg).some(val => val && val.trim() !== '');
+    if (!hasData) {
+      throw Object.assign(new Error(`Los datos para ${method} están vacíos`), { status: 400 });
+    }
+
     instructions = methodCfg;
-    rate = settings.exchange_rate_bs_per_usd || 0;
+    // La tasa para el abogado, si no la tiene, usamos 1
+    rate = settings.exchange_rate_bs_per_usd || 1;
   } else {
     const settings = await getPaymentSettings();
     const methodCfg = settings[method];
     if (!methodCfg) throw new Error('Método no configurado por el administrador');
     instructions = methodCfg.instructions;
-    rate = settings.exchange_rate_bs_per_usd || 0;
+    rate = settings.exchange_rate_bs_per_usd || 1;
   }
 
+  // Calcular monto en Bs si es Pago Móvil
   const amountBs = method === 'PAGO_MOVIL' ? +(amountUsd * rate).toFixed(2) : null;
 
   const [r] = await pool.execute(
     `INSERT INTO payment_orders
       (user_id, case_id, concept, method, amount_usd, amount_bs, rate_used, status, payment_instructions, expires_at)
      VALUES (?,?,?,?,?,?,?, 'PENDIENTE', ?, DATE_ADD(NOW(), INTERVAL 48 HOUR))`,
-    [clientId, caseId, concept, method, amountUsd, amountBs, rate || null, JSON.stringify(instructions)]
+    [clientId, caseId, concept, method, amountUsd, amountBs, rate, JSON.stringify(instructions)]
   );
 
   await pool.execute(
@@ -96,13 +111,13 @@ async function createLawyerInvoice({
   );
 
   return {
-    id: r.insertId, method, amount_usd: amountUsd,
+    id: r.insertId, method, amount_usd: amountUsd, amount_bs: amountBs, rate_used: rate,
     instructions: instructions,
     expires_at: new Date(Date.now() + 48 * 3600 * 1000).toISOString()
   };
 }
 
-// 🔥 NUEVA FUNCIÓN: Cancelar cobro
+// 🔥 NUEVO: Cancelar cobro
 async function cancelInvoice(orderId, lawyerId) {
   const [rows] = await pool.execute(`SELECT * FROM payment_orders WHERE id = ?`, [orderId]);
   if (!rows.length) throw Object.assign(new Error('Cobro no encontrado'), { status: 404 });
@@ -181,5 +196,5 @@ async function listAllOrders({ status, method, limit = 200 }) {
 module.exports = {
   createPaymentOrder, reportPayment, reviewPayment,
   listMyOrders, listAllOrders, getPaymentSettings,
-  createLawyerInvoice, cancelInvoice // 🔥 Exportamos la nueva
+  createLawyerInvoice, cancelInvoice
 };
