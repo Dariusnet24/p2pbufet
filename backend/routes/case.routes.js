@@ -6,59 +6,41 @@ const { scopeFilter, assertCaseAccess } = require('../middlewares/caseAccess');
 const { loginLimiter } = require('../middlewares/rateLimiter');
 const upload = require('../middlewares/upload');
 const ctrl = require('../controllers/case.controller');
-const appointmentCtrl = require('../controllers/appointment.controller'); // 🔥 Importamos el controlador
+const appointmentCtrl = require('../controllers/appointment.controller');
 
-// ============================================================
-// 🌐 RUTA PÚBLICA — INTAKE DE EMERGENCIA (SOS)
-// ============================================================
-router.post(
-  '/public-intake',
-  loginLimiter,
-  upload.single('evidence_image'), // <-- Recibe la imagen
-  ctrl.publicIntake
-);
+// Ruta pública SOS
+router.post('/public-intake', loginLimiter, upload.single('evidence_image'), ctrl.publicIntake);
 
-// ============================================================
-// RUTAS AUTENTICADAS
-// ============================================================
+// Rutas de casos
 router.get('/', auth, scopeFilter('cases'), ctrl.listMine);
 router.post('/', auth, requireRole('client'), ctrl.createValidators, ctrl.create);
 router.get('/:id', auth, assertCaseAccess, ctrl.detail);
 router.post('/:id/updates', auth, assertCaseAccess, ctrl.addUpdate);
 
-// 🔥 NUEVA RUTA: Crear cita de Zoom para el caso
-router.post(
-  '/:id/zoom-appointments', 
-  auth, 
-  requireRole('lawyer', 'admin'), 
-  assertCaseAccess, 
-  appointmentCtrl.createZoomAppointment
-);
+// 🔥 Rutas de Citas Zoom (Crear, Editar, Eliminar)
+router.post('/:id/zoom-appointments', auth, requireRole('lawyer', 'admin'), assertCaseAccess, appointmentCtrl.createZoomAppointment);
+router.put('/:id/zoom-appointments/:appointmentId', auth, requireRole('lawyer', 'admin'), assertCaseAccess, appointmentCtrl.updateZoomAppointment);
+router.delete('/:id/zoom-appointments/:appointmentId', auth, requireRole('lawyer', 'admin'), assertCaseAccess, appointmentCtrl.deleteZoomAppointment);
 
-// 🔥 NUEVA RUTA: Generar orden de pago para el caso
-router.post(
-  '/:id/invoices',
-  auth,
-  requireRole('lawyer', 'admin'),
-  assertCaseAccess,
-  async (req, res, next) => {
-    try {
-      const paySvc = require('../services/payment.service');
-      const result = await paySvc.createLawyerInvoice({
-        caseId: req.case.id,
-        clientId: req.body.client_id,
-        lawyerId: req.user.id,
-        amountUsd: Number(req.body.amount_usd),
-        concept: req.body.concept,
-        method: req.body.method,
-        notes: req.body.notes
-      });
-      res.status(201).json({ success: true, order: result });
-    } catch (err) { next(err); }
-  }
-);
+// Ruta para generar cobro
+router.post('/:id/invoices', auth, requireRole('lawyer', 'admin'), assertCaseAccess, async (req, res, next) => {
+  try {
+    const paySvc = require('../services/payment.service');
+    const result = await paySvc.createLawyerInvoice({
+      caseId: req.case.id,
+      clientId: req.body.client_id,
+      lawyerId: req.user.id,
+      amountUsd: Number(req.body.amount_usd),
+      concept: req.body.concept,
+      method: req.body.method,
+      payment_source: req.body.payment_source, // 'admin' o 'lawyer'
+      notes: req.body.notes
+    });
+    res.status(201).json({ success: true, order: result });
+  } catch (err) { next(err); }
+});
 
-// Solo admin
+// Rutas de administrador
 router.post('/:id/assign', auth, requireRole('admin'), assertCaseAccess, ctrl.assignLawyer);
 router.delete('/:id/assign/:lawyerId', auth, requireRole('admin'), assertCaseAccess, ctrl.revokeLawyer);
 router.patch('/:id/status', auth, requireRole('admin'), assertCaseAccess, ctrl.updateStatus);
