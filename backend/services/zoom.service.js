@@ -2,9 +2,6 @@
 const { zoomClient } = require('../config/zoom');
 const logger = require('../utils/logger');
 
-/**
- * Crea una reunión de Zoom programada.
- */
 async function createZoomMeeting({
   topic, startTime, durationMin = 60, agenda = '', timezone = 'America/Caracas'
 }) {
@@ -46,8 +43,7 @@ async function createZoomMeeting({
     };
   } catch (err) {
     logger.error({ err: err.response?.data || err.message }, 'Zoom createMeeting failed');
-    // 🔥 LANZAMOS EL ERROR PERO SIN TUMBAR EL SERVIDOR
-    throw Object.assign(new Error('No se pudo crear la reunión Zoom. Verifica las credenciales de Zoom.'), { status: 502 });
+    throw Object.assign(new Error('No se pudo crear la reunión Zoom. Verifica las credenciales de Zoom en Railway.'), { status: 502 });
   }
 }
 
