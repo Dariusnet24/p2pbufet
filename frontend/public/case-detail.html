@@ -431,10 +431,26 @@ function renderPayments() {
     return `<div class="card"><h2>💳 Pagos <span class="count">0</span></h2><div class="empty">Sin pagos registrados</div>${addBtn}</div>`;
   }
   return `<div class="card"><h2>💳 Pagos <span class="count">${state.payments.length}</span></h2>
-      ${state.payments.map(p => `<div class="payment-item">
-          <div><div style="font-weight:600;">${p.concept}</div><div class="mono" style="font-size:0.7rem;color:var(--text-muted);">${p.method} · ${formatDate(p.created_at)} ${p.is_opening_fee ? ' · <span style="color:var(--amber);">APERTURA</span>' : ''}</div></div>
-          <div style="text-align:right;"><div class="payment-amount">$${p.amount_usd}</div><span class="badge ${p.status === 'APROBADO' ? 'badge-ok' : p.status === 'PENDIENTE' ? 'badge-warn' : p.status === 'REPORTADO' ? 'badge-info' : 'badge-danger'}" style="font-size:0.6rem;">${p.status}</span></div>
-        </div>`).join('')}
+      ${state.payments.map(p => `
+        <div class="payment-item">
+          <div>
+            <div style="font-weight:600;">${p.concept}</div>
+            <div class="mono" style="font-size:0.7rem;color:var(--text-muted);">
+              ${p.method} · ${formatDate(p.created_at)}
+              ${p.is_opening_fee ? ' · <span style="color:var(--amber);">APERTURA</span>' : ''}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="payment-amount">$${p.amount_usd}</div>
+            <span class="badge ${p.status === 'APROBADO' ? 'badge-ok' : p.status === 'PENDIENTE' ? 'badge-warn' : p.status === 'REPORTADO' ? 'badge-info' : p.status === 'CANCELADO' ? 'badge-danger' : 'badge-danger'}" style="font-size:0.6rem;">${p.status}</span>
+            ${canManage && p.status === 'PENDIENTE' ? `
+              <button class="btn btn-ghost" style="margin-top:0.5rem;font-size:0.65rem;color:var(--danger);border-color:var(--danger);" onclick="cancelInvoice(${p.id})">
+                🗑️ Cancelar
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('')}
       ${addBtn}
     </div>`;
 }
@@ -637,6 +653,19 @@ document.getElementById('invoiceForm').onsubmit = async (e) => {
     alert('Error: ' + err.message);
   } finally {
     btn.disabled = false; btn.textContent = 'Generar Orden';
+  }
+};
+
+window.cancelInvoice = async (orderId) => {
+  if (!confirm('¿Estás seguro de cancelar este cobro? Quedará en el historial como CANCELADO.')) return;
+  try {
+    await apiFetch(`/cases/${state.caseId}/invoices/${orderId}/cancel`, {
+      method: 'PATCH'
+    });
+    alert('✅ Cobro cancelado');
+    await loadCase();
+  } catch (err) {
+    alert('Error: ' + err.message);
   }
 };
 
