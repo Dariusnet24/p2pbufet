@@ -56,14 +56,12 @@ async function createZoomAppointment(req, res, next) {
   }
 }
 
-// 🔥 CORREGIDO: Usando req.params.id para el caso y req.params.appointmentId para la cita
 async function updateZoomAppointment(req, res, next) {
   try {
-    const caseId = req.params.id; // El :id de la ruta es el ID del caso
-    const appointmentId = req.params.appointmentId; // El :appointmentId de la ruta
+    const caseId = req.params.id; 
+    const appointmentId = req.params.appointmentId;
     const { title, scheduled_at, duration_min, notes } = req.body;
 
-    // Verificamos que la cita pertenezca al caso
     const [rows] = await pool.execute(`SELECT * FROM appointments WHERE id = ? AND case_id = ?`, [appointmentId, caseId]);
     if (!rows.length) return res.status(404).json({ error: 'Cita no encontrada' });
 
@@ -76,7 +74,6 @@ async function updateZoomAppointment(req, res, next) {
   } catch (err) { next(err); }
 }
 
-// 🔥 CORREGIDO: Usando req.params.id para el caso y req.params.appointmentId para la cita
 async function deleteZoomAppointment(req, res, next) {
   try {
     const caseId = req.params.id;
