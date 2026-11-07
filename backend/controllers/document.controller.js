@@ -81,4 +81,47 @@ async function remove(req, res, next) {
   } catch (err) { next(err); }
 }
 
-module.exports = { upload, remove };
+// 🔥 NUEVA FUNCIÓN: Mover documento de carpeta
+async function moveDocument(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { new_type } = req.body;
+
+    if (!new_type) {
+      return res.status(400).json({ error: 'El nuevo tipo es requerido' });
+    }
+
+    // Verificar que el documento pertenezca a un caso accesible
+    const [rows] = await pool.execute(
+      `SELECT d.id, c.client_id, c.lawyer_id 
+         FROM documents d
+         JOIN cases c ON c.id = d.case_id
+        WHERE d.id = ?`,
+      [id]
+    );
+
+    if (!rows.length) {
+      return res.status(404).json({ error: 'Documento no encontrado' });
+    }
+
+    const doc = rows[0];
+    const canManage = req.user.role === 'admin' || 
+                      doc.client_id === req.user.id || 
+                      doc.lawyer_id === req.user.id;
+
+    if (!canManage) {
+      return res.status(403).json({ error: 'No tienes permiso para modificar este documento' });
+    }
+
+    await pool.execute(
+      `UPDATE documents SET doc_type = ? WHERE id = ?`,
+      [new_type, id]
+    );
+
+    res.json({ success: true, message: 'Documento movido correctamente' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { upload, remove, moveDocument };
