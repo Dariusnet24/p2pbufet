@@ -47,7 +47,7 @@ async function createPaymentOrder({
   };
 }
 
-// 🔥 NUEVA FUNCIÓN: Generar cobro desde el panel del abogado/admin
+// 🔥 NUEVA FUNCIÓN CORREGIDA: Generar cobro desde el panel del abogado/admin
 async function createLawyerInvoice({
   caseId, clientId, lawyerId, amountUsd, concept, method, payment_source = 'admin', notes
 }) {
@@ -59,13 +59,26 @@ async function createLawyerInvoice({
   let rate = 0;
 
   if (payment_source === 'lawyer') {
+    // 🔥 Leemos los datos del abogado
     const [rows] = await pool.execute(`SELECT payment_settings FROM users WHERE id = ?`, [lawyerId]);
-    if (!rows.length || !rows[0].payment_settings) {
-      throw Object.assign(new Error('El abogado no ha configurado sus datos de pago'), { status: 400 });
+    if (!rows.length) throw new Error('Abogado no encontrado');
+    
+    // MySQL2 a veces devuelve el JSON como objeto o como string. Lo manejamos:
+    let settings = rows[0].payment_settings;
+    if (typeof settings === 'string') settings = JSON.parse(settings);
+    
+    if (!settings || Object.keys(settings).length === 0) {
+      throw Object.assign(new Error('El abogado no ha configurado sus datos de pago en su perfil.'), { status: 400 });
     }
-    const settings = JSON.parse(rows[0].payment_settings);
+
     const methodCfg = settings[method];
-    if (!methodCfg) throw new Error('Método no configurado por el abogado');
+    if (!methodCfg) throw new Error(`El abogado no ha configurado el método ${method}`);
+    
+    // Si los datos están vacíos, lanzamos error claro
+    if (Object.values(methodCfg).every(v => !v)) {
+      throw new Error(`El abogado dejó vacíos los datos para ${method}`);
+    }
+
     instructions = methodCfg;
     rate = settings.exchange_rate_bs_per_usd || 0;
   } else {
