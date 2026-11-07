@@ -49,38 +49,50 @@ async function createPaymentOrder({
 
 // 🔥 NUEVA FUNCIÓN: Generar cobro desde el panel del abogado/admin
 async function createLawyerInvoice({
-  caseId, clientId, lawyerId, amountUsd, concept, method, notes
+  caseId, clientId, lawyerId, amountUsd, concept, method, payment_source = 'admin', notes
 }) {
   if (!VALID_METHODS.includes(method)) {
     throw Object.assign(new Error('Método no soportado'), { status: 400 });
   }
 
-  const settings = await getPaymentSettings();
-  const methodCfg = settings[method];
-  if (!methodCfg) throw new Error('Método no configurado');
+  let instructions = {};
+  let rate = 0;
 
-  const rate = Number(settings.exchange_rate_bs_per_usd || 0);
+  if (payment_source === 'lawyer') {
+    const [rows] = await pool.execute(`SELECT payment_settings FROM users WHERE id = ?`, [lawyerId]);
+    if (!rows.length || !rows[0].payment_settings) {
+      throw Object.assign(new Error('El abogado no ha configurado sus datos de pago'), { status: 400 });
+    }
+    const settings = JSON.parse(rows[0].payment_settings);
+    const methodCfg = settings[method];
+    if (!methodCfg) throw new Error('Método no configurado por el abogado');
+    instructions = methodCfg;
+    rate = settings.exchange_rate_bs_per_usd || 0;
+  } else {
+    const settings = await getPaymentSettings();
+    const methodCfg = settings[method];
+    if (!methodCfg) throw new Error('Método no configurado por el administrador');
+    instructions = methodCfg.instructions;
+    rate = settings.exchange_rate_bs_per_usd || 0;
+  }
+
   const amountBs = method === 'PAGO_MOVIL' ? +(amountUsd * rate).toFixed(2) : null;
 
   const [r] = await pool.execute(
     `INSERT INTO payment_orders
       (user_id, case_id, concept, method, amount_usd, amount_bs, rate_used, status, payment_instructions, expires_at)
      VALUES (?,?,?,?,?,?,?, 'PENDIENTE', ?, DATE_ADD(NOW(), INTERVAL 48 HOUR))`,
-    [
-      clientId, caseId, concept, method, amountUsd, amountBs, rate || null,
-      JSON.stringify(methodCfg.instructions || {})
-    ]
+    [clientId, caseId, concept, method, amountUsd, amountBs, rate || null, JSON.stringify(instructions)]
   );
 
   await pool.execute(
-    `INSERT INTO case_updates (case_id, author_id, update_type, content, is_internal)
-     VALUES (?,?,?,?,0)`,
-    [caseId, lawyerId, 'NOTA', `Cobro generado: $${amountUsd} por ${concept} (${method})`, 0]
+    `INSERT INTO case_updates (case_id, author_id, update_type, content, is_internal) VALUES (?,?,?,?,0)`,
+    [caseId, lawyerId, 'NOTA', `Cobro generado: $${amountUsd} por ${concept} (${method} - ${payment_source})`, 0]
   );
 
   return {
     id: r.insertId, method, amount_usd: amountUsd,
-    instructions: methodCfg.instructions,
+    instructions: instructions,
     expires_at: new Date(Date.now() + 48 * 3600 * 1000).toISOString()
   };
 }
@@ -141,5 +153,5 @@ async function listAllOrders({ status, method, limit = 200 }) {
 module.exports = {
   createPaymentOrder, reportPayment, reviewPayment,
   listMyOrders, listAllOrders, getPaymentSettings,
-  createLawyerInvoice // 🔥 Exportamos la nueva función
+  createLawyerInvoice
 };
