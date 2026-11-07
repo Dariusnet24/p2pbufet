@@ -153,13 +153,31 @@
     .timeline-item.internal .timeline-content { background: #fef3c7; border-left: 3px solid var(--amber); }
     .timeline-item.status-change .timeline-content { background: #ede9fe; border-left: 3px solid var(--plasma); }
 
+    /* 🔥 ESTILOS DE CARPETAS VIRTUALES */
+    .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .folder-card { background: linear-gradient(135deg, #f8fafc, #e2e8f0); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .folder-card:hover { border-color: var(--neon); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,168,120,0.1); }
+    .folder-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .folder-name { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text); }
+    .folder-count { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    .folder-content { display: none; padding-top: 1rem; border-top: 1px dashed var(--border); margin-top: 1rem; }
+    .folder-content.active { display: block; }
+    .back-to-folders { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--text-muted); cursor: pointer; margin-bottom: 1rem; transition: all 0.2s; }
+    .back-to-folders:hover { color: var(--neon); }
+
     .docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
-    .doc-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem; text-align: center; cursor: pointer; transition: all 0.2s; overflow: hidden; }
+    .doc-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem; text-align: center; cursor: pointer; transition: all 0.2s; overflow: hidden; position: relative; }
     .doc-item:hover { border-color: var(--neon); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,168,120,0.15); }
     .doc-thumb { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; background: #e5e7eb; margin-bottom: 0.5rem; }
     .doc-icon { font-size: 3rem; padding: 1.5rem 0; color: var(--text-dim); }
     .doc-name { font-size: 0.75rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .doc-type { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; margin-top: 0.15rem; }
+    
+    /* Botón de mover (solo visible para abogado/admin) */
+    .doc-move-btn { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 24px; height: 24px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; }
+    .doc-item:hover .doc-move-btn { opacity: 1; }
+    .doc-move-btn:hover { background: var(--neon); }
 
     .lawyer-card { display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--surface-2); border-radius: 10px; margin-bottom: 0.5rem; border: 1px solid transparent; transition: all 0.2s; }
     .lawyer-card:hover { border-color: var(--plasma); }
@@ -373,19 +391,101 @@ function renderTimeline() {
     </div>`;
 }
 
+// 🔥 RENDERIZADO DE CARPETAS VIRTUALES
 function renderDocuments() {
   if (!state.documents.length) return `<div class="card"><h2>📎 Documentos <span class="count">0</span></h2><div class="empty">Sin documentos adjuntos</div></div>`;
-  return `<div class="card"><h2>📎 Documentos <span class="count">${state.documents.length}</span></h2>
-      <div class="docs-grid">${state.documents.map(d => {
-        const isImage = d.mime_type && d.mime_type.startsWith('image/');
-        const thumb = d.imgbb_thumb_url || d.imgbb_url;
-        return `<div class="doc-item" onclick="openDocument('${d.imgbb_url}', '${d.mime_type}')">
-            ${isImage ? `<img class="doc-thumb" src="${thumb}" alt="${d.original_name}" loading="lazy">` : `<div class="doc-icon">📄</div>`}
-            <div class="doc-name" title="${d.original_name}">${d.original_name}</div><div class="doc-type">${d.doc_type}</div>
-          </div>`;
-      }).join('')}</div>
-    </div>`;
+
+  const grupos = {};
+  state.documents.forEach(d => {
+    const tipo = d.doc_type || 'OTRO';
+    if (!grupos[tipo]) grupos[tipo] = [];
+    grupos[tipo].push(d);
+  });
+
+  const canManage = ['admin', 'lawyer'].includes(state.user.role);
+
+  const carpetasHTML = Object.keys(grupos).map(tipo => {
+    const items = grupos[tipo];
+    let icono = '📁'; let nombreCorto = tipo;
+    if (tipo.includes('CITACION')) { icono = '⚖️'; nombreCorto = 'Citaciones'; }
+    else if (tipo.includes('CONTRATO') || tipo === 'NDA') { icono = '📝'; nombreCorto = 'Contratos'; }
+    else if (tipo.includes('PRUEBA') || tipo.includes('EVIDENCIA')) { icono = '📸'; nombreCorto = 'Evidencias'; }
+    else if (tipo.includes('COMPROBANTE')) { icono = '🧾'; nombreCorto = 'Comprobantes'; }
+    return `
+      <div class="folder-card" onclick="abrirCarpeta('${tipo}')">
+        <div class="folder-icon">${icono}</div>
+        <div class="folder-name">${nombreCorto}</div>
+        <div class="folder-count">${items.length} archivo(s)</div>
+      </div>
+    `;
+  }).join('');
+
+  const contenidosHTML = Object.keys(grupos).map(tipo => {
+    const items = grupos[tipo];
+    return `
+      <div class="folder-content" id="folder-${tipo}">
+        <div class="back-to-folders" onclick="cerrarCarpetas()">← Volver a las carpetas</div>
+        <div class="docs-grid">
+          ${items.map(d => {
+            const isImage = d.mime_type && d.mime_type.startsWith('image/');
+            const thumb = d.imgbb_thumb_url || d.imgbb_url;
+            return `
+              <div class="doc-item">
+                ${canManage ? `<button class="doc-move-btn" title="Mover de carpeta" onclick="event.stopPropagation(); moveDocumentPrompt(${d.id}, '${d.doc_type}')">⇄</button>` : ''}
+                <div onclick="openDocument('${d.imgbb_url}', '${d.mime_type}')" style="width:100%; height:100%;">
+                  ${isImage ? `<img class="doc-thumb" src="${thumb}" alt="${d.original_name}" loading="lazy">` : `<div class="doc-icon">📄</div>`}
+                  <div class="doc-name" title="${d.original_name}">${d.original_name}</div>
+                  <div class="doc-type">${d.doc_type}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="card">
+      <h2>📎 Bóveda de Documentos <span class="count">${state.documents.length}</span></h2>
+      <div id="folderView" class="folder-grid">${carpetasHTML}</div>
+      <div id="folderContents" style="display:none;">${contenidosHTML}</div>
+    </div>
+  `;
 }
+
+window.abrirCarpeta = (tipo) => {
+  document.getElementById('folderView').style.display = 'none';
+  document.getElementById('folderContents').style.display = 'block';
+  document.querySelectorAll('.folder-content').forEach(el => el.classList.remove('active'));
+  document.getElementById(`folder-${tipo}`).classList.add('active');
+};
+
+window.cerrarCarpetas = () => {
+  document.getElementById('folderView').style.display = 'grid';
+  document.getElementById('folderContents').style.display = 'none';
+  document.querySelectorAll('.folder-content').forEach(el => el.classList.remove('active'));
+};
+
+// 🔥 LÓGICA PARA MOVER DOCUMENTOS
+window.moveDocumentPrompt = (docId, currentType) => {
+  const newType = prompt(`Mover documento de "${currentType}" a:\n\n- CITACION_CICPC\n- CITACION_FISCALIA\n- COMPROBANTE_BANCARIO\n- EVIDENCIA_P2P\n- PRUEBA_CLIENTE\n- DOCUMENTO_ABOGADO\n- CONTRATO\n- NDA\n- OTRO\n\nEscribe el nuevo tipo exacto:`, currentType);
+  if (!newType || newType === currentType) return;
+
+  const VALID_TYPES = ['CITACION_CICPC','CITACION_FISCALIA','COMPROBANTE_BANCARIO','EVIDENCIA_P2P','PRUEBA_CLIENTE','DOCUMENTO_ABOGADO','CONTRATO','NDA','OTRO'];
+  if (!VALID_TYPES.includes(newType.toUpperCase())) {
+    alert('❌ Tipo inválido. Asegúrate de escribirlo exactamente igual.');
+    return;
+  }
+
+  apiFetch(`/documents/${docId}/move`, {
+    method: 'PUT',
+    body: JSON.stringify({ new_type: newType.toUpperCase() })
+  }).then(() => {
+    alert('✅ Documento movido de carpeta');
+    loadCase();
+  }).catch(err => alert('Error: ' + err.message));
+};
 
 function renderAppointments() {
   const canManage = ['admin', 'lawyer'].includes(state.user.role);
