@@ -56,7 +56,7 @@ async function createZoomAppointment(req, res, next) {
   }
 }
 
-// 🔥 NUEVO: Modificar cita de Zoom
+// 🔥 CORREGIDO: Modificar cita de Zoom
 async function updateZoomAppointment(req, res, next) {
   try {
     const appointmentId = req.params.id;
@@ -65,16 +65,22 @@ async function updateZoomAppointment(req, res, next) {
     const [rows] = await pool.execute(`SELECT * FROM appointments WHERE id = ? AND case_id = ?`, [appointmentId, req.params.caseId]);
     if (!rows.length) return res.status(404).json({ error: 'Cita no encontrada' });
 
+    // Convertimos undefined a null para evitar el error de MySQL
     await pool.execute(
       `UPDATE appointments SET title = ?, scheduled_at = ?, duration_min = ?, notes = ? WHERE id = ?`,
-      [title, new Date(scheduled_at), duration_min, notes, appointmentId]
+      [
+        title || null, 
+        new Date(scheduled_at), 
+        duration_min || 60, 
+        notes || null, // <-- Si notes es undefined, lo pasa como NULL
+        appointmentId
+      ]
     );
 
     res.json({ success: true });
   } catch (err) { next(err); }
 }
 
-// 🔥 NUEVO: Eliminar cita de Zoom
 async function deleteZoomAppointment(req, res, next) {
   try {
     const appointmentId = req.params.id;
