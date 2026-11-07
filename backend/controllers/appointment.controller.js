@@ -56,13 +56,15 @@ async function createZoomAppointment(req, res, next) {
   }
 }
 
-// 🔥 CORREGIDO: Ahora lee req.params.appointmentId
+// 🔥 CORREGIDO: Usando req.params.id para el caso y req.params.appointmentId para la cita
 async function updateZoomAppointment(req, res, next) {
   try {
-    const appointmentId = req.params.appointmentId; // <-- Cambiado de req.params.id
+    const caseId = req.params.id; // El :id de la ruta es el ID del caso
+    const appointmentId = req.params.appointmentId; // El :appointmentId de la ruta
     const { title, scheduled_at, duration_min, notes } = req.body;
 
-    const [rows] = await pool.execute(`SELECT * FROM appointments WHERE id = ? AND case_id = ?`, [appointmentId, req.params.caseId]);
+    // Verificamos que la cita pertenezca al caso
+    const [rows] = await pool.execute(`SELECT * FROM appointments WHERE id = ? AND case_id = ?`, [appointmentId, caseId]);
     if (!rows.length) return res.status(404).json({ error: 'Cita no encontrada' });
 
     await pool.execute(
@@ -74,12 +76,13 @@ async function updateZoomAppointment(req, res, next) {
   } catch (err) { next(err); }
 }
 
-// 🔥 CORREGIDO: Ahora lee req.params.appointmentId
+// 🔥 CORREGIDO: Usando req.params.id para el caso y req.params.appointmentId para la cita
 async function deleteZoomAppointment(req, res, next) {
   try {
-    const appointmentId = req.params.appointmentId; // <-- Cambiado de req.params.id
+    const caseId = req.params.id;
+    const appointmentId = req.params.appointmentId;
     
-    const [rows] = await pool.execute(`SELECT * FROM appointments WHERE id = ? AND case_id = ?`, [appointmentId, req.params.caseId]);
+    const [rows] = await pool.execute(`SELECT * FROM appointments WHERE id = ? AND case_id = ?`, [appointmentId, caseId]);
     if (!rows.length) return res.status(404).json({ error: 'Cita no encontrada' });
     
     const appt = rows[0];
