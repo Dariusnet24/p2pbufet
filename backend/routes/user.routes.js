@@ -12,4 +12,8 @@ router.post('/me/avatar', upload.single('avatar'), ctrl.uploadMyAvatar);
 router.delete('/me/avatar', ctrl.deleteMyAvatar);
 router.post('/me/change-password', ctrl.changeMyPassword);
 
+// 🔥 Rutas para configurar los pagos del abogado
+router.get('/me/payment-settings', ctrl.getPaymentSettings);
+router.put('/me/payment-settings', ctrl.updatePaymentSettings);
+
 module.exports = router;
