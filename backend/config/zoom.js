@@ -5,14 +5,12 @@ const ZOOM_ACCOUNT_ID = process.env.ZOOM_ACCOUNT_ID;
 const ZOOM_CLIENT_ID = process.env.ZOOM_CLIENT_ID;
 const ZOOM_CLIENT_SECRET = process.env.ZOOM_CLIENT_SECRET;
 const ZOOM_API_BASE = process.env.ZOOM_API_BASE || 'https://api.zoom.us/v2';
-const ZOOM_OAUTH_TOKEN_URL = process.env.ZOOM_OAUTH_TOKEN_URL
-  || 'https://zoom.us/oauth/token';
+const ZOOM_OAUTH_TOKEN_URL = process.env.ZOOM_OAUTH_TOKEN_URL || 'https://zoom.us/oauth/token';
 
 let cachedToken = null;
 let tokenExpiresAt = 0;
 
 async function getZoomAccessToken() {
-  // Caché en memoria hasta 5 min antes de expirar
   if (cachedToken && Date.now() < tokenExpiresAt - 5 * 60 * 1000) {
     return cachedToken;
   }
