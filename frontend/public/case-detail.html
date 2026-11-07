@@ -153,7 +153,7 @@
     .timeline-item.internal .timeline-content { background: #fef3c7; border-left: 3px solid var(--amber); }
     .timeline-item.status-change .timeline-content { background: #ede9fe; border-left: 3px solid var(--plasma); }
 
-    /* 🔥 ESTILOS DE CARPETAS VIRTUALES */
+    /* CARPETAS VIRTUALES */
     .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .folder-card { background: linear-gradient(135deg, #f8fafc, #e2e8f0); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; text-align: center; }
     .folder-card:hover { border-color: var(--neon); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,168,120,0.1); }
@@ -173,8 +173,8 @@
     .doc-icon { font-size: 3rem; padding: 1.5rem 0; color: var(--text-dim); }
     .doc-name { font-size: 0.75rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .doc-type { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; margin-top: 0.15rem; }
+    .doc-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--text-dim); margin-top: 0.1rem; }
     
-    /* Botón de mover (solo visible para abogado/admin) */
     .doc-move-btn { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 24px; height: 24px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; }
     .doc-item:hover .doc-move-btn { opacity: 1; }
     .doc-move-btn:hover { background: var(--neon); }
@@ -249,6 +249,33 @@
 <div class="img-modal" id="imgModal">
   <button class="img-modal-close" onclick="closeImgModal()">×</button>
   <img id="imgModalSrc" src="" alt="Documento" />
+</div>
+
+<!-- Modal Mover Documento -->
+<div class="img-modal" id="moveDocModal" style="background: rgba(0,0,0,0.5); display:none;">
+  <div class="card" style="max-width: 400px; width: 100%; margin:0;">
+    <h2 style="margin-top:0;">📂 Mover Documento</h2>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">Selecciona la carpeta de destino:</p>
+    
+    <form id="moveDocForm" class="form-inline">
+      <select id="moveDestination" required>
+        <option value="CITACION_CICPC">⚖️ Citaciones CICPC</option>
+        <option value="CITACION_FISCALIA">⚖️ Citaciones Fiscalía</option>
+        <option value="CONTRATO">📝 Contratos</option>
+        <option value="NDA">🤝 NDA</option>
+        <option value="PRUEBA_CLIENTE">📸 Evidencias / Pruebas</option>
+        <option value="EVIDENCIA_P2P">📸 Evidencias P2P</option>
+        <option value="COMPROBANTE_BANCARIO">🧾 Comprobantes Bancarios</option>
+        <option value="DOCUMENTO_ABOGADO">👨‍⚖️ Documentos del Abogado</option>
+        <option value="OTRO">📁 Otros</option>
+      </select>
+      
+      <div class="modal-actions" style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:1rem;">
+        <button type="button" class="btn btn-ghost" onclick="closeMoveDocModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="moveDocSubmit">Mover</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <!-- Modal Agendar/Editar Zoom -->
@@ -391,7 +418,7 @@ function renderTimeline() {
     </div>`;
 }
 
-// 🔥 RENDERIZADO DE CARPETAS VIRTUALES
+// 🔥 RENDERIZADO DE CARPETAS VIRTUALES CON FECHA Y CATEGORÍA
 function renderDocuments() {
   if (!state.documents.length) return `<div class="card"><h2>📎 Documentos <span class="count">0</span></h2><div class="empty">Sin documentos adjuntos</div></div>`;
 
@@ -431,11 +458,13 @@ function renderDocuments() {
             const thumb = d.imgbb_thumb_url || d.imgbb_url;
             return `
               <div class="doc-item">
-                ${canManage ? `<button class="doc-move-btn" title="Mover de carpeta" onclick="event.stopPropagation(); moveDocumentPrompt(${d.id}, '${d.doc_type}')">⇄</button>` : ''}
+                ${canManage ? `<button class="doc-move-btn" title="Mover de carpeta" onclick="event.stopPropagation(); openMoveDocModal(${d.id})">⇄</button>` : ''}
                 <div onclick="openDocument('${d.imgbb_url}', '${d.mime_type}')" style="width:100%; height:100%;">
                   ${isImage ? `<img class="doc-thumb" src="${thumb}" alt="${d.original_name}" loading="lazy">` : `<div class="doc-icon">📄</div>`}
                   <div class="doc-name" title="${d.original_name}">${d.original_name}</div>
+                  <!-- 🔥 FECHA Y CATEGORÍA -->
                   <div class="doc-type">${d.doc_type}</div>
+                  <div class="doc-date">${formatDateOnly(d.created_at)}</div>
                 </div>
               </div>
             `;
@@ -467,24 +496,39 @@ window.cerrarCarpetas = () => {
   document.querySelectorAll('.folder-content').forEach(el => el.classList.remove('active'));
 };
 
-// 🔥 LÓGICA PARA MOVER DOCUMENTOS
-window.moveDocumentPrompt = (docId, currentType) => {
-  const newType = prompt(`Mover documento de "${currentType}" a:\n\n- CITACION_CICPC\n- CITACION_FISCALIA\n- COMPROBANTE_BANCARIO\n- EVIDENCIA_P2P\n- PRUEBA_CLIENTE\n- DOCUMENTO_ABOGADO\n- CONTRATO\n- NDA\n- OTRO\n\nEscribe el nuevo tipo exacto:`, currentType);
-  if (!newType || newType === currentType) return;
+// 🔥 MODAL PARA MOVER DOCUMENTO
+let currentDocToMove = null;
+window.openMoveDocModal = (docId) => {
+  currentDocToMove = docId;
+  document.getElementById('moveDestination').value = ''; // Resetea
+  document.getElementById('moveDocModal').style.display = 'flex';
+};
+window.closeMoveDocModal = () => {
+  document.getElementById('moveDocModal').style.display = 'none';
+  currentDocToMove = null;
+};
 
-  const VALID_TYPES = ['CITACION_CICPC','CITACION_FISCALIA','COMPROBANTE_BANCARIO','EVIDENCIA_P2P','PRUEBA_CLIENTE','DOCUMENTO_ABOGADO','CONTRATO','NDA','OTRO'];
-  if (!VALID_TYPES.includes(newType.toUpperCase())) {
-    alert('❌ Tipo inválido. Asegúrate de escribirlo exactamente igual.');
-    return;
+document.getElementById('moveDocForm').onsubmit = async (e) => {
+  e.preventDefault();
+  if (!currentDocToMove) return;
+
+  const newType = document.getElementById('moveDestination').value;
+  const btn = document.getElementById('moveDocSubmit');
+  btn.disabled = true; btn.textContent = '⏳...';
+
+  try {
+    await apiFetch(`/documents/${currentDocToMove}/move`, {
+      method: 'PUT',
+      body: JSON.stringify({ new_type: newType })
+    });
+    alert('✅ Documento movido correctamente');
+    closeMoveDocModal();
+    await loadCase(); // Recarga la vista
+  } catch (err) {
+    alert('Error: ' + err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Mover';
   }
-
-  apiFetch(`/documents/${docId}/move`, {
-    method: 'PUT',
-    body: JSON.stringify({ new_type: newType.toUpperCase() })
-  }).then(() => {
-    alert('✅ Documento movido de carpeta');
-    loadCase();
-  }).catch(err => alert('Error: ' + err.message));
 };
 
 function renderAppointments() {
