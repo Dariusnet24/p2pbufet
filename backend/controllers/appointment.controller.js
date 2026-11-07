@@ -56,34 +56,28 @@ async function createZoomAppointment(req, res, next) {
   }
 }
 
-// 🔥 CORREGIDO: Modificar cita de Zoom
+// 🔥 CORREGIDO: Ahora lee req.params.appointmentId
 async function updateZoomAppointment(req, res, next) {
   try {
-    const appointmentId = req.params.id;
+    const appointmentId = req.params.appointmentId; // <-- Cambiado de req.params.id
     const { title, scheduled_at, duration_min, notes } = req.body;
 
     const [rows] = await pool.execute(`SELECT * FROM appointments WHERE id = ? AND case_id = ?`, [appointmentId, req.params.caseId]);
     if (!rows.length) return res.status(404).json({ error: 'Cita no encontrada' });
 
-    // Convertimos undefined a null para evitar el error de MySQL
     await pool.execute(
       `UPDATE appointments SET title = ?, scheduled_at = ?, duration_min = ?, notes = ? WHERE id = ?`,
-      [
-        title || null, 
-        new Date(scheduled_at), 
-        duration_min || 60, 
-        notes || null, // <-- Si notes es undefined, lo pasa como NULL
-        appointmentId
-      ]
+      [title || null, new Date(scheduled_at), duration_min || 60, notes || null, appointmentId]
     );
 
     res.json({ success: true });
   } catch (err) { next(err); }
 }
 
+// 🔥 CORREGIDO: Ahora lee req.params.appointmentId
 async function deleteZoomAppointment(req, res, next) {
   try {
-    const appointmentId = req.params.id;
+    const appointmentId = req.params.appointmentId; // <-- Cambiado de req.params.id
     
     const [rows] = await pool.execute(`SELECT * FROM appointments WHERE id = ? AND case_id = ?`, [appointmentId, req.params.caseId]);
     if (!rows.length) return res.status(404).json({ error: 'Cita no encontrada' });
