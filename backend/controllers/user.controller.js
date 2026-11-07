@@ -50,18 +50,24 @@ async function changeMyPassword(req, res, next) {
   } catch (err) { next(err); }
 }
 
-// 🔥 NUEVO: Obtener datos de pago del usuario (abogado)
+// 🔥 Obtener datos de pago del abogado (Corregido)
 async function getPaymentSettings(req, res, next) {
   try {
     const [rows] = await pool.execute(
       `SELECT payment_settings FROM users WHERE id = ?`, [req.user.id]
     );
-    const settings = rows[0]?.payment_settings ? JSON.parse(rows[0].payment_settings) : null;
-    res.json({ success: true, settings });
+    let settings = rows[0]?.payment_settings;
+    
+    // Si MySQL lo devuelve como string, lo parseamos
+    if (typeof settings === 'string') {
+      settings = JSON.parse(settings);
+    }
+    
+    res.json({ success: true, settings: settings || null });
   } catch (err) { next(err); }
 }
 
-// 🔥 NUEVO: Guardar datos de pago del usuario (abogado)
+// 🔥 Guardar datos de pago del abogado
 async function updatePaymentSettings(req, res, next) {
   try {
     const { settings } = req.body;
@@ -76,5 +82,5 @@ async function updatePaymentSettings(req, res, next) {
 module.exports = {
   getMyProfile, updateMyProfile,
   uploadMyAvatar, deleteMyAvatar, changeMyPassword,
-  getPaymentSettings, updatePaymentSettings // 🔥 Exportamos las nuevas
+  getPaymentSettings, updatePaymentSettings
 };
