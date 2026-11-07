@@ -181,8 +181,8 @@
     .client-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .form-inline { display: flex; flex-direction: column; gap: 0.75rem; }
-    .form-inline textarea, .form-inline select { padding: 0.75rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.9rem; resize: vertical; }
-    .form-inline textarea:focus, .form-inline select:focus { outline: none; border-color: var(--neon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 15%, transparent); }
+    .form-inline textarea, .form-inline select, .form-inline input { padding: 0.75rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.9rem; resize: vertical; }
+    .form-inline textarea:focus, .form-inline select:focus, .form-inline input:focus { outline: none; border-color: var(--neon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 15%, transparent); }
 
     .btn { padding: 0.7rem 1.2rem; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; }
     .btn-primary { background: var(--neon); color: white; } .btn-primary:hover:not(:disabled) { background: #009468; transform: translateY(-1px); } .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -233,15 +233,15 @@
   <img id="imgModalSrc" src="" alt="Documento" />
 </div>
 
-<!-- Modal Agendar Zoom -->
+<!-- Modal Agendar/Editar Zoom -->
 <div class="img-modal" id="zoomModal" style="background: rgba(0,0,0,0.5); display:none;">
   <div class="card" style="max-width: 500px; width: 100%; margin:0;">
-    <h2 style="margin-top:0;">📅 Agendar Cita Zoom</h2>
+    <h2 style="margin-top:0;">📅 Agendar / Editar Cita Zoom</h2>
     <form id="zoomForm" class="form-inline">
-      <input type="text" id="zmTitle" placeholder="Motivo de la reunión" required style="padding:0.75rem; border:1px solid var(--border); border-radius:8px;">
-      <input type="datetime-local" id="zmDate" required style="padding:0.75rem; border:1px solid var(--border); border-radius:8px;">
-      <input type="number" id="zmDuration" placeholder="Duración (min)" value="60" required style="padding:0.75rem; border:1px solid var(--border); border-radius:8px;">
-      <textarea id="zmNotes" placeholder="Notas opcionales..." style="padding:0.75rem; border:1px solid var(--border); border-radius:8px;"></textarea>
+      <input type="text" id="zmTitle" placeholder="Motivo de la reunión" required>
+      <input type="datetime-local" id="zmDate" required>
+      <input type="number" id="zmDuration" placeholder="Duración (min)" value="60" required>
+      <textarea id="zmNotes" placeholder="Notas opcionales..."></textarea>
       <div class="modal-actions" style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:1rem; border-top:1px solid var(--border); padding-top:1rem;">
         <button type="button" class="btn btn-ghost" onclick="closeZoomModal()">Cancelar</button>
         <button type="submit" class="btn btn-primary" id="zmSubmit">Crear Reunión</button>
@@ -255,14 +255,23 @@
   <div class="card" style="max-width: 500px; width: 100%; margin:0;">
     <h2 style="margin-top:0;">💳 Generar Cobro</h2>
     <form id="invoiceForm" class="form-inline">
-      <input type="text" id="invConcept" placeholder="Concepto del cobro (ej: Asesoría)" required style="padding:0.75rem; border:1px solid var(--border); border-radius:8px;">
-      <input type="number" step="0.01" id="invAmount" placeholder="Monto en USD" required style="padding:0.75rem; border:1px solid var(--border); border-radius:8px;">
-      <select id="invMethod" required style="padding:0.75rem; border:1px solid var(--border); border-radius:8px;">
+      <input type="text" id="invConcept" placeholder="Concepto del cobro (ej: Asesoría)" required>
+      <input type="number" step="0.01" id="invAmount" placeholder="Monto en USD" required>
+      
+      <label style="font-size:0.8rem;font-weight:600;margin-top:0.5rem;">Método de Pago</label>
+      <select id="invMethod" required>
         <option value="PAGO_MOVIL">📱 Pago Móvil</option>
         <option value="TRANSFERENCIA">🏦 Transferencia</option>
         <option value="BINANCE_PAY">🪙 Binance Pay</option>
       </select>
-      <textarea id="invNotes" placeholder="Condiciones (opcional)..." style="padding:0.75rem; border:1px solid var(--border); border-radius:8px;"></textarea>
+
+      <label style="font-size:0.8rem;font-weight:600;margin-top:0.5rem;">¿Qué datos de pago usar?</label>
+      <select id="invPaymentSource" required>
+        <option value="admin">👨‍💼 Datos del Administrador (Global)</option>
+        <option value="lawyer">👨‍⚖️ Mis datos (Abogado)</option>
+      </select>
+
+      <textarea id="invNotes" placeholder="Condiciones (opcional)..."></textarea>
       <div class="modal-actions" style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:1rem; border-top:1px solid var(--border); padding-top:1rem;">
         <button type="button" class="btn btn-ghost" onclick="closeInvoiceModal()">Cancelar</button>
         <button type="submit" class="btn btn-primary" id="invSubmit">Generar Orden</button>
@@ -391,11 +400,20 @@ function renderAppointments() {
   return `<div class="card"><h2>📅 Citas <span class="count">${state.appointments.length}</span></h2>
       ${state.appointments.map(a => {
         const isZoom = a.appointment_type === 'ZOOM';
+        let actions = '';
+        if (canManage && isZoom) {
+          actions = `
+            <div style="margin-top:0.5rem;display:flex;gap:0.5rem;">
+              <button class="btn btn-ghost" style="flex:1;font-size:0.65rem;" onclick="openEditZoomModal(${a.id})">✏️ Editar</button>
+              <button class="btn btn-ghost" style="flex:1;font-size:0.65rem;color:var(--danger);border-color:var(--danger);" onclick="deleteZoomAppointment(${a.id})">🗑️ Eliminar</button>
+            </div>`;
+        }
         return `<div class="appt-item ${!isZoom ? 'presencial' : ''}">
             <div class="appt-title">${isZoom ? '🖥️' : '🏛️'} ${a.title}</div>
             <div class="appt-meta">📅 ${formatDate(a.scheduled_at)} · ${a.duration_min || 60} min</div>
             ${a.agency_name ? `<div class="appt-meta">🏢 ${a.agency_name}</div>` : ''}
             ${a.zoom_url ? `<div style="margin-top:0.4rem;"><a href="${a.zoom_url}" target="_blank" style="color:var(--neon);font-family:IBM Plex Mono,monospace;font-size:0.75rem;">→ Entrar a Zoom</a></div>` : ''}
+            ${actions}
           </div>`;
       }).join('')}
       ${addBtn}
@@ -520,36 +538,81 @@ window.closeImgModal = () => { document.getElementById('imgModal').classList.rem
 document.getElementById('imgModal').addEventListener('click', (e) => { if (e.target.id === 'imgModal') closeImgModal(); });
 
 // --- Lógica de Zoom ---
-window.openZoomModal = () => document.getElementById('zoomModal').style.display = 'flex';
+window.openZoomModal = () => { 
+  document.getElementById('zoomForm').reset(); 
+  document.getElementById('zoomModal').dataset.editId = ''; 
+  document.getElementById('zmSubmit').textContent = 'Crear Reunión'; 
+  document.getElementById('zoomModal').style.display = 'flex'; 
+};
 window.closeZoomModal = () => document.getElementById('zoomModal').style.display = 'none';
+
+window.openEditZoomModal = (appointmentId) => {
+  const appt = state.appointments.find(a => a.id === appointmentId);
+  if (!appt) return;
+  document.getElementById('zmTitle').value = appt.title;
+  const d = new Date(appt.scheduled_at);
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  document.getElementById('zmDate').value = d.toISOString().slice(0, 16);
+  document.getElementById('zmDuration').value = appt.duration_min;
+  document.getElementById('zmNotes').value = appt.notes || '';
+  
+  document.getElementById('zoomModal').dataset.editId = appointmentId;
+  document.getElementById('zmSubmit').textContent = 'Guardar Cambios';
+  document.getElementById('zoomModal').style.display = 'flex';
+};
 
 document.getElementById('zoomForm').onsubmit = async (e) => {
   e.preventDefault();
   const btn = document.getElementById('zmSubmit');
+  const editId = document.getElementById('zoomModal').dataset.editId;
   btn.disabled = true; btn.textContent = '⏳...';
+  
+  const payload = {
+    case_id: state.caseId,
+    client_id: state.caseData.client_id,
+    title: document.getElementById('zmTitle').value,
+    scheduled_at: document.getElementById('zmDate').value,
+    duration_min: document.getElementById('zmDuration').value,
+    notes: document.getElementById('zmNotes').value
+  };
+
   try {
-    await apiFetch(`/cases/${state.caseId}/zoom-appointments`, {
-      method: 'POST',
-      body: JSON.stringify({
-        case_id: state.caseId,
-        client_id: state.caseData.client_id,
-        title: document.getElementById('zmTitle').value,
-        scheduled_at: document.getElementById('zmDate').value,
-        duration_min: document.getElementById('zmDuration').value,
-        notes: document.getElementById('zmNotes').value
-      })
-    });
+    if (editId) {
+      await apiFetch(`/cases/${state.caseId}/zoom-appointments/${editId}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload)
+      });
+    } else {
+      await apiFetch(`/cases/${state.caseId}/zoom-appointments`, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+    }
     closeZoomModal();
     await loadCase();
   } catch (err) {
     alert('Error: ' + err.message);
   } finally {
-    btn.disabled = false; btn.textContent = 'Crear Reunión';
+    btn.disabled = false; 
+    btn.textContent = editId ? 'Guardar Cambios' : 'Crear Reunión';
+  }
+};
+
+window.deleteZoomAppointment = async (appointmentId) => {
+  if (!confirm('¿Estás seguro de eliminar esta cita de Zoom?')) return;
+  try {
+    await apiFetch(`/cases/${state.caseId}/zoom-appointments/${appointmentId}`, {
+      method: 'DELETE'
+    });
+    alert('✅ Cita eliminada');
+    await loadCase();
+  } catch (err) {
+    alert('Error: ' + err.message);
   }
 };
 
 // --- Lógica de Cobros ---
-window.openInvoiceModal = () => document.getElementById('invoiceModal').style.display = 'flex';
+window.openInvoiceModal = () => { document.getElementById('invoiceForm').reset(); document.getElementById('invoiceModal').style.display = 'flex'; };
 window.closeInvoiceModal = () => document.getElementById('invoiceModal').style.display = 'none';
 
 document.getElementById('invoiceForm').onsubmit = async (e) => {
@@ -564,6 +627,7 @@ document.getElementById('invoiceForm').onsubmit = async (e) => {
         amount_usd: Number(document.getElementById('invAmount').value),
         concept: document.getElementById('invConcept').value,
         method: document.getElementById('invMethod').value,
+        payment_source: document.getElementById('invPaymentSource').value,
         notes: document.getElementById('invNotes').value
       })
     });
