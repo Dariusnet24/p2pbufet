@@ -191,6 +191,26 @@
   </div>
 </div>
 
+<!-- Modal Instrucciones de Pago -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal" style="max-width: 500px;">
+    <h2>💳 Instrucciones de Pago</h2>
+    <p class="mono" style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem;">
+      Realiza el pago y luego reporta la referencia aquí.
+    </p>
+    
+    <div id="paymentDetails" style="background:var(--surface-2); padding:1rem; border-radius:8px; margin-bottom:1rem; font-size:0.9rem;">
+      <!-- Aquí se inyectarán los datos del método de pago -->
+    </div>
+
+    <form id="reportPaymentForm">
+      <input type="text" id="paymentReference" placeholder="Número de Referencia / ID de Transacción" required />
+      <button type="submit" class="btn btn-primary" style="width:100%;">✅ Reportar Pago</button>
+      <button type="button" class="btn btn-ghost" style="width:100%;margin-top:0.5rem;" onclick="closePaymentModal()">Cancelar</button>
+    </form>
+  </div>
+</div>
+
 <script>
 const API_BASE = window.location.hostname === 'localhost'
   ? 'http://localhost:8080/api'
@@ -305,8 +325,8 @@ function renderPayments() {
           <td><span class="badge badge-info">${o.status}</span></td>
           <td>
             ${o.status === 'PENDIENTE' ? `
-              <button class="btn btn-primary" onclick="reportPayment(${o.id})">
-                Reportar pago
+              <button class="btn btn-primary" onclick="openPaymentModal(${o.id})">
+                💳 Ver Instrucciones
               </button>` : '—'}
           </td>
         </tr>
@@ -392,33 +412,78 @@ document.getElementById('newCaseForm').onsubmit = async (e) => {
     });
     document.getElementById('newCaseModal').classList.remove('show');
     document.getElementById('newCaseForm').reset();
-    alert(`✅ Caso ${data.case.case_code} creado.\n` +
-      (data.payment_order ? `💰 Cobro de apertura generado: $${data.payment_order.amount_usd}` : ''));
+    alert(`✅ Caso ${data.case.case_code} creado.`);
     loadAll();
   } catch (err) {
     alert('⚠ ' + err.message);
   }
 };
 
-// 🔥 AQUÍ ESTÁ EL CAMBIO CLAVE PARA GUARDAR EN LOCALSTORAGE
+// 🔥 FUNCIÓN PARA ABRIR LA PASARELA
 window.openCaseDetail = (caseId) => {
   localStorage.setItem('last_case_token', getToken());
   localStorage.setItem('last_case_id', caseId);
   window.location.href = `/case-detail.html?id=${caseId}`;
 };
 
-window.reportPayment = async (orderId) => {
-  const reference = prompt('Ingresa la referencia de tu pago:');
-  if (!reference) return;
+let currentOrderToPay = null;
+
+window.openPaymentModal = (orderId) => {
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order) return;
+  currentOrderToPay = order;
+
+  const box = document.getElementById('paymentDetails');
+  if (order.payment_instructions) {
+    const instr = order.payment_instructions;
+    const method = order.method;
+    let html = `<p style="margin:0 0 0.5rem;font-weight:600;">Método: ${method}</p>`;
+    
+    if (method === 'PAGO_MOVIL') {
+      html += `<p style="margin:0.25rem 0;">🏦 Banco: <b>${instr.bank || 'N/A'}</b></p>`;
+      html += `<p style="margin:0.25rem 0;">📱 Teléfono: <b>${instr.phone || 'N/A'}</b></p>`;
+      html += `<p style="margin:0.25rem 0;">🆔 Cédula/RIF: <b>${instr.id_number || 'N/A'}</b></p>`;
+      html += `<p style="margin:0.25rem 0;">👤 Titular: <b>${instr.holder || 'N/A'}</b></p>`;
+    } else if (method === 'TRANSFERENCIA') {
+      html += `<p style="margin:0.25rem 0;">🏦 Banco: <b>${instr.bank || 'N/A'}</b></p>`;
+      html += `<p style="margin:0.25rem 0;">🔢 Cuenta: <b>${instr.account_number || 'N/A'}</b></p>`;
+      html += `<p style="margin:0.25rem 0;">👤 Titular: <b>${instr.holder || 'N/A'}</b></p>`;
+    } else if (method === 'BINANCE_PAY') {
+      html += `<p style="margin:0.25rem 0;">🪙 Binance ID: <b>${instr.binance_pay_id || 'N/A'}</b></p>`;
+      html += `<p style="margin:0.25rem 0;">📧 Email: <b>${instr.binance_email || 'N/A'}</b></p>`;
+    }
+    
+    html += `<p style="margin-top:1rem;font-size:1.2rem;font-weight:700;color:var(--neon);">Monto a pagar: $${order.amount_usd}</p>`;
+    box.innerHTML = html;
+  } else {
+    box.innerHTML = `<p style="color:var(--danger);">El abogado no ha configurado los datos de pago para este método.</p>`;
+  }
+  document.getElementById('paymentModal').classList.add('show');
+};
+
+window.closePaymentModal = () => {
+  document.getElementById('paymentModal').classList.remove('show');
+  document.getElementById('reportPaymentForm').reset();
+};
+
+document.getElementById('reportPaymentForm').onsubmit = async (e) => {
+  e.preventDefault();
+  if (!currentOrderToPay) return;
+  const reference = document.getElementById('paymentReference').value;
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = '⏳...';
   try {
-    await apiFetch(`/payments/${orderId}/report`, {
+    await apiFetch(`/payments/${currentOrderToPay.id}/report`, {
       method: 'POST',
       body: JSON.stringify({ reference, paidAt: new Date().toISOString() })
     });
-    alert('✅ Pago reportado. El administrador lo revisará.');
+    alert('✅ Pago reportado. El administrador lo verificará.');
+    closePaymentModal();
     loadAll();
-  } catch (e) {
-    alert('Error: ' + e.message);
+  } catch (err) {
+    alert('Error: ' + err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = '✅ Reportar Pago';
   }
 };
 
@@ -427,16 +492,12 @@ document.getElementById('logoutBtn').onclick = logout;
 (function init() {
   const token = getToken();
   const user = getUser();
-  if (!token || !user) {
-    window.location.href = '/login.html';
-    return;
-  }
+  if (!token || !user) { window.location.href = '/login.html'; return; }
   if (user.role !== 'client') {
     if (user.role === 'admin') window.location.href = '/dashboard-admin.html';
     else if (user.role === 'lawyer') window.location.href = '/dashboard-lawyer.html';
     return;
   }
-
   document.getElementById('userBadge').textContent = user.email + ' · Cliente';
   loadAll();
 })();
