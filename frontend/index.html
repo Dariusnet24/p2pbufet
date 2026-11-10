@@ -549,16 +549,6 @@
         </div>
         <textarea id="sosMessage" rows="4" data-i18n-placeholder="form_message" placeholder="> Describe tu situación..." required class="w-full px-4 py-3 border text-sm rounded focus:outline-none transition" style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary); font-family: 'IBM Plex Mono', monospace;"></textarea>
 
-        <!-- CAMPO DE IMAGEN -->
-        <div class="w-full">
-          <label class="text-xs mb-2 block" style="color: var(--text-dim); font-family: 'IBM Plex Mono', monospace;">
-            Adjuntar prueba (Opcional - JPG o PNG)
-          </label>
-          <input type="file" id="sosImage" accept="image/jpeg, image/png" 
-                 class="w-full px-4 py-2 border text-sm rounded file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-[var(--neon)] file:text-[var(--bg)] hover:file:bg-[#009468]"
-                 style="background: var(--input-bg); border-color: var(--border-color); color: var(--text-primary);" />
-        </div>
-
         <button type="submit" id="sosSubmit" class="btn-cyber w-full py-4 font-bold tracking-widest text-sm" data-i18n="form_submit">
           ⚡ ENVIAR_PROTOCOLO_SOS
         </button>
@@ -745,46 +735,41 @@
       e.preventDefault();
       const btn = document.getElementById('sosSubmit');
       const status = document.getElementById('sosStatus');
-      const imageFile = document.getElementById('sosImage').files[0];
 
       btn.disabled = true;
       btn.textContent = '⏳ ENVIANDO...';
       status.classList.remove('hidden');
 
-      // Usamos FormData para enviar los campos + la imagen
-      const fd = new FormData();
-      fd.append('guest_name', document.getElementById('sosName').value);
-      fd.append('guest_email', document.getElementById('sosEmail').value);
-      fd.append('guest_phone', document.getElementById('sosPhone').value);
-      fd.append('case_type', document.getElementById('sosType').value);
-      fd.append('description', document.getElementById('sosMessage').value);
-      fd.append('source', 'landing_sos');
-      
-      if (imageFile) {
-        fd.append('evidence_image', imageFile);
-      }
+      const payload = {
+        guest_name: document.getElementById('sosName').value,
+        guest_email: document.getElementById('sosEmail').value,
+        guest_phone: document.getElementById('sosPhone').value,
+        case_type: document.getElementById('sosType').value,
+        description: document.getElementById('sosMessage').value,
+        source: 'landing_sos'
+      };
 
       try {
         const res = await fetch(`${API_BASE}/cases/public-intake`, {
           method: 'POST',
-          // NOTA: NO ponemos 'Content-Type', el navegador lo agrega automáticamente al usar FormData
-          body: fd
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
 
         const data = await res.json();
 
-        if (!res.ok) throw new Error(data.error || 'Error al enviar el reporte');
+        if (!res.ok) throw new Error(data.error || 'Error al enviar');
 
+        // 🔥 MOSTRAR MENSAJE DE ÉXITO Y LINK DE ACTIVACIÓN
         status.innerHTML = `✅ Caso <b>${data.case_code}</b> recibido.<br>
           Revisa tu correo para activar tu cuenta y completar el pago.`;
         status.style.color = 'var(--neon)';
         status.style.fontWeight = '700';
 
         if (data.activation_url) {
-          // 🔥 GUARDAMOS EL TOKEN Y LA URL EN EL NAVEGADOR
+          // Guardamos el token por si el servidor borra la URL
           localStorage.setItem('activation_token', data.activation_token);
-          localStorage.setItem('activation_url', data.activation_url);
-
+          
           const link = document.createElement('a');
           link.href = data.activation_url;
           link.textContent = '→ Activar mi cuenta ahora';
@@ -793,7 +778,6 @@
 
         btn.textContent = '✓ REPORTE ENVIADO';
         form.reset();
-        document.getElementById('sosImage').value = '';
 
         setTimeout(() => {
           btn.disabled = false;
